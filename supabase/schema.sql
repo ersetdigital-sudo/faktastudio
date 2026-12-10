@@ -122,8 +122,3 @@ alter table public.unduhan add column kategori text not null default 'Lainnya', 
 
 -- Detail file untuk pembeli: deskripsi, isi (satu poin per baris), cara pakai (satu langkah per baris), ukuran byte.
 alter table public.unduhan add column deskripsi text, add column isi text, add column cara text, add column ukuran bigint;
-
--- BELUM DIJALANKAN (siapkan saat skill kedua mau dijual): unduhan per skill.
--- Aman untuk data lama: semua baris yang ada otomatis jadi 'fakta-studio'. Kode member area sudah siap membacanya.
--- alter table public.unduhan add column if not exists skill text not null default 'fakta-studio';
--- create index if not exists unduhan_skill_idx on public.unduhan (skill);

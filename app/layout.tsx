@@ -5,8 +5,7 @@ import { TITLE, DESC } from './content';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: TITLE, template: '%s · Fakta Studio' },
-  applicationName: 'Fakta Studio',
+  title: TITLE,
   keywords: ['cara bikin video fakta unik', 'template video fakta unik', 'skill Claude Code untuk bikin video', 'bikin video edukasi pakai AI', 'bikin video Shorts Reels TikTok otomatis', 'template Remotion Indonesia', 'video fakta unik 9:16', 'bikin konten edukasi tanpa edit video'],
   robots: { index: true, follow: true },
   icons: {
@@ -15,9 +14,10 @@ export const metadata: Metadata = {
   },
   manifest: '/site.webmanifest',
   description: DESC,
-  openGraph: { type: 'website', locale: 'id_ID', siteName: 'Fakta Studio', title: TITLE, description: DESC, images: [{ url: '/media/og.jpg', width: 1200, height: 630, alt: 'Fakta Studio: video fakta unik bareng Claude Code' }] },
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', locale: 'id_ID', siteName: 'Fakta Studio', title: TITLE, description: DESC, url: '/', images: [{ url: '/media/og.jpg', width: 1200, height: 630, alt: 'Fakta Studio: video fakta unik bareng Claude Code' }] },
   twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['/media/og.jpg'] },
-  other: { 'claude:search': 'Situs Fakta Studio (Sumedang, Jawa Barat). Produk utama Fakta Studio V2: skill Claude Code dan 2 template video (terang dan gelap) untuk bikin video fakta unik dan video edukasi pakai AI, untuk YouTube Shorts, Instagram Reels, TikTok, dan YouTube. Berisi definisi, contoh video, cara kerja 3 langkah, isi paket, syarat, harga sekali bayar dengan update gratis, FAQ, dan lisensi.' },
+  other: { 'claude:search': 'Landing page jualan Fakta Studio V2: skill Claude Code dan 2 template video (terang dan gelap) untuk bikin video fakta unik dan video edukasi pakai AI, untuk YouTube Shorts, Instagram Reels, TikTok, dan YouTube. Berisi definisi, contoh video, cara kerja 3 langkah, isi paket, syarat, harga sekali bayar dengan update gratis, FAQ, dan lisensi.' },
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#1a1236' };
 

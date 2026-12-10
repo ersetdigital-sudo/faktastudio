@@ -2,22 +2,17 @@ import Link from 'next/link';
 import { ChevronRight, Download } from 'lucide-react';
 import { muatAkun, AkunShell } from './data';
 import { KATEGORI } from '../kategori';
-import { format, ikonKat, ukuranTeks, skillDari, type FileRow } from './info';
-import { SKILLS } from '../../site';
+import { KOLOM, format, ikonKat, ukuranTeks, type FileRow } from './info';
 import { DetailFile } from './DetailFile';
 import { Laci } from '../Laci';
 
 export default async function Unduhan({ searchParams }: { searchParams: Promise<{ f?: string }> }) {
   const [ctx, { f: buka }] = await Promise.all([muatAkun(), searchParams]);
-  const { data } = await ctx.s.from('unduhan').select('*').order('urutan').order('created_at', { ascending: false });
+  const { data } = await ctx.s.from('unduhan').select(KOLOM).order('urutan').order('created_at', { ascending: false });
   const files = (data ?? []) as FileRow[];
   const aktif = ctx.aktif;
-  const perKat = (list: FileRow[]) => Object.entries(Object.groupBy(list, (f) => f.kategori))
+  const grup = Object.entries(Object.groupBy(files, (f) => f.kategori))
     .sort(([a], [b]) => (KATEGORI.indexOf(a) + 1 || 99) - (KATEGORI.indexOf(b) + 1 || 99));
-  // Urutan skill mengikuti katalog situs; skill yang belum terdaftar ditaruh di akhir.
-  const urutSkill = (s: string) => SKILLS.findIndex((x) => x.slug === s) + 1 || 99;
-  const perSkill = Object.entries(Object.groupBy(files, skillDari)).sort(([a], [b]) => urutSkill(a) - urutSkill(b))
-    .map(([slug, list]) => ({ slug, nama: SKILLS.find((x) => x.slug === slug)?.nama ?? slug, grup: perKat(list!) }));
   // "Terbaru" hanya kalau ada file lama di kategori yang sama (selisih > 1 jam), supaya unggahan sekaligus tidak ditandai.
   const terbaru = (list: FileRow[], f: FileRow) => {
     const t = list.map((x) => +new Date(x.created_at));
@@ -27,13 +22,9 @@ export default async function Unduhan({ searchParams }: { searchParams: Promise<
   return (
     <AkunShell href="/akun" ctx={ctx} judul="Unduhan" sub={aktif ? `Halo, ${ctx.nama}! Akses kamu aktif. Klik file untuk lihat detailnya.` : 'Akses belum aktif. Kalau sudah transfer, kabari kami via WhatsApp ya.'}>
       <section className="m-card" id="unduhan">
-        {!aktif ? <p className="m-muted">Muncul setelah pembayaran dikonfirmasi.</p> : perSkill.length ? (
-          <div className="m-form" style={{ gap: 26 }}>
-            {perSkill.map((sk) => (
-            <div key={sk.slug} className="d-skill">
-              <h2 className="d-skill-h">{sk.nama}<small>Skill</small></h2>
-            <div className="m-form" style={{ gap: 18 }}>
-            {sk.grup.map(([kat, list]) => { const K = ikonKat(kat); return (
+        {!aktif ? <p className="m-muted">Muncul setelah pembayaran dikonfirmasi.</p> : grup.length ? (
+          <div className="m-form" style={{ gap: 18 }}>
+            {grup.map(([kat, list]) => { const K = ikonKat(kat); return (
               <div key={kat}>
                 <h3 className="d-kat"><span><K size={18} strokeWidth={1.75} aria-hidden /></span>{kat}</h3>
                 <ul className="m-list">
@@ -50,9 +41,6 @@ export default async function Unduhan({ searchParams }: { searchParams: Promise<
                 </ul>
               </div>
             ); })}
-            </div>
-            </div>
-            ))}
           </div>
         ) : <p className="m-muted">Belum ada file. Sebentar lagi kami unggah.</p>}
       </section>
