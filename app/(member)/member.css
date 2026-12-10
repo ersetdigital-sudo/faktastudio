@@ -195,3 +195,12 @@ section[id]{scroll-margin-top:16px}
 .c-state .btn{margin-top:6px}
 @media (max-width:820px){.c-grid{grid-template-columns:1fr}.c-sum{position:static}}
 .d-lapor{display:block;margin-top:4px;font-size:12px!important;font-weight:700;color:var(--pri)!important}
+.c-bar{display:grid}.c-bar-total,.c-sm{display:none}
+@media (max-width:820px){
+  .c-page:has(.c-bar){padding-bottom:96px}
+  .c-bar{position:fixed;z-index:40;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:2.5px solid var(--ink);box-shadow:0 -8px 24px rgba(26,18,54,.08)}
+  .c-bar-total{display:grid;flex:none}.c-bar-total small{font-size:12px;color:var(--muted);font-weight:600}.c-bar-total b{font:800 18px/1.1 var(--display)}
+  .c-bar .btn{flex:1;justify-content:center;padding:13px 14px;font-size:15px;line-height:1.2}
+  html.s-kunci .c-bar{display:none}
+  .c-bar .c-lg{display:none}.c-bar .c-sm{display:inline}
+}

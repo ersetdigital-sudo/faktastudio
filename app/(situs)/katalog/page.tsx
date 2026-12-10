@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Arrow } from '../../blok';
 import { rupiah, SITE_URL } from '../../config';
+import { BadgeCheck, FolderDown, RefreshCw } from 'lucide-react';
 import { meta, Ld, SKILLS } from '../../site';
 import Crumb from '../Crumb';
 
@@ -20,19 +21,24 @@ export default function Katalog() {
         <Crumb items={[['Beranda', '/'], ['Katalog', '/katalog']]} />
         <h1>Katalog skill</h1>
         <p className="lead">Tiap skill mengajari Claude Code satu jenis pekerjaan sampai beres. Dipakai di Claude Code (menu Code di aplikasi Claude Desktop) dengan langganan Claude berbayar.</p>
+        <ul className="k-trust">
+          <li><BadgeCheck size={20} strokeWidth={2} aria-hidden /><span><b>Sekali bayar</b>Bukan langganan</span></li>
+          <li><RefreshCw size={20} strokeWidth={2} aria-hidden /><span><b>Update gratis</b>Versi baru ikut terkirim</span></li>
+          <li><FolderDown size={20} strokeWidth={2} aria-hidden /><span><b>Unduh di member area</b>File dan panduan di satu tempat</span></li>
+        </ul>
       </section>
       <section className="wrap s-sec">
         <div className="s-grid">
           {SKILLS.map((s) => (
-            <article className="s-card" key={s.slug}>
+            <article className="s-card k-card" key={s.slug}>
               <Link className="s-media" href={s.href} tabIndex={-1} aria-hidden="true"><img src={s.poster} alt="" width={720} height={1280} loading="lazy" /></Link>
               <div className="s-body">
-                <span className="s-tag">{s.status === 'tersedia' ? 'Tersedia' : 'Segera hadir'}</span>
+                <div className="k-badges"><span className="s-tag">{s.status === 'tersedia' ? 'Tersedia' : 'Segera hadir'}</span><span className="s-tag soon">{s.untuk.split(' untuk ')[0]}</span></div>
                 <h2><Link href={s.href} style={{ textDecoration: 'none' }}>{s.nama}</Link></h2>
                 <p>{s.ringkas}</p>
                 <p className="s-note" style={{ marginTop: 0 }}>{s.untuk}</p>
               </div>
-              <div className="s-foot"><Link className="btn pri" href={s.href}>Lihat detail <Arrow /></Link><b>{rupiah(s.harga)}</b><small>sekali bayar</small></div>
+              <div className="s-foot k-foot"><span className="k-harga"><b>{rupiah(s.harga)}</b><small>sekali bayar</small></span><Link className="btn pri" href={s.href}>Detail <Arrow /></Link></div>
             </article>
           ))}
           <article className="s-card soon">

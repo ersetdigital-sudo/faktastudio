@@ -56,7 +56,7 @@ export default async function Checkout({ searchParams }: { searchParams: Promise
                   );
                 })}
               </fieldset>
-              <Kirim />
+              <Kirim total={rupiah(PRICE)} />
               <p className="m-muted c-safe"><ShieldCheck size={16} strokeWidth={2} aria-hidden />Nomor rekening dan instruksi muncul setelah klik tombol di atas.</p>
             </form>
           ) : (
