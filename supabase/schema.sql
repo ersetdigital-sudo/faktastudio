@@ -119,3 +119,6 @@ grant execute on function public.admin_buat_akun to authenticated;
 
 -- File unduhan per kategori (Skill, Panduan, Prompt, ...) dan urutan tampil.
 alter table public.unduhan add column kategori text not null default 'Lainnya', add column urutan integer not null default 0;
+
+-- Detail file untuk pembeli: deskripsi, isi (satu poin per baris), cara pakai (satu langkah per baris), ukuran byte.
+alter table public.unduhan add column deskripsi text, add column isi text, add column cara text, add column ukuran bigint;

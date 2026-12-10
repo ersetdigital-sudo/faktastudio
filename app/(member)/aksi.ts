@@ -78,6 +78,7 @@ export async function simpanFile(f: FormData) {
   const { error } = await s.from('unduhan').update({
     judul: teks(f, 'judul'), versi: teks(f, 'versi') || null, catatan: teks(f, 'catatan') || null,
     kategori: teks(f, 'kategori') || 'Lainnya', urutan: Number(teks(f, 'urutan')) || 0,
+    deskripsi: teks(f, 'deskripsi') || null, isi: teks(f, 'isi') || null, cara: teks(f, 'cara') || null,
   }).eq('id', Number(teks(f, 'id')));
   if (error) throw new Error(error.message);
   revalidatePath('/admin');

@@ -163,6 +163,9 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
                         <label>Urutan<input className="m-in" name="urutan" type="number" defaultValue={f.urutan} /></label>
                       </div>
                       <label>Catatan<input className="m-in" name="catatan" defaultValue={f.catatan ?? ''} /></label>
+                      <label>Deskripsi (tampil di detail pembeli)<textarea className="m-in" name="deskripsi" defaultValue={f.deskripsi ?? ''} /></label>
+                      <label>Isinya (satu poin per baris)<textarea className="m-in" name="isi" defaultValue={f.isi ?? ''} /></label>
+                      <label>Cara pakai (satu langkah per baris)<textarea className="m-in" name="cara" defaultValue={f.cara ?? ''} /></label>
                       <button className="btn out sm">Simpan</button>
                     </form>
                     <form action={hapusFile} className="m-row" style={{ marginTop: 10 }}>

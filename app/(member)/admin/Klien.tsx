@@ -51,7 +51,7 @@ export function Upload() {
       const up = await s.storage.from('paket').upload(path, file);
       if (up.error) return setInfo(`Gagal unggah ${file.name}: ${up.error.message}`);
       const judul = files.length === 1 && judulForm ? judulForm : file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
-      const ins = await s.from('unduhan').insert({ judul, kategori, versi: String(f.get('versi')) || null, catatan: String(f.get('catatan')) || null, path });
+      const ins = await s.from('unduhan').insert({ judul, kategori, versi: String(f.get('versi')) || null, catatan: String(f.get('catatan')) || null, path, ukuran: file.size });
       if (ins.error) return setInfo(`${file.name} terunggah tapi gagal dicatat: ${ins.error.message}`);
     }
     location.reload();
