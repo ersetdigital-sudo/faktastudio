@@ -1,3 +1,4 @@
+import { InputPassword } from '../InputPassword';
 import { masuk } from '../aksi';
 import { WA_NUMBER } from '../../config';
 import { Mark } from '../Shell';
@@ -13,7 +14,7 @@ export default async function Masuk({ searchParams }: { searchParams: Promise<{ 
       {salah && <p className="m-err" style={{ marginBottom: 12 }}>Email atau password salah. Coba lagi ya.</p>}
       <form action={masuk} className="m-form">
         <label>Email<input className="m-in" name="email" type="email" autoComplete="email" required /></label>
-        <label>Password<input className="m-in" name="password" type="password" autoComplete="current-password" required /></label>
+        <label>Password<InputPassword name="password" autoComplete="current-password" required /></label>
         <button className="btn pri">Masuk</button>
       </form>
       <p className="m-muted" style={{ marginTop: 14 }}>Lupa password atau belum dapat akun? <a href={lupa} rel="noopener">Chat WhatsApp</a></p>

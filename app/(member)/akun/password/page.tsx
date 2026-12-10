@@ -1,3 +1,4 @@
+import { InputPassword } from '../../InputPassword';
 import { muatAkun, AkunShell } from '../data';
 import { gantiPassword } from '../../aksi';
 
@@ -11,7 +12,7 @@ export default async function Password({ searchParams }: { searchParams: Promise
       <section className="m-card" id="password">
                 {pw && <p className={pw[0]} style={{ marginBottom: 12 }}>{pw[1]}</p>}
         <form action={gantiPassword} className="m-form">
-          <label>Password baru (minimal 8 karakter)<input className="m-in" name="password" type="password" minLength={8} autoComplete="new-password" required /></label>
+          <label>Password baru (minimal 8 karakter)<InputPassword name="password" minLength={8} autoComplete="new-password" required /></label>
           <button className="btn out">Simpan password</button>
         </form>
       </section>
