@@ -38,6 +38,7 @@ export async function tambahPesanan(f: FormData) {
   });
   if (error) throw new Error('Gagal simpan pesanan: ' + error.message);
   revalidatePath('/admin');
+  redirect('/admin?tab=pesanan'); // tutup panel Tambah pesanan
 }
 
 export async function simpanPesanan(f: FormData) {
@@ -68,4 +69,26 @@ export async function aktifkan(_: HasilAktif, f: FormData): Promise<HasilAktif> 
   if (error) return { pesan: 'Gagal update pesanan: ' + error.message };
   revalidatePath('/admin');
   return { pesan: akun.baru ? 'Akses aktif, akun baru dibuat.' : 'Akses aktif (akun sudah ada, password tidak berubah).', email: o.email, password: akun.baru ? password : undefined, wa: o.wa ?? undefined };
+}
+
+// ---------- File unduhan ----------
+
+export async function simpanFile(f: FormData) {
+  const { s } = await wajibAdmin();
+  const { error } = await s.from('unduhan').update({
+    judul: teks(f, 'judul'), versi: teks(f, 'versi') || null, catatan: teks(f, 'catatan') || null,
+    kategori: teks(f, 'kategori') || 'Lainnya', urutan: Number(teks(f, 'urutan')) || 0,
+  }).eq('id', Number(teks(f, 'id')));
+  if (error) throw new Error(error.message);
+  revalidatePath('/admin');
+}
+
+export async function hapusFile(f: FormData) {
+  const { s } = await wajibAdmin();
+  const { data: row } = await s.from('unduhan').select('path').eq('id', Number(teks(f, 'id'))).single();
+  if (!row) return;
+  await s.storage.from('paket').remove([row.path]); // RLS storage: hanya admin
+  const { error } = await s.from('unduhan').delete().eq('id', Number(teks(f, 'id')));
+  if (error) throw new Error(error.message);
+  revalidatePath('/admin');
 }

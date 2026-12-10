@@ -1,4 +1,4 @@
-import { SITE_URL, BUY_URL, WA_URL, WA_TAMPIL, PRICE, PRICE_NORMAL, SHOW_PREVIEW_NOTE, rupiah } from './config';
+import { SITE_URL, BUY_URL, LYNK_URL, WA_URL, WA_TAMPIL, PRICE, PRICE_NORMAL, SHOW_PREVIEW_NOTE, rupiah } from './config';
 import { DESC, DEF, faq } from './content';
 import Interaktif from './Interaktif';
 
@@ -86,9 +86,10 @@ const pack: string[] = [
   'Panduan PDF dan contoh prompt tinggal salin',
   'File lisensi font dan kode yang diadaptasi',
 ]
-const need: [string, string][] = [
-  ['Claude Code + langganan Claude berbayar', 'wajib'], ['Akun ElevenLabs (pengisi suara AI) atau suara sendiri', 'wajib'], ['Node.js 20+, gratis', 'wajib'], ['Google Chrome', 'wajib'],
-  ['ffmpeg, pengolah video (gratis)', 'wajib'], ['Python dan faster-whisper, pembuat subtitle (gratis)', 'wajib'], ['Akun Tripo, untuk cover 3D', 'opsional'],
+const need: [string, string, string[]][] = [
+  ['Dibayar terpisah', 'bayar', ['Claude Code + langganan Claude berbayar', 'Akun ElevenLabs (pengisi suara AI) atau suara sendiri']],
+  ['Gratis, dipandu Claude', 'gratis', ['Node.js 20+', 'Google Chrome', 'ffmpeg, pengolah video', 'Python dan faster-whisper, pembuat subtitle']],
+  ['Opsional', 'ops', ['Akun Tripo, untuk cover 3D']],
 ];
 
 const Check = () => <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" /><path d="M5.6 10.4l2.9 2.8 5.9-6.2" fill="none" stroke="#fff" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" /></svg>;
@@ -292,19 +293,17 @@ export default function Page() {
         <section className="band" id="cocok">
           <div className="wrap">
             <div className="head center rv"><h2>Cocok buat siapa?</h2><p className="lead">Buat kamu yang mau bikin konten edukasi rutin tanpa edit video sendiri.</p></div>
-            <div className="panel rv">
-              <div className="panel-l"><h3>Cocok buat</h3><p>Butuh konten rutin, waktu terbatas</p></div>
-              <div className="panel-r">
+            <div className="fit rv">
+              <h3 className="fit-h">Cocok buat <span>Butuh konten rutin, waktu terbatas</span></h3>
+              <div className="fit-grid">
                 {who.map(([t, p, h]) => (
-                  <article className="ptile" key={t}><span className="pdot" aria-hidden="true">{t.charAt(0)}</span><div><h4>{t}</h4><p className="pain">{p}</p><p>{h}</p></div></article>
+                  <article className="fit-item" key={t}><span className="pdot" aria-hidden="true">{t.charAt(0)}</span><div><h4>{t}</h4><p className="pain">{p}</p><p>{h}</p></div></article>
                 ))}
               </div>
-            </div>
-            <div className="panel alt rv">
-              <div className="panel-l"><h3>Kurang cocok</h3><p>Biar kamu nggak salah beli</p></div>
-              <div className="panel-r">
-                {['Mau edit video rekaman kamera', 'Cari video dari footage AI', 'Cuma punya Claude chat biasa', 'Cari jaminan views atau viral'].map((x) => <div className="ptile sm" key={x}><span className="xdot" aria-hidden="true">×</span><p>{x}</p></div>)}
-              </div>
+              <h3 className="fit-h">Kurang cocok <span>Biar kamu nggak salah beli</span></h3>
+              <ul className="fit-no">
+                {['Mau edit video rekaman kamera', 'Cari video dari footage AI', 'Cuma punya Claude chat biasa', 'Cari jaminan views atau viral'].map((x) => <li key={x}><span className="xdot" aria-hidden="true">×</span>{x}</li>)}
+              </ul>
             </div>
             <div className="center rv" style={{ marginTop: 28 }}><a className="btn pri lg" href="#harga">Ini gue banget, lihat harganya <Arrow /></a></div>
           </div>
@@ -381,17 +380,21 @@ export default function Page() {
             </div>
             <div className="offer rv">
               <div className="ocard">
-                <div className="otags"><span className="tag-lime">Harga perkenalan</span><span className="tag-ink">Hemat {rupiah(PRICE_NORMAL - PRICE)}</span><span className="tag-pri">Update gratis</span></div>
+                <div className="otags"><span className="tag-lime">Harga perkenalan</span><span className="tag-save">Hemat {rupiah(PRICE_NORMAL - PRICE)}</span></div>
                 <p className="oname">Fakta Studio V2, paket lengkap</p>
-                <div className="obig" aria-label={`Harga perkenalan ${rupiah(PRICE)}, harga normal ${rupiah(PRICE_NORMAL)}`}><s>{rupiah(PRICE_NORMAL)}</s><b>{rupiah(PRICE)}</b></div>
+                <div className="obig" aria-label={`Harga perkenalan ${rupiah(PRICE)}, harga normal ${rupiah(PRICE_NORMAL)}`}><b>{rupiah(PRICE)}</b><s>{rupiah(PRICE_NORMAL)}</s></div>
+                <p className="ofine">Sekali bayar · update gratis</p>
                 <ul className="inc">{pack.map((x) => <li key={x}><Check />{x}</li>)}</ul>
-                <a className="btn pri xl" href={BUY_URL} rel="noopener">Beli sekarang &amp; mulai bikin <Arrow /></a>
+                <a className="btn lime xl" href={BUY_URL} rel="noopener">{LYNK_URL ? 'Beli sekarang & mulai bikin' : 'Beli lewat WhatsApp'} <Arrow /></a>
+                {!LYNK_URL && <p className="ogar">Bayar via transfer, dikonfirmasi manual lewat WhatsApp.</p>}
                 <a className="olink" href={WA_URL} rel="noopener">Masih ragu? Tanya dulu via WhatsApp</a>
               </div>
               <div className="need">
                 <h3>Yang perlu kamu siapkan</h3>
                 <p>Dibayar atau dipasang terpisah. Claude bantu cek komputermu sampai muncul "Siap bikin video".</p>
-                <ul>{need.map(([n, st]) => <li key={n}><span>{n}</span><em className={st}>{st}</em></li>)}</ul>
+                {need.map(([g, k, items]) => (
+                  <div className={`ngrp ${k}`} key={g}><h4>{g}</h4><ul>{items.map((n) => <li key={n}>{n}</li>)}</ul></div>
+                ))}
                 <p className="small">Paket gratis ElevenLabs tidak boleh untuk konten komersial. Model Tripo tidak ikut paket.</p>
               </div>
             </div>

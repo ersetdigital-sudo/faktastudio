@@ -116,3 +116,6 @@ begin
 end $$;
 revoke execute on function public.admin_buat_akun from public, anon;
 grant execute on function public.admin_buat_akun to authenticated;
+
+-- File unduhan per kategori (Skill, Panduan, Prompt, ...) dan urutan tampil.
+alter table public.unduhan add column kategori text not null default 'Lainnya', add column urutan integer not null default 0;
