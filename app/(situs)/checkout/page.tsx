@@ -25,7 +25,7 @@ export default async function Checkout({ searchParams }: { searchParams: Promise
   const s = await sb();
   const { data } = await s.from('metode_bayar').select('id, jenis, nama, nomor, atas_nama, petunjuk, gambar_url').eq('aktif', true).order('urutan').order('id');
   const metode = (data ?? []) as Metode[];
-  const { data: ad } = await s.from('addons').select('id, nama, deskripsi, harga').eq('aktif', true).order('urutan').order('id');
+  const { data: ad } = await s.from('addons').select('id, nama, deskripsi, harga, ikon, gambar_url, badge').eq('aktif', true).order('urutan').order('id');
   const addons = (ad ?? []) as AddonPublik[];
 
   return (

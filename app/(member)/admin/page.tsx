@@ -22,7 +22,7 @@ const JUDUL: Record<string, [string, string]> = {
   pelanggan: ['Pelanggan', 'Semua orang yang pernah pesan'],
   file: ['File unduhan', 'Paket dan update yang tampil di member'],
   metode: ['Metode bayar', 'Pilihan pembayaran yang tampil di halaman checkout'],
-  addon: ['Add-ons', 'Produk tambahan opsional di halaman checkout'],
+  addon: ['Add-Ons', 'Produk tambahan opsional di halaman checkout'],
 };
 // Semua waktu ditampilkan dalam WIB (server Vercel berjalan di UTC).
 const tgl = (d: string) => new Date(d).toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', year: 'numeric' });
@@ -73,7 +73,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
     { href: '/admin?tab=pelanggan', label: 'Pelanggan', Icon: Users, aktif: tab === 'pelanggan' },
     { href: '/admin?tab=file', label: 'File unduhan', Icon: FolderDown, aktif: tab === 'file' },
     { href: '/admin?tab=metode', label: 'Metode bayar', Icon: CreditCard, aktif: tab === 'metode' },
-    { href: '/admin?tab=addon', label: 'Add-ons', Icon: PackagePlus, aktif: tab === 'addon' },
+    { href: '/admin?tab=addon', label: 'Add-Ons', Icon: PackagePlus, aktif: tab === 'addon' },
     { href: '/akun', label: 'Lihat sebagai pelanggan', Icon: Eye },
   ];
   const tombolTambah = <Link className="btn pri sm" href="/admin?tab=pesanan&tambah=1"><Plus {...IKON} aria-hidden />Tambah pesanan</Link>;
@@ -101,7 +101,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
   );
 
   return (
-    <Shell menu={menu} judul={JUDUL[tab][0]} sub={JUDUL[tab][1]} email={user.email} aksi={tab === 'file' ? undefined : tab === 'metode' ? <Link className="btn pri sm" href="/admin?tab=metode&metode=baru" scroll={false}><Plus {...IKON} aria-hidden />Tambah metode</Link> : tab === 'addon' ? <Link className="btn pri sm" href="/admin?tab=addon&metode=baru" scroll={false}><Plus {...IKON} aria-hidden />Tambah add-on</Link> : tombolTambah}>
+    <Shell menu={menu} judul={JUDUL[tab][0]} sub={JUDUL[tab][1]} email={user.email} aksi={tab === 'file' ? undefined : tab === 'metode' ? <Link className="btn pri sm" href="/admin?tab=metode&metode=baru" scroll={false}><Plus {...IKON} aria-hidden />Tambah metode</Link> : tab === 'addon' ? <Link className="btn pri sm" href="/admin?tab=addon&metode=baru" scroll={false}><Plus {...IKON} aria-hidden />Tambah Add-On</Link> : tombolTambah}>
       {!process.env.RESEND_API_KEY && (tab === 'ringkasan' || tab === 'pesanan') && (
         <p className="m-err" style={{ fontWeight: 500 }}><b>Email otomatis belum aktif.</b> Tambahkan RESEND_API_KEY (sama dengan password SMTP Resend di Supabase) di Vercel → Settings → Environment Variables, lalu Redeploy. Sampai itu, kirim akses lewat WA.</p>
       )}

@@ -168,13 +168,14 @@ export async function urutkanMetode(ids: number[]): Promise<Hasil> {
 
 // ---------- Add-ons (produk tambahan opsional di /checkout) ----------
 
-export type DataAddon = { nama: string; deskripsi: string; harga: number; aktif: boolean };
+export type DataAddon = { nama: string; deskripsi: string; harga: number; aktif: boolean; ikon: string; gambar_url: string; badge: string };
 
 export async function simpanAddon(id: number | null, d: DataAddon): Promise<Hasil> {
   const { s } = await wajibAdmin();
   if (!d.nama.trim()) return { ok: false, pesan: 'Nama add-on wajib diisi.' };
   if (!Number.isInteger(d.harga) || d.harga < 0) return { ok: false, pesan: 'Harga harus angka (rupiah, tanpa titik).' };
-  const isi = { nama: d.nama.trim(), deskripsi: d.deskripsi.trim() || null, harga: d.harga, aktif: d.aktif };
+  if (d.badge.trim().length > 20) return { ok: false, pesan: 'Label maksimal 20 huruf.' };
+  const isi = { nama: d.nama.trim(), deskripsi: d.deskripsi.trim() || null, harga: d.harga, aktif: d.aktif, ikon: d.ikon || null, gambar_url: d.gambar_url || null, badge: d.badge.trim() || null };
   if (id) {
     const { error } = await s.from('addons').update(isi).eq('id', id);
     if (error) return { ok: false, pesan: 'Gagal menyimpan: ' + error.message };
