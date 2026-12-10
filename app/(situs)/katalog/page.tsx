@@ -8,7 +8,7 @@ import Crumb from '../Crumb';
 export const metadata: Metadata = meta({
   title: 'Katalog Skill Claude Code',
   description: 'Daftar skill Claude Code buatan Fakta Studio untuk kreator Indonesia. Mulai dari Fakta Studio, skill untuk bikin video fakta unik bersumber. Skill lain menyusul.',
-  path: '/skill',
+  path: '/katalog',
 });
 
 export default function Katalog() {
@@ -17,7 +17,7 @@ export default function Katalog() {
     <main id="isi">
       <Ld data={list} />
       <section className="wrap s-hero">
-        <Crumb items={[['Beranda', '/'], ['Skill', '/skill']]} />
+        <Crumb items={[['Beranda', '/'], ['Katalog', '/katalog']]} />
         <h1>Katalog skill</h1>
         <p className="lead">Tiap skill mengajari Claude Code satu jenis pekerjaan sampai beres. Dipakai di Claude Code (menu Code di aplikasi Claude Desktop) dengan langganan Claude berbayar.</p>
       </section>
