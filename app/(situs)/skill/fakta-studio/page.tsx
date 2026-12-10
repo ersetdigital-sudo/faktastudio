@@ -1,33 +1,36 @@
-import { SITE_URL, BUY_URL, LYNK_URL, WA_URL, WA_TAMPIL, PRICE, PRICE_NORMAL, SHOW_PREVIEW_NOTE, rupiah } from './config';
-import { DESC, DEF, faq } from './content';
-import Interaktif from './Interaktif';
+import type { Metadata } from 'next';
+import { SITE_URL, BUY_URL, WA_URL, PRICE, SHOW_PREVIEW_NOTE, rupiah } from '../../../config';
+import { TITLE, DESC, DEF } from '../../../content';
+import Interaktif from '../../../Interaktif';
+import { Check, Arrow, Penawaran, DaftarFaq } from '../../../blok';
+import { meta, crumbLd, Ld, ORG_ID } from '../../../site';
 import { BadgeCheck, Clapperboard, Image as ImageIcon, PenLine, type LucideIcon } from 'lucide-react';
 
 const og = `${SITE_URL}/media/og.jpg`;
 const vid = (name: string, description: string, file: string, poster: string, duration: string) => ({
   '@context': 'https://schema.org', '@type': 'VideoObject', name, description, inLanguage: 'id',
   thumbnailUrl: `${SITE_URL}/media/${poster}`, contentUrl: `${SITE_URL}/media/${file}`, uploadDate: '2026-12-09', duration,
-  publisher: { '@type': 'Organization', name: 'Fakta Studio' },
+  publisher: { '@id': ORG_ID },
 });
 const ld = [
-  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Fakta Studio', url: `${SITE_URL}/`, logo: og },
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Fakta Studio', url: `${SITE_URL}/`, inLanguage: 'id' },
   {
-    '@context': 'https://schema.org', '@type': ['Product', 'SoftwareApplication'], name: 'Fakta Studio V2, skill Claude Code untuk video fakta unik', brand: { '@type': 'Brand', name: 'Fakta Studio' },
+    '@context': 'https://schema.org', '@type': ['Product', 'SoftwareApplication'], name: 'Fakta Studio V2, skill Claude Code untuk video fakta unik', brand: { '@type': 'Brand', name: 'Fakta Studio' }, manufacturer: { '@id': ORG_ID }, url: `${SITE_URL}/skill/fakta-studio`,
     description: DEF, image: [og, `${SITE_URL}/media/cover-bawang.jpg`, `${SITE_URL}/media/thumb16-light.jpg`],
     applicationCategory: 'MultimediaApplication', operatingSystem: 'Windows, macOS, Linux (lewat Claude Code)', inLanguage: 'id',
     category: 'Skill Claude Code untuk video', keywords: 'skill Claude Code, video fakta unik, template video fakta unik, video edukasi AI, Shorts, Reels, TikTok',
-    offers: { '@type': 'Offer', price: String(PRICE), priceCurrency: 'IDR', availability: 'https://schema.org/InStock', url: `${SITE_URL}/` },
+    offers: { '@type': 'Offer', price: String(PRICE), priceCurrency: 'IDR', availability: 'https://schema.org/InStock', url: `${SITE_URL}/skill/fakta-studio`, seller: { '@id': ORG_ID } },
   },
   vid('Kenapa motong bawang bikin nangis? Contoh video pendek Fakta Studio', 'Contoh video fakta unik 9:16 untuk Shorts, Reels, dan TikTok yang dibuat dengan Fakta Studio dan Claude Code.', 'bawang.mp4', 'bawang-poster.jpg', 'PT45S'),
   vid('Kenapa motong bawang bikin nangis? Versi video panjang YouTube', 'Contoh video edukasi panjang 16:9 untuk YouTube, dibagi 8 bagian, dibuat dengan Fakta Studio dan Claude Code.', 'panjang.mp4', 'panjang-poster-awal.jpg', 'PT4M42S'),
   vid('Kenapa susah berhenti scroll? Contoh template terang', 'Contoh video pendek fakta unik dengan template terang Fakta Studio.', 'short-terang-suara.mp4', 'short-terang-suara-poster.jpg', 'PT58S'),
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  crumbLd([['Beranda', '/'], ['Skill', '/skill'], ['Fakta Studio', '/skill/fakta-studio']]),
 ];
+
+export const metadata: Metadata = meta({ title: TITLE, description: DESC, path: '/skill/fakta-studio', absolut: true });
 
 // Versi hemat untuk tampil di halaman (asli tetap disimpan, JSON-LD & og tetap pakai .jpg):
 // gambar .jpg -> .webp, video contoh -> *-hemat.mp4 (dikompres ulang, kemiripan >99%).
-const m = (f: string) => 'media/' + f.replace(/\.jpg$/, '.webp').replace(/^(bawang|short-terang-suara|short-gelap-suara|bawang-gelap-suara)\.mp4$/, '$1-hemat.mp4');
+const m = (f: string) => '/media/' + f.replace(/\.jpg$/, '.webp').replace(/^(bawang|short-terang-suara|short-gelap-suara|bawang-gelap-suara)\.mp4$/, '$1-hemat.mp4');
 // pemilih template di bagian harga: [judul episode, file video, poster, label durasi]
 type Ep = [string, string, string, string];
 const pilih: { id: string; nama: string; sub: string; judul: string; desc: string; ciri: string[]; eps: Ep[]; note?: string; thumb?: string; wide?: boolean }[] = [
@@ -77,26 +80,7 @@ const compare: [string, string, string][] = [
   ['Revisi', 'Edit ulang, export dari awal', 'Cukup bilang lewat chat, yang diubah bagian itu saja'],
   ['Posting', 'Siapkan cover dan caption satu per satu', 'Satu folder per video, isi per platform'],
 ];
-const pack: string[] = [
-  'Skill Fakta Studio, sekali pasang dipakai terus',
-  '2 template siap pakai: Terang dan Gelap',
-  'Update gratis, termasuk template baru nanti',
-  'Bisa video pendek dan video panjang YouTube',
-  'Cover dan thumbnail jadi otomatis',
-  'Cek otomatis komputermu sudah siap atau belum',
-  'Panduan PDF dan contoh prompt tinggal salin',
-  'File lisensi font dan kode yang diadaptasi',
-]
-const need: [string, string, string[]][] = [
-  ['Dibayar terpisah', 'bayar', ['Claude Code + langganan Claude berbayar', 'Akun ElevenLabs (pengisi suara AI) atau suara sendiri']],
-  ['Gratis, dipandu Claude', 'gratis', ['Node.js 20+', 'Google Chrome', 'ffmpeg, pengolah video', 'Python dan faster-whisper, pembuat subtitle']],
-  ['Opsional', 'ops', ['Akun Tripo, untuk cover 3D']],
-];
 
-const Check = () => <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" /><path d="M5.6 10.4l2.9 2.8 5.9-6.2" fill="none" stroke="#fff" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-const Arrow = () => <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-const Mark = () => <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><defs><linearGradient id="fsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6a4fd0" /><stop offset="1" stopColor="#38228a" /></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#fsg)" /><path d="M16 13.2v13.6c0 .9 1 1.5 1.8 1l10.6-6.8c.7-.5.7-1.5 0-2l-10.6-6.8c-.8-.5-1.8.1-1.8 1z" fill="#fff" /><circle cx="31" cy="9" r="5" fill="#d6f36a" stroke="#fff" strokeWidth="2" /></svg>;
-const Logo = () => <a className="logo" href="#" aria-label="Fakta Studio, ke atas"><Mark /><span className="wm"><b>fakta</b><i>studio</i><em>V2</em></span></a>;
 // hasil per platform, contoh asli episode bawang dari paket: [nama, kelas warna, gambar, isi, cuplikan caption, layar lebar?]
 // Ikon kecil penanda platform tujuan (bukan logo resmi/kerja sama).
 const PlatIco = ({ k }: { k: string }) => (
@@ -130,20 +114,10 @@ const Ico = ({ n }: { n: string }) => {
 export default function Page() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <Ld data={ld} />
       {SHOW_PREVIEW_NOTE && <div className="preview">Pratinjau: tombol beli dan WhatsApp masih memakai link sementara.</div>}
-      <div className="topbar"><div className="wrap row"><span>Bikin video edukasi pakai AI · Shorts, Reels, TikTok, YouTube</span><nav aria-label="Bantuan"><a href="#faq">FAQ</a><a href="/masuk">Masuk member</a><a href={WA_URL} rel="noopener">WhatsApp</a></nav></div></div>
-      <header className="top">
-        <div className="wrap row">
-          <Logo />
-          <nav className="nav" aria-label="Navigasi">
-            <a href="#contoh">Contoh</a><a href="#cara-kerja">Cara kerja</a><a href="#cocok">Cocok buat siapa</a><a href="#harga">Harga</a><a href="#faq">FAQ</a>
-          </nav>
-          <div className="top-cta"><a className="btn out sm hide-s" href="#contoh">Lihat contoh</a><a className="btn pri sm" href="#harga">Mulai sekarang</a></div>
-        </div>
-      </header>
 
-      <main>
+      <main id="isi">
         <section className="hero">
           <div className="wrap hero-grid">
             <div className="h-head">
@@ -380,26 +354,7 @@ export default function Page() {
                 <div className="pk-soon"><span className="tsoon">Segera hadir</span><b>Template baru</b><span>Lagi disiapkan. Pembeli dapat gratis lewat update.</span></div>
               </div>
             </div>
-            <div className="offer rv">
-              <div className="ocard">
-                <div className="otags"><span className="tag-lime">Harga perkenalan</span><span className="tag-save">Hemat {rupiah(PRICE_NORMAL - PRICE)}</span></div>
-                <p className="oname">Fakta Studio V2, paket lengkap</p>
-                <div className="obig" aria-label={`Harga perkenalan ${rupiah(PRICE)}, harga normal ${rupiah(PRICE_NORMAL)}`}><b>{rupiah(PRICE)}</b><s>{rupiah(PRICE_NORMAL)}</s></div>
-                <p className="ofine">Sekali bayar · update gratis</p>
-                <ul className="inc">{pack.map((x) => <li key={x}><Check />{x}</li>)}</ul>
-                <a className="btn lime xl" href={BUY_URL} rel="noopener">{LYNK_URL ? 'Beli sekarang & mulai bikin' : 'Beli lewat WhatsApp'} <Arrow /></a>
-                {!LYNK_URL && <p className="ogar">Bayar via transfer, dikonfirmasi manual lewat WhatsApp.</p>}
-                <a className="olink" href={WA_URL} rel="noopener">Masih ragu? Tanya dulu via WhatsApp</a>
-              </div>
-              <div className="need">
-                <h3>Yang perlu kamu siapkan</h3>
-                <p>Dibayar atau dipasang terpisah. Claude bantu cek komputermu sampai muncul "Siap bikin video".</p>
-                {need.map(([g, k, items]) => (
-                  <div className={`ngrp ${k}`} key={g}><h4>{g}</h4><ul>{items.map((n) => <li key={n}>{n}</li>)}</ul></div>
-                ))}
-                <p className="small">Paket gratis ElevenLabs tidak boleh untuk konten komersial. Model Tripo tidak ikut paket.</p>
-              </div>
-            </div>
+            <Penawaran rv=" rv" />
           </div>
         </section>
 
@@ -410,21 +365,7 @@ export default function Page() {
               <p>Belum terjawab? Tanya langsung, dibalas lewat WhatsApp.</p>
               <a className="btn out" href={WA_URL} rel="noopener">Tanya via WhatsApp <Arrow /></a>
             </div>
-            <div className="faq-r">
-              <div className="faq">{faq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
-              <details className="lic">
-                <summary>Catatan lisensi</summary>
-                <ul>
-                  <li><b>Remotion:</b> gratis untuk perorangan dan perusahaan maksimal 3 orang. Tim lebih besar butuh lisensi perusahaan. Cek remotion.dev/license.</li>
-                  <li><b>ElevenLabs:</b> paket gratis tidak boleh untuk konten komersial.</li>
-                  <li><b>Prinsip penyutradaraan</b> diadaptasi dari video-director oleh win4r (MIT).</li>
-                  <li><b>Font di template</b> Montserrat dan JetBrains Mono, SIL OFL 1.1.</li>
-                  <li><b>Efek suara, cover, thumbnail</b> disintesis dari kode, tanpa aset luar.</li>
-                  <li><b>Model Tripo</b> (opsional) milik pembuatnya dan tidak ikut paket.</li>
-                  <li><b>Video yang dihasilkan</b> bersifat info umum, bukan pengganti saran profesional.</li>
-                </ul>
-              </details>
-            </div>
+            <DaftarFaq />
           </div>
         </section>
 
@@ -438,15 +379,6 @@ export default function Page() {
         </section>
       </main>
 
-      <footer className="foot">
-        <div className="wrap fcols">
-          <div><Logo /><p>Bikin video fakta unik bareng Claude, dari topik sampai siap upload.</p></div>
-          <div><h4>Produk</h4><a href="#contoh">Contoh hasil</a><a href="#cara-kerja">Cara kerja</a><a href="#harga">Harga</a></div>
-          <div><h4>Bantuan</h4><a href="#faq">Pertanyaan umum</a><a href="#faq">Catatan lisensi</a></div>
-          <div className="fcontact"><h4>Kontak</h4><p className="fwa">WhatsApp <b>{WA_TAMPIL}</b></p><a className="btn pri fwa-btn" href={WA_URL} rel="noopener">Chat WhatsApp <Arrow /></a></div>
-        </div>
-        <div className="wrap fbot"><span>© 2026 Fakta Studio</span><span>Bukan produk resmi Anthropic, Remotion, ElevenLabs, atau Tripo. YouTube, Instagram, dan TikTok adalah merek milik pemiliknya.</span></div>
-      </footer>
       <a className="sticky-buy" href="#harga">Mulai bikin video fakta <Arrow /></a>
       <Interaktif />
     </>

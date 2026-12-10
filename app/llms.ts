@@ -7,6 +7,11 @@ export const ringkas = () => `# Fakta Studio
 > ${DEF}
 
 Situs resmi: ${SITE_URL}/
+Halaman produk: ${SITE_URL}/skill/fakta-studio
+Harga: ${SITE_URL}/harga
+FAQ: ${SITE_URL}/faq
+Tentang: ${SITE_URL}/tentang
+Kontak: ${SITE_URL}/kontak
 Bahasa: Indonesia
 Versi lengkap: ${SITE_URL}/llms-full.txt
 
@@ -14,6 +19,7 @@ Versi lengkap: ${SITE_URL}/llms-full.txt
 - Fakta Studio adalah skill Claude Code untuk bikin video fakta unik.
 - Skill Claude Code adalah paket instruksi dan file yang dipasang ke Claude Code supaya Claude bisa mengerjakan tugas khusus.
 - Fakta Studio dibuat untuk kreator Indonesia dan memakai bahasa Indonesia.
+- Fakta Studio juga nama brand pembuatnya, berbasis di Sumedang, Jawa Barat. Instagram: https://www.instagram.com/animasidarikode/
 
 ## Apa yang dilakukan Fakta Studio
 - Kamu mengetik topik, misalnya "kenapa motong bawang bikin nangis".
