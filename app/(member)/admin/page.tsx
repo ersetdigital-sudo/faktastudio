@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ambilProfil, sesi } from '../sb';
-import { aktifMetode, hapusFile, hapusMetode, simpanFile, simpanMetode, simpanPesanan, tambahMetode, tambahPesanan } from '../aksi';
-import { Aktifkan, GambarMetode, Upload } from './Klien';
-import { JENIS, LABEL_JENIS, IKON_JENIS, type Metode } from '../metode';
+import { hapusFile, simpanFile, simpanPesanan, tambahPesanan } from '../aksi';
+import { Aktifkan, Upload } from './Klien';
+import { KelolaMetode } from './Metode';
+import type { Metode } from '../metode';
 import { KATEGORI } from '../kategori';
 import { Shell, IKON, type Menu } from '../Shell';
 import { Laci } from '../Laci';
@@ -91,7 +92,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
   );
 
   return (
-    <Shell menu={menu} judul={JUDUL[tab][0]} sub={JUDUL[tab][1]} email={user.email} aksi={tab === 'file' ? undefined : tab === 'metode' ? <Link className="btn pri sm" href="/admin?tab=metode&metode=baru"><Plus {...IKON} aria-hidden />Tambah metode</Link> : tombolTambah}>
+    <Shell menu={menu} judul={JUDUL[tab][0]} sub={JUDUL[tab][1]} email={user.email} aksi={tab === 'file' ? undefined : tab === 'metode' ? <Link className="btn pri sm" href="/admin?tab=metode&metode=baru" scroll={false}><Plus {...IKON} aria-hidden />Tambah metode</Link> : tombolTambah}>
       {tab === 'ringkasan' && (
         <>
           <div className="d-stats">
@@ -140,60 +141,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
         </div>
       )}
 
-      {tab === 'metode' && (() => {
-        const FormMetode = ({ m }: { m?: Metode & { aktif: boolean; urutan: number } }) => (
-          <form action={m ? simpanMetode : tambahMetode} className="m-form">
-            {m && <input type="hidden" name="id" value={m.id} />}
-            <div className="m-grid">
-              <label>Jenis<select className="m-in" name="jenis" defaultValue={m?.jenis ?? 'bank'}>{JENIS.map((j) => <option key={j} value={j}>{LABEL_JENIS[j]}</option>)}</select></label>
-              <label>Nama<input className="m-in" name="nama" defaultValue={m?.nama} placeholder="misal: BCA, DANA, QRIS" required /></label>
-            </div>
-            <div className="m-grid">
-              <label>Nomor rekening / HP<input className="m-in" name="nomor" defaultValue={m?.nomor ?? ''} placeholder="kosongkan untuk QRIS" /></label>
-              <label>Atas nama<input className="m-in" name="atas_nama" defaultValue={m?.atas_nama ?? ''} /></label>
-            </div>
-            <label>Petunjuk bayar (satu langkah per baris, opsional)<textarea className="m-in" name="petunjuk" defaultValue={m?.petunjuk ?? ''} placeholder={'Buka aplikasi bank\nPilih transfer ke rekening di atas\nMasukkan nominal persis'} /></label>
-            <GambarMetode awal={m?.gambar_url} />
-            <div className="m-row">
-              <label className="m-row" style={{ fontWeight: 600 }}><input type="checkbox" name="aktif" defaultChecked={m ? m.aktif : true} /> Tampil di checkout</label>
-              <label className="m-row" style={{ fontWeight: 600 }}>Urutan<input className="m-in" name="urutan" type="number" defaultValue={m?.urutan ?? 0} style={{ width: 90 }} /></label>
-            </div>
-            <button className="btn pri sm" style={{ justifySelf: 'start' }}>{m ? 'Simpan' : 'Tambah metode'}</button>
-          </form>
-        );
-        return (
-          <>
-            {metodeBaru === 'baru' && <section className="m-card"><h2>Metode baru</h2><FormMetode /></section>}
-            <section className="m-card">
-              <h2>Metode pembayaran ({metodeList.length})</h2>
-              <p className="m-muted" style={{ marginBottom: 12 }}>Yang aktif tampil di halaman checkout, urutan kecil tampil duluan. Pesanan lama tetap menyimpan data metode saat dipesan.</p>
-              <ul className="m-list">
-                {metodeList.map((m) => {
-                  const Ico = IKON_JENIS[m.jenis] ?? CreditCard;
-                  return (
-                    <li key={m.id} className="m-item" style={{ display: 'block' }}>
-                      <div className="m-row" style={{ justifyContent: 'space-between' }}>
-                        <div className="m-row"><span className="c-ico"><Ico size={20} strokeWidth={1.75} aria-hidden /></span><div><b>{m.nama}</b> <span className={`m-tag ${m.aktif ? 'lunas' : 'abu'}`}>{m.aktif ? 'Aktif' : 'Nonaktif'}</span><p className="m-muted">{LABEL_JENIS[m.jenis]}{m.nomor && ` · ${m.nomor}`}{m.atas_nama && ` · a.n. ${m.atas_nama}`}</p></div></div>
-                        <form action={aktifMetode}><input type="hidden" name="id" value={m.id} /><input type="hidden" name="aktif" value={m.aktif ? '0' : '1'} /><button className="btn out sm">{m.aktif ? 'Nonaktifkan' : 'Aktifkan'}</button></form>
-                      </div>
-                      <details style={{ marginTop: 8 }}>
-                        <summary>Edit / hapus</summary>
-                        <FormMetode m={m} />
-                        <form action={hapusMetode} className="m-row" style={{ marginTop: 10 }}>
-                          <input type="hidden" name="id" value={m.id} />
-                          <label className="m-muted"><input type="checkbox" required /> Ya, hapus metode ini</label>
-                          <button className="btn sm" style={{ background: '#fdecea', color: '#b42318', borderColor: '#f3b8b0' }}>Hapus</button>
-                        </form>
-                      </details>
-                    </li>
-                  );
-                })}
-                {!metodeList.length && <p className="m-muted">Belum ada metode. Klik &quot;Tambah metode&quot;. Selama kosong, halaman checkout mengarahkan pembeli ke WhatsApp.</p>}
-              </ul>
-            </section>
-          </>
-        );
-      })()}
+      {tab === 'metode' && <KelolaMetode list={metodeList} bukaBaru={metodeBaru === 'baru'} />}
 
       {tab === 'file' && (
         <div className="d-two">

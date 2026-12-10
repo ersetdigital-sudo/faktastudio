@@ -95,40 +95,71 @@ export async function hapusFile(f: FormData) {
 }
 
 // ---------- Metode bayar (tampil di /checkout) ----------
+// Dipanggil dari komponen klien: selalu kembalikan hasil (untuk toast), jangan lempar error.
 
-const dataMetode = (f: FormData) => ({
-  jenis: ['bank', 'ewallet', 'qris', 'lainnya'].includes(teks(f, 'jenis')) ? teks(f, 'jenis') : 'lainnya',
-  nama: teks(f, 'nama'), nomor: teks(f, 'nomor') || null, atas_nama: teks(f, 'atas_nama') || null,
-  petunjuk: teks(f, 'petunjuk') || null, gambar_url: teks(f, 'gambar_url') || null,
-  urutan: Number(teks(f, 'urutan')) || 0, aktif: f.get('aktif') === 'on',
-});
+export type DataMetode = { jenis: string; nama: string; nomor: string; atas_nama: string; petunjuk: string; gambar_url: string; aktif: boolean };
+export type Hasil = { ok: boolean; pesan: string };
 
-export async function tambahMetode(f: FormData) {
+function cekMetode(d: DataMetode): string | null {
+  if (!['bank', 'ewallet', 'qris', 'lainnya'].includes(d.jenis)) return 'Jenis metode tidak dikenal.';
+  if (!d.nama.trim()) return 'Nama wajib diisi.';
+  if (d.jenis === 'bank' || d.jenis === 'ewallet') {
+    if (!/^[0-9][0-9 -]{4,30}$/.test(d.nomor.trim())) return d.jenis === 'bank' ? 'Nomor rekening wajib diisi (angka).' : 'Nomor HP wajib diisi (angka).';
+    if (!d.atas_nama.trim()) return 'Atas nama wajib diisi.';
+  }
+  if (d.jenis === 'qris' && !d.gambar_url) return 'Gambar QRIS wajib diunggah.';
+  if (d.jenis === 'lainnya' && !d.petunjuk.trim()) return 'Isi petunjuk bayar untuk metode ini.';
+  return null;
+}
+const bersih = (d: DataMetode) => {
+  const pakaiNomor = d.jenis === 'bank' || d.jenis === 'ewallet';
+  return {
+    jenis: d.jenis, nama: d.nama.trim(), aktif: d.aktif,
+    nomor: pakaiNomor ? d.nomor.trim() : null, atas_nama: pakaiNomor || d.jenis === 'lainnya' ? d.atas_nama.trim() || null : null,
+    petunjuk: d.petunjuk.trim() || null, gambar_url: d.jenis === 'qris' ? d.gambar_url : null,
+  };
+};
+const segar = () => { revalidatePath('/admin'); revalidatePath('/checkout'); };
+
+export async function simpanMetode(id: number | null, d: DataMetode): Promise<Hasil> {
   const { s } = await wajibAdmin();
-  const { error } = await s.from('metode_bayar').insert(dataMetode(f));
-  if (error) throw new Error('Gagal simpan metode: ' + error.message);
-  revalidatePath('/admin'); revalidatePath('/checkout');
-  redirect('/admin?tab=metode');
+  const salah = cekMetode(d);
+  if (salah) return { ok: false, pesan: salah };
+  if (id) {
+    const { error } = await s.from('metode_bayar').update(bersih(d)).eq('id', id);
+    if (error) return { ok: false, pesan: 'Gagal menyimpan: ' + error.message };
+  } else {
+    const { data: akhir } = await s.from('metode_bayar').select('urutan').order('urutan', { ascending: false }).limit(1).maybeSingle();
+    const { error } = await s.from('metode_bayar').insert({ ...bersih(d), urutan: (akhir?.urutan ?? 0) + 1 });
+    if (error) return { ok: false, pesan: 'Gagal menambah: ' + error.message };
+  }
+  segar();
+  return { ok: true, pesan: id ? `${d.nama} tersimpan.` : `${d.nama} ditambahkan.` };
 }
 
-export async function simpanMetode(f: FormData) {
+export async function aktifMetode(id: number, aktif: boolean): Promise<Hasil> {
   const { s } = await wajibAdmin();
-  const { error } = await s.from('metode_bayar').update(dataMetode(f)).eq('id', Number(teks(f, 'id')));
-  if (error) throw new Error(error.message);
-  revalidatePath('/admin'); revalidatePath('/checkout');
+  const { error } = await s.from('metode_bayar').update({ aktif }).eq('id', id);
+  if (error) return { ok: false, pesan: 'Gagal mengubah status: ' + error.message };
+  segar();
+  return { ok: true, pesan: aktif ? 'Metode aktif, tampil di checkout.' : 'Metode disembunyikan dari checkout.' };
 }
 
-export async function aktifMetode(f: FormData) {
+// Pesanan lama menyimpan salinan metodenya, jadi hapus aman.
+export async function hapusMetode(id: number): Promise<Hasil> {
   const { s } = await wajibAdmin();
-  const { error } = await s.from('metode_bayar').update({ aktif: teks(f, 'aktif') === '1' }).eq('id', Number(teks(f, 'id')));
-  if (error) throw new Error(error.message);
-  revalidatePath('/admin'); revalidatePath('/checkout');
+  const { error } = await s.from('metode_bayar').delete().eq('id', id);
+  if (error) return { ok: false, pesan: 'Gagal menghapus: ' + error.message };
+  segar();
+  return { ok: true, pesan: 'Metode dihapus.' };
 }
 
-// Pesanan lama tetap menyimpan salinan metodenya, jadi hapus aman.
-export async function hapusMetode(f: FormData) {
+// Urutan tampil di checkout = urutan id di daftar ini.
+export async function urutkanMetode(ids: number[]): Promise<Hasil> {
   const { s } = await wajibAdmin();
-  const { error } = await s.from('metode_bayar').delete().eq('id', Number(teks(f, 'id')));
-  if (error) throw new Error(error.message);
-  revalidatePath('/admin'); revalidatePath('/checkout');
+  const hasil = await Promise.all(ids.map((id, i) => s.from('metode_bayar').update({ urutan: i + 1 }).eq('id', id)));
+  const gagal = hasil.find((r) => r.error);
+  if (gagal) return { ok: false, pesan: 'Gagal mengubah urutan: ' + gagal.error!.message };
+  segar();
+  return { ok: true, pesan: 'Urutan disimpan.' };
 }

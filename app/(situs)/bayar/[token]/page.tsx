@@ -6,7 +6,7 @@ import '../../../(member)/member.css';
 import { LABEL_NOMOR } from '../../../(member)/metode';
 import { Lapor, Salin } from './Klien';
 import { WA_NUMBER, rupiah } from '../../../config';
-import { CircleCheckBig, Clock3, XCircle } from 'lucide-react';
+import { CircleCheckBig, Clock3, LockKeyhole, MessageCircle, UserRoundCheck, XCircle } from 'lucide-react';
 
 export const metadata: Metadata = { title: 'Pembayaran', robots: { index: false, follow: false } };
 
@@ -32,7 +32,7 @@ export default async function Bayar({ params }: { params: Promise<{ token: strin
         <p className="lead">Pesanan {kode} · {o.produk}</p>
       </section>
       <section className="wrap s-sec">
-      <div className="c-narrow">
+      <div className={o.status === 'menunggu' ? 'c-grid' : 'c-narrow c-center'}>
 
       {o.status === 'lunas' && (
         <section className="m-card c-state ok">
@@ -54,6 +54,7 @@ export default async function Bayar({ params }: { params: Promise<{ token: strin
 
       {o.status === 'menunggu' && (
         <>
+        <div className="c-col">
           <section className="m-card">
             <div className="c-head"><span className="m-tag"><Clock3 size={13} strokeWidth={2.2} aria-hidden /> {o.dilaporkan_at ? 'Sedang dicek' : 'Menunggu pembayaran'}</span><small className="m-muted">Pesanan {kode}</small></div>
             <p className="m-muted" style={{ marginTop: 14 }}>Total yang dibayar</p>
@@ -90,6 +91,24 @@ export default async function Bayar({ params }: { params: Promise<{ token: strin
               </>
             )}
           </section>
+        </div>
+        <aside className="m-card c-sum">
+          <h2>Ringkasan pesanan</h2>
+          <div className="d-dl">
+            <p><span>Kode</span><b>{kode}</b></p>
+            <p><span>Produk</span><b>{o.produk}</b></p>
+            <p><span>Nama</span>{o.nama}</p>
+            <p><span>Email</span><span className="c-wrap-txt">{o.email}</span></p>
+            <p><span>WhatsApp</span>{o.wa}</p>
+            {m && <p><span>Metode</span>{m.nama}</p>}
+            <p className="c-total"><span>Total</span><b>{rupiah(o.harga)}</b></p>
+          </div>
+          <div className="c-trust">
+            <p><LockKeyhole size={18} strokeWidth={1.75} aria-hidden /><span><b>Link pribadi</b>Simpan halaman ini untuk cek status pesanan.</span></p>
+            <p><UserRoundCheck size={18} strokeWidth={1.75} aria-hidden /><span><b>Dicek manual</b>Setelah pembayaran dicek, email dan password member dikirim ke WhatsApp.</span></p>
+            <p><MessageCircle size={18} strokeWidth={1.75} aria-hidden /><span><b>Butuh bantuan?</b><a href={waKonfirmasi} rel="noopener">Tanya via WhatsApp</a></span></p>
+          </div>
+        </aside>
         </>
       )}
       </div>

@@ -5,6 +5,7 @@ import { rupiah, SITE_URL } from '../../config';
 import { BadgeCheck, FolderDown, RefreshCw } from 'lucide-react';
 import { meta, Ld, SKILLS } from '../../site';
 import Crumb from '../Crumb';
+import { CoverSkill } from '../../cover';
 
 export const metadata: Metadata = meta({
   title: 'Katalog Skill Claude Code',
@@ -31,7 +32,7 @@ export default function Katalog() {
         <div className="s-grid">
           {SKILLS.map((s) => (
             <article className="s-card k-card" key={s.slug}>
-              <Link className="s-media" href={s.href} tabIndex={-1} aria-hidden="true"><img src={s.poster} alt="" width={720} height={1280} loading="lazy" /></Link>
+              <Link className="s-media k-cover" href={s.href} tabIndex={-1} aria-hidden="true"><CoverSkill slug={s.slug} nama={s.nama} /></Link>
               <div className="s-body">
                 <div className="k-badges"><span className="s-tag">{s.status === 'tersedia' ? 'Tersedia' : 'Segera hadir'}</span><span className="s-tag soon">{s.untuk.split(' untuk ')[0]}</span></div>
                 <h2><Link href={s.href} style={{ textDecoration: 'none' }}>{s.nama}</Link></h2>

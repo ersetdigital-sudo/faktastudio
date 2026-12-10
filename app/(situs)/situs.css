@@ -65,3 +65,4 @@ main [id]{scroll-margin-top:84px}
 .k-foot{justify-content:space-between;border-top:1.5px solid var(--line);padding-top:16px;margin-top:4px}
 .k-harga{display:grid}.k-harga b{font:800 22px/1.1 var(--display)}.k-harga small{color:var(--muted);font-size:13px}
 @media (max-width:560px){.k-trust{display:grid}.k-trust li{width:100%}}
+.s-card .k-cover{background:#2a1870;border-bottom:var(--bd)}
