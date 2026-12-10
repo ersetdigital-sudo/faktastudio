@@ -97,6 +97,9 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
 
   return (
     <Shell menu={menu} judul={JUDUL[tab][0]} sub={JUDUL[tab][1]} email={user.email} aksi={tab === 'file' ? undefined : tab === 'metode' ? <Link className="btn pri sm" href="/admin?tab=metode&metode=baru" scroll={false}><Plus {...IKON} aria-hidden />Tambah metode</Link> : tombolTambah}>
+      {!process.env.RESEND_API_KEY && (tab === 'ringkasan' || tab === 'pesanan') && (
+        <p className="m-err" style={{ fontWeight: 500 }}><b>Email otomatis belum aktif.</b> Tambahkan RESEND_API_KEY (sama dengan password SMTP Resend di Supabase) di Vercel → Settings → Environment Variables, lalu Redeploy. Sampai itu, kirim akses lewat WA.</p>
+      )}
       {tab === 'ringkasan' && (
         <>
           <div className="d-stats">

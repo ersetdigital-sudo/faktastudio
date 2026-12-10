@@ -3,6 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { sb, wajibAdmin, wajibMasuk } from './sb';
+import { emailAktif, kirimEmail } from '../lib/email';
 
 const teks = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
@@ -52,7 +53,7 @@ export async function simpanPesanan(f: FormData) {
   revalidatePath('/admin');
 }
 
-export type HasilAktif = { pesan: string; email?: string; password?: string; wa?: string } | null;
+export type HasilAktif = { pesan: string; email?: string; password?: string; wa?: string; statusEmail?: 'ok' | 'tanpa-key' | 'gagal' } | null;
 
 // Tandai lunas + buat akun pembeli kalau belum ada. Password baru hanya ditampilkan sekali ke admin.
 export async function aktifkan(_: HasilAktif, f: FormData): Promise<HasilAktif> {
@@ -67,8 +68,9 @@ export async function aktifkan(_: HasilAktif, f: FormData): Promise<HasilAktif> 
 
   const { error } = await s.from('orders').update({ status: 'lunas', paid_at: new Date().toISOString(), user_id: akun.user_id }).eq('id', o.id);
   if (error) return { pesan: 'Gagal update pesanan: ' + error.message };
+  const statusEmail = await kirimEmail(o.email, 'Akses Fakta Studio kamu sudah aktif', emailAktif(o, akun.baru ? password : undefined));
   revalidatePath('/admin');
-  return { pesan: akun.baru ? 'Akses aktif, akun baru dibuat.' : 'Akses aktif (akun sudah ada, password tidak berubah).', email: o.email, password: akun.baru ? password : undefined, wa: o.wa ?? undefined };
+  return { statusEmail, pesan: akun.baru ? 'Akses aktif, akun baru dibuat.' : 'Akses aktif (akun sudah ada, password tidak berubah).', email: o.email, password: akun.baru ? password : undefined, wa: o.wa ?? undefined };
 }
 
 // ---------- File unduhan ----------

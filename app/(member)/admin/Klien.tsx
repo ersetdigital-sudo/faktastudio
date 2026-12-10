@@ -16,6 +16,7 @@ export function Aktifkan({ id, perlu }: { id: number; perlu: boolean }) {
     return (
       <div className="m-ok m-form">
         <span>{hasil.pesan} Kirim pesan ini ke pembeli:</span>
+        <span className={`d-mail ${hasil.statusEmail === 'ok' ? 'ok' : 'no'}`}>{hasil.statusEmail === 'ok' ? `Email akses terkirim ke ${hasil.email}.` : hasil.statusEmail === 'tanpa-key' ? 'Email belum dikirim: RESEND_API_KEY belum diisi di Vercel. Kirim lewat WA dulu.' : 'Email gagal terkirim. Kirim lewat WA, lalu cek log Vercel.'}</span>
         <textarea className="m-in" readOnly value={pesan} onFocus={(e) => e.target.select()} />
         <div className="m-row">
           <button type="button" className="btn out sm" onClick={() => navigator.clipboard.writeText(pesan)}>Salin</button>

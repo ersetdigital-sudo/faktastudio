@@ -306,3 +306,4 @@ section[id]{scroll-margin-top:16px}
 .o-bukti{display:grid;gap:6px;justify-items:start;text-decoration:none}
 .o-bukti img{max-width:100%;max-height:220px;border-radius:14px;border:1px solid var(--ln);object-fit:contain;background:#faf9fd}
 .o-bukti span{font-size:12.5px;font-weight:600;color:var(--pri)}
+.d-mail{display:block;font-size:13px;font-weight:600;padding:8px 10px;border-radius:10px}.d-mail.ok{background:#e6f7c4;color:#3d5a00}.d-mail.no{background:#fdecea;color:#b42318}

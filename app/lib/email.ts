@@ -6,17 +6,18 @@ import { SITE_URL, WA_TAMPIL, rupiah } from '../config';
 const DARI = process.env.EMAIL_FROM || 'Fakta Studio <pesanan@mail.faktastudio.com>';
 export const EMAIL_ADMIN = process.env.NOTIF_EMAIL || 'admin@faktastudio.com';
 
-export async function kirimEmail(ke: string, judul: string, html: string) {
+export type StatusEmail = 'ok' | 'tanpa-key' | 'gagal';
+export async function kirimEmail(ke: string, judul: string, html: string): Promise<StatusEmail> {
   const key = process.env.RESEND_API_KEY;
-  if (!key) return false;
+  if (!key) { console.warn('email dilewati: RESEND_API_KEY belum diisi'); return 'tanpa-key'; }
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ from: DARI, to: [ke], subject: judul, html }), signal: AbortSignal.timeout(6000),
     });
     if (!r.ok) console.error('email gagal', r.status, await r.text());
-    return r.ok;
-  } catch (e) { console.error('email gagal', e); return false; }
+    return r.ok ? 'ok' : 'gagal';
+  } catch (e) { console.error('email gagal', e); return 'gagal'; }
 }
 
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -55,4 +56,15 @@ export function emailAdmin(o: Pesanan, jenis: 'baru' | 'lapor') {
 ${baris('Kode', `FS-${o.id}`)}${baris('Nama', esc(o.nama))}${baris('Email', esc(o.email))}${baris('WhatsApp', esc(o.wa))}${baris('Metode', esc(o.metode?.nama ?? '-'))}${baris('Nominal', rupiah(o.harga))}${baris('Status', jenis === 'baru' ? 'Menunggu pembayaran' : 'Lapor sudah bayar')}${baris('Batas bayar', esc(jam(o.batas_bayar)))}
 </table>${tombol(`${SITE_URL}/admin?tab=pesanan&id=${o.id}`, 'Buka di admin')}`;
   return bungkus(jenis === 'baru' ? `Pesanan baru FS-${o.id} · ${rupiah(o.harga)}` : `FS-${o.id} lapor sudah bayar`, isi);
+}
+
+// Akses aktif: email login + password (sama seperti teks WA), sarankan ganti password setelah masuk.
+export function emailAktif(o: { id: number; nama: string; email: string; produk: string }, password?: string) {
+  const isi = `<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#3a2f5e;">Halo ${esc(o.nama)}, pembayaran pesanan FS-${o.id} (${esc(o.produk)}) sudah kami terima. Akses member kamu sudah aktif.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e2def0;border-bottom:1px solid #e2def0;">
+${baris('Halaman masuk', `<a href="${SITE_URL}/masuk" style="color:#4b32a8;">${esc(SITE_URL.replace(/^https?:\/\//, ''))}/masuk</a>`)}${baris('Email', esc(o.email))}${baris('Password', password ? `<span style="font-family:Consolas,monospace;font-size:16px;letter-spacing:.05em;">${esc(password)}</span>` : 'Pakai password akun kamu yang lama')}
+</table>
+<p style="margin:16px 0 0;font-size:14px;line-height:1.6;color:#3a2f5e;">${password ? 'Demi keamanan, ganti password setelah masuk (menu Ganti password). ' : ''}Di member area kamu bisa unduh paket, panduan, dan update berikutnya.</p>
+${tombol(`${SITE_URL}/masuk`, 'Masuk member')}`;
+  return bungkus('Akses Fakta Studio kamu sudah aktif', isi);
 }
