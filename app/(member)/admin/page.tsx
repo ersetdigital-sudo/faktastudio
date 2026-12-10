@@ -13,7 +13,7 @@ import { PRICE, rupiah } from '../../config';
 
 type Q = { tab?: string; q?: string; status?: string; tambah?: string; id?: string; email?: string; metode?: string };
 type Order = { id: number; user_id: string | null; nama: string; wa: string | null; email: string; produk: string; harga: number; status: string; catatan: string | null; paid_at: string | null; created_at: string;
-  sumber: string; metode: { nama: string; jenis: string } | null; bukti_path: string | null; dilaporkan_at: string | null };
+  sumber: string; metode: { nama: string; jenis: string } | null; bukti_path: string | null; dilaporkan_at: string | null; batas_bayar?: string | null };
 
 const JUDUL: Record<string, [string, string]> = {
   ringkasan: ['Ringkasan', 'Kondisi penjualan hari ini'],
@@ -78,7 +78,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
       <Link className="d-link" href={keDetail(o)} scroll={false}><b>{o.nama}</b><small>{o.email}</small></Link>
       <div className="hp-hide"><small>{o.wa || '-'}</small><small>{o.metode?.nama ? `${o.produk} · ${o.metode.nama}` : o.produk}</small></div>
       <div className="hp-hide"><b>{rupiah(o.harga)}</b><small>{tgl(o.created_at)}</small></div>
-      <div><span className={`m-tag ${o.status}`}>{label(o.status)}</span>{o.status === 'menunggu' && o.dilaporkan_at && <small className="d-lapor">{o.bukti_path ? 'Ada bukti' : 'Lapor sudah bayar'}</small>}</div>
+      <div><span className={`m-tag ${o.status}`}>{label(o.status)}</span>{o.status === 'menunggu' && o.dilaporkan_at && <small className="d-lapor">{o.bukti_path ? 'Ada bukti' : 'Lapor sudah bayar'}</small>}{o.status === 'menunggu' && !o.dilaporkan_at && o.batas_bayar && new Date(o.batas_bayar).getTime() < Date.now() && <small className="d-lapor" style={{ color: '#b42318' }}>Lewat batas bayar</small>}</div>
       <div className="full-hp"><Aktifkan id={o.id} perlu={o.status !== 'lunas' || !o.user_id} /></div>
       <Link className="full d-more" href={keDetail(o)} scroll={false}>Lihat detail{o.catatan ? ' · ada catatan' : ''}<ChevronRight size={15} strokeWidth={2} aria-hidden /></Link>
     </div>
@@ -204,6 +204,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
               <p><span>Kode</span>FS-{o.id}</p>
               <p><span>Sumber</span>{o.sumber === 'checkout' ? 'Checkout web' : o.sumber === 'wa' ? 'Manual (WA)' : o.sumber}</p>
               <p><span>Metode bayar</span>{o.metode?.nama ?? '-'}</p>
+              <p><span>Batas bayar</span>{o.batas_bayar ? new Date(o.batas_bayar).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' WIB' : '-'}</p>
               <p><span>Lapor sudah bayar</span>{o.dilaporkan_at ? tgl(o.dilaporkan_at) : '-'}</p>
               <p><span>Bukti transfer</span>{bukti ? <a href={bukti} target="_blank" rel="noopener"><Paperclip size={14} strokeWidth={2} aria-hidden /> Lihat bukti</a> : '-'}</p>
               <p><span>Status</span><span className={`m-tag ${o.status}`}>{label(o.status)}</span></p>

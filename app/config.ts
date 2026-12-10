@@ -35,3 +35,6 @@ if (process.env.TAYANG && MASIH_SEMENTARA) {
 
 // Nomor WA versi enak dibaca untuk footer, misal 6285603324143 -> +62 856-0332-4143
 export const WA_TAMPIL = '+62 ' + WA_NUMBER.slice(2).replace(/^(\d{3})(\d{4})(\d+)$/, '$1-$2-$3');
+
+// Batas waktu bayar pesanan checkout (jam, 1-72). Lewat batas: pesanan kedaluwarsa, admin tetap bisa aktifkan manual.
+export const BATAS_BAYAR_JAM = 24;

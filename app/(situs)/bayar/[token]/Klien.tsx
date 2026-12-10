@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createBrowserClient } from '@supabase/ssr';
 import { laporBayar } from '../../../(member)/aksi-bayar';
@@ -43,5 +43,31 @@ export function Lapor({ token, ulang = false }: { token: string; ulang?: boolean
       <button className={`btn ${ulang ? 'out sm' : 'pri'}`} disabled={jalan}>{jalan ? 'Memproses…' : ulang ? 'Kirim bukti' : 'Saya sudah bayar'}</button>
       {info && <span className="m-muted">{info}</span>}
     </form>
+  );
+}
+
+// Hitung mundur batas bayar. Warna berubah saat sisa < 3 jam (kuning) dan < 1 jam (merah). Habis: halaman dimuat ulang.
+export function Timer({ batas, totalJam }: { batas: string; totalJam: number }) {
+  const akhir = new Date(batas).getTime();
+  const [sisa, setSisa] = useState<number | null>(null);
+  const router = useRouter();
+  useEffect(() => {
+    const tik = () => { const s = Math.max(0, akhir - Date.now()); setSisa(s); if (s === 0) { clearInterval(id); setTimeout(() => router.refresh(), 800); } };
+    const id = setInterval(tik, 1000); tik();
+    return () => clearInterval(id);
+  }, [akhir, router]);
+  const ms = sisa ?? totalJam * 3600e3; // sebelum terpasang di browser: tampil '--' (hindari beda isi server/browser)
+  const j = Math.floor(ms / 3600e3), m = Math.floor((ms % 3600e3) / 60e3), d = Math.floor((ms % 60e3) / 1000);
+  const nada = sisa === null ? '' : ms < 3600e3 ? 'kritis' : ms < 3 * 3600e3 ? 'awas' : '';
+  const pct = Math.max(0, Math.min(100, (ms / (totalJam * 3600e3)) * 100));
+  const jamTampil = new Date(akhir).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  const kotak = (n: number, l: string) => <span className="t-box"><b>{sisa === null ? '--' : String(n).padStart(2, '0')}</b><small>{l}</small></span>;
+  return (
+    <div className={`t-wrap ${nada}`} role="timer" aria-live="off">
+      <div className="t-top"><span>Selesaikan pembayaran dalam</span></div>
+      <div className="t-row">{kotak(j, 'Jam')}<i>:</i>{kotak(m, 'Menit')}<i>:</i>{kotak(d, 'Detik')}</div>
+      <div className="t-bar"><span style={{ width: `${pct}%` }} /></div>
+      <p className="t-sub">Batas: {jamTampil} WIB</p>
+    </div>
   );
 }

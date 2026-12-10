@@ -4,13 +4,13 @@ import { sb } from '../../../(member)/sb';
 import Crumb from '../../Crumb';
 import '../../../(member)/member.css';
 import { LABEL_NOMOR } from '../../../(member)/metode';
-import { Lapor, Salin } from './Klien';
-import { WA_NUMBER, rupiah } from '../../../config';
+import { Lapor, Salin, Timer } from './Klien';
+import { BATAS_BAYAR_JAM, WA_NUMBER, rupiah } from '../../../config';
 import { CircleCheckBig, Clock3, LockKeyhole, MessageCircle, UserRoundCheck, XCircle } from 'lucide-react';
 
 export const metadata: Metadata = { title: 'Pembayaran', robots: { index: false, follow: false } };
 
-type P = { id: number; nama: string; email: string; wa: string | null; produk: string; harga: number; status: string; ada_bukti: boolean; dilaporkan_at: string | null; created_at: string;
+type P = { id: number; nama: string; email: string; wa: string | null; produk: string; harga: number; status: string; ada_bukti: boolean; dilaporkan_at: string | null; created_at: string; batas_bayar?: string | null;
   metode: { jenis: string; nama: string; nomor: string | null; atas_nama: string | null; petunjuk: string | null; gambar_url: string | null } | null };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -22,6 +22,9 @@ export default async function Bayar({ params }: { params: Promise<{ token: strin
   if (!data) notFound();
   const o = data, m = o.metode;
   const kode = `FS-${o.id}`;
+  const batas = o.batas_bayar ?? new Date(new Date(o.created_at).getTime() + BATAS_BAYAR_JAM * 3600e3).toISOString();
+  const habis = o.status === 'menunggu' && new Date(batas).getTime() <= Date.now();
+  const status = habis ? 'kedaluwarsa' : o.status;
   const waKonfirmasi = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Halo kak, saya sudah bayar pesanan ${kode} (${o.produk}, ${rupiah(o.harga)}) atas nama ${o.nama}, email ${o.email}.`)}`;
 
   return (
@@ -32,7 +35,7 @@ export default async function Bayar({ params }: { params: Promise<{ token: strin
         <p className="lead">Pesanan {kode} · {o.produk}</p>
       </section>
       <section className="wrap s-sec">
-      <div className={o.status === 'menunggu' ? 'c-grid' : 'c-narrow c-center'}>
+      <div className={status === 'menunggu' ? 'c-grid' : 'c-narrow c-center'}>
 
       {o.status === 'lunas' && (
         <section className="m-card c-state ok">
@@ -40,6 +43,15 @@ export default async function Bayar({ params }: { params: Promise<{ token: strin
           <h2>Pembayaran sudah diterima</h2>
           <p className="m-muted">Data masuk member sudah dikirim ke WhatsApp {o.wa}. Masuk pakai email {o.email}.</p>
           <a className="btn pri" href="/masuk">Masuk member</a>
+        </section>
+      )}
+
+      {status === 'kedaluwarsa' && (
+        <section className="m-card c-state">
+          <Clock3 size={36} strokeWidth={1.75} aria-hidden />
+          <h2>Waktu pembayaran habis</h2>
+          <p className="m-muted">Pesanan {kode} lewat batas bayar {BATAS_BAYAR_JAM} jam. Kalau mau beli, buat pesanan baru ya. Sudah terlanjur transfer? Kabari kami lewat WhatsApp, nanti dicek manual.</p>
+          <div className="m-row" style={{ justifyContent: 'center' }}><a className="btn out" href={waKonfirmasi} rel="noopener">Sudah transfer? Chat WA</a><a className="btn pri" href="/checkout">Buat pesanan baru</a></div>
         </section>
       )}
 
@@ -52,9 +64,10 @@ export default async function Bayar({ params }: { params: Promise<{ token: strin
         </section>
       )}
 
-      {o.status === 'menunggu' && (
+      {status === 'menunggu' && (
         <>
         <div className="c-col">
+          {!o.dilaporkan_at && <Timer batas={batas} totalJam={BATAS_BAYAR_JAM} />}
           <section className="m-card">
             <div className="c-head"><span className="m-tag"><Clock3 size={13} strokeWidth={2.2} aria-hidden /> {o.dilaporkan_at ? 'Sedang dicek' : 'Menunggu pembayaran'}</span><small className="m-muted">Pesanan {kode}</small></div>
             <p className="m-muted" style={{ marginTop: 14 }}>Total yang dibayar</p>
