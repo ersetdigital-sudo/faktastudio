@@ -160,3 +160,5 @@ section[id]{scroll-margin-top:16px}
 @media (prefers-reduced-motion:reduce){.d-drawer,.d-drawer>section{animation:none}}
 .d-dl-btn{justify-self:start}
 .d-drawer{z-index:95}
+.d-skill+.d-skill{border-top:1.5px solid var(--line,#e2def0);padding-top:22px}
+.d-skill-h{display:flex;align-items:baseline;gap:10px;font-size:22px!important;margin:0 0 14px!important}.d-skill-h small{font:700 11px/1 var(--font,inherit);letter-spacing:.1em;text-transform:uppercase;color:var(--pri);background:var(--soft);border-radius:99px;padding:5px 9px}

@@ -6,6 +6,8 @@ const cache = (source, value) => ({ source, headers: [{ key: 'Cache-Control', va
 export default {
   images: { unoptimized: true }, // gambar sudah dioptimasi manual, tidak pakai Image Optimization Vercel
   trailingSlash: false,
+  // Landing Fakta Studio ada di beranda; alamat lama /skill/fakta-studio dialihkan permanen.
+  async redirects() { return [{ source: '/skill/fakta-studio', destination: '/', permanent: true }]; },
   // Browser menyimpan aset, jadi pengunjung yang kembali tidak mengunduh ulang (hemat transfer Vercel).
   async headers() {
     return [
