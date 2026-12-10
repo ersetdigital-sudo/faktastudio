@@ -2,7 +2,7 @@
 // GANTI DI SINI SEBELUM TAYANG. Semua link & harga diambil dari file ini.
 // ============================================================
 export const SITE_URL = 'https://faktastudio.com'; // domain final (tanpa garis miring di akhir)
-// Link Lynk.id. Kosongkan ('') selama belum dipakai: tombol beli lalu membuka WhatsApp dengan pesan beli.
+// Link Lynk.id. Kosongkan ('') selama belum dipakai: tombol beli lalu membuka halaman checkout sendiri (/checkout).
 export const LYNK_URL: string = '';
 export const WA_NUMBER: string = '6285603324143'; // nomor WhatsApp format 62..., tanpa + dan spasi
 export const PRICE = 99000; // harga perkenalan
@@ -19,10 +19,12 @@ export const WA_TEXT = 'Halo kak, saya tertarik sama Fakta Studio V2 dan mau tan
 // ------------------------------------------------------------
 const wa = (t: string) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`;
 export const WA_URL = wa(WA_TEXT);
-export const BUY_URL = LYNK_URL || wa(WA_TEXT_BELI);
+export const BUY_URL = LYNK_URL || '/checkout';
+export const WA_BELI_URL = wa(WA_TEXT_BELI); // cadangan kalau metode bayar belum diisi
+export const PRODUK = 'Fakta Studio V2'; // nama produk di checkout & pesanan
 
 // Strip "Pratinjau" muncul sendiri selama ada isian contoh (link Lynk.id contoh atau nomor WA contoh).
-// Lynk.id kosong itu sah: tombol beli memakai WhatsApp.
+// Lynk.id kosong itu sah: tombol beli memakai halaman checkout.
 export const MASIH_SEMENTARA = LYNK_URL.includes('USERNAME') || WA_NUMBER === '6281234567890' || !/^62\d{8,13}$/.test(WA_NUMBER);
 export const SHOW_PREVIEW_NOTE = MASIH_SEMENTARA;
 

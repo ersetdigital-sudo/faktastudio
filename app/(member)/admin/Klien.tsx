@@ -71,3 +71,32 @@ export function Upload() {
     </form>
   );
 }
+
+// Gambar QRIS: diunggah dari browser ke bucket publik 'metode' (RLS: hanya admin), URL publiknya disimpan di form.
+export function GambarMetode({ awal }: { awal?: string | null }) {
+  const [url, setUrl] = useState(awal ?? '');
+  const [info, setInfo] = useState('');
+  async function pilih(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setInfo('Mengunggah…');
+    const s = createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!);
+    const path = `${Date.now()}-${file.name.replace(/[^\w.-]/g, '_')}`;
+    const up = await s.storage.from('metode').upload(path, file);
+    if (up.error) return setInfo('Gagal unggah: ' + up.error.message);
+    setUrl(s.storage.from('metode').getPublicUrl(path).data.publicUrl);
+    setInfo('Terunggah. Klik Simpan supaya tersimpan.');
+  }
+  return (
+    <div className="m-form" style={{ gap: 6 }}>
+      <span style={{ fontWeight: 600, fontSize: 14 }}>Gambar QRIS (opsional, JPG/PNG maks 2 MB)</span>
+      <input type="hidden" name="gambar_url" value={url} />
+      {url && <img src={url} alt="Pratinjau gambar" style={{ width: 140, borderRadius: 10, border: '1px solid var(--ln)' }} />}
+      <div className="m-row">
+        <input className="m-in" type="file" accept="image/png,image/jpeg,image/webp" onChange={pilih} style={{ flex: 1 }} />
+        {url && <button type="button" className="btn out sm" onClick={() => { setUrl(''); setInfo('Gambar dilepas. Klik Simpan.'); }}>Hapus gambar</button>}
+      </div>
+      {info && <span className="m-muted">{info}</span>}
+    </div>
+  );
+}

@@ -29,7 +29,10 @@ Deploy di Vercel (impor repo GitHub). Landing dibangun statis, halaman member ja
    `update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'EMAIL_ADMIN');`
 4. Supabase > Authentication > URL Configuration: isi Site URL dengan domain final.
 
-Alur: pesanan masuk via WA, admin tambah pesanan di /admin, cek transfer, klik "Lunas & aktifkan".
+Alur: pembeli klik Beli, isi data di /checkout dan pilih metode bayar, lalu dapat halaman bayar pribadi (/bayar/<token>) berisi rekening/QRIS dan tombol "Saya sudah bayar" (+ unggah bukti, opsional).
+Pesanan masuk ke /admin dengan status menunggu. Admin cek transfer, klik "Lunas & aktifkan".
+Metode bayar (bank, e-wallet, QRIS) diatur di /admin > Metode bayar. Selama belum ada metode aktif, /checkout mengarahkan ke WhatsApp.
+Pesanan manual via WA tetap bisa lewat tombol "Tambah pesanan".
 Akun pembeli dibuat otomatis dengan password acak, teks WA siap kirim muncul di layar.
 Lynk.id nanti: tambah webhook yang insert ke `orders` dengan `sumber='lynk'` dan `ref_eksternal` = id transaksi (unik, jadi tidak dobel), lalu panggil logika yang sama dengan tombol aktifkan.
 Setelah tayang, daftarkan domain di Google Search Console dan kirim sitemap.xml.

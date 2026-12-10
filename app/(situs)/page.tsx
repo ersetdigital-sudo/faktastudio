@@ -145,7 +145,7 @@ export default function Page() {
             <div className="h-cta">
               <a className="btn pri lg" href={BUY_URL} rel="noopener">Mulai sekarang · {rupiah(PRICE)} <Arrow /></a>
               <a className="h-link" href="#contoh">Lihat contoh hasil ↓</a>
-              <p className="h-note">Sekali bayar, bukan langganan. Pesan dan tanya langsung lewat WhatsApp.</p>
+              <p className="h-note">Sekali bayar, bukan langganan. Pesan langsung di sini, tanya lewat WhatsApp.</p>
             </div>
           </div>
         </section>
