@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createBrowserClient } from '@supabase/ssr';
-import { laporBayar } from '../../aksi-bayar';
+import { laporBayar } from '../../../(member)/aksi-bayar';
 import { Check, Copy } from 'lucide-react';
 
 export function Salin({ teks, label = 'Salin' }: { teks: string; label?: string }) {

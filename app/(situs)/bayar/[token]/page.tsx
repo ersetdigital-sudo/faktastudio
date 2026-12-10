@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { sb } from '../../sb';
-import { Mark } from '../../Shell';
-import { LABEL_NOMOR } from '../../metode';
+import { sb } from '../../../(member)/sb';
+import Crumb from '../../Crumb';
+import '../../../(member)/member.css';
+import { LABEL_NOMOR } from '../../../(member)/metode';
 import { Lapor, Salin } from './Klien';
 import { WA_NUMBER, rupiah } from '../../../config';
 import { CircleCheckBig, Clock3, XCircle } from 'lucide-react';
@@ -24,8 +25,14 @@ export default async function Bayar({ params }: { params: Promise<{ token: strin
   const waKonfirmasi = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Halo kak, saya sudah bayar pesanan ${kode} (${o.produk}, ${rupiah(o.harga)}) atas nama ${o.nama}, email ${o.email}.`)}`;
 
   return (
-    <div className="c-wrap c-narrow">
-      <a className="d-logo c-logo" href="/"><Mark /><span className="wm"><b>fakta</b><i>studio</i></span></a>
+    <main id="isi" className="c-page">
+      <section className="wrap s-hero c-hero">
+        <Crumb items={[['Beranda', '/'], ['Checkout', '/checkout'], ['Pembayaran', `/bayar/${token}`]]} />
+        <h1>Pembayaran</h1>
+        <p className="lead">Pesanan {kode} · {o.produk}</p>
+      </section>
+      <section className="wrap s-sec">
+      <div className="c-narrow">
 
       {o.status === 'lunas' && (
         <section className="m-card c-state ok">
@@ -85,6 +92,8 @@ export default async function Bayar({ params }: { params: Promise<{ token: strin
           </section>
         </>
       )}
-    </div>
+      </div>
+      </section>
+    </main>
   );
 }

@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
-import { sb } from '../sb';
-import { buatPesanan } from '../aksi-bayar';
-import { Mark } from '../Shell';
+import { sb } from '../../(member)/sb';
+import { buatPesanan } from '../../(member)/aksi-bayar';
+import Crumb from '../Crumb';
+import '../../(member)/member.css';
 import { Kirim } from './Kirim';
-import { PRICE, PRICE_NORMAL, PRODUK, WA_BELI_URL, rupiah } from '../../config';
-import { CreditCard, ShieldCheck } from 'lucide-react';
-import { IKON_JENIS, LABEL_JENIS, type Metode } from '../metode';
+import { PRICE, PRICE_NORMAL, PRODUK, WA_BELI_URL, WA_URL, rupiah } from '../../config';
+import { CreditCard, LockKeyhole, MessageCircle, ShieldCheck, UserRoundCheck } from 'lucide-react';
+import { IKON_JENIS, LABEL_JENIS, type Metode } from '../../(member)/metode';
 
 export const metadata: Metadata = { title: 'Checkout', robots: { index: false, follow: false } };
 
@@ -25,12 +26,16 @@ export default async function Checkout({ searchParams }: { searchParams: Promise
   const metode = (data ?? []) as Metode[];
 
   return (
-    <div className="c-wrap">
-      <a className="d-logo c-logo" href="/"><Mark /><span className="wm"><b>fakta</b><i>studio</i></span></a>
+    <main id="isi" className="c-page">
+      <section className="wrap s-hero c-hero">
+        <Crumb items={[['Beranda', '/'], ['Checkout', '/checkout']]} />
+        <h1>Checkout</h1>
+        <p className="lead">Isi data, pilih cara bayar, lalu ikuti instruksinya. Akses member dikirim setelah pembayaran dicek.</p>
+      </section>
+      <section className="wrap s-sec">
       <div className="c-grid">
         <section className="m-card">
-          <h2 style={{ fontSize: 22 }}>Checkout</h2>
-          <p className="m-muted" style={{ marginBottom: 16 }}>Isi data, pilih cara bayar, lalu ikuti instruksinya. Akses member dikirim setelah pembayaran dicek.</p>
+          <h2>Data pembeli</h2>
           {q.galat && <p className="m-err" style={{ marginBottom: 14 }}>{GALAT[q.galat] ?? GALAT.gagal}</p>}
           {metode.length ? (
             <form action={buatPesanan} className="m-form">
@@ -74,8 +79,14 @@ export default async function Checkout({ searchParams }: { searchParams: Promise
             <li>Unduh paket dan panduan di member area</li>
             <li>Update gratis</li>
           </ul>
+          <div className="c-trust">
+            <p><LockKeyhole size={18} strokeWidth={1.75} aria-hidden /><span><b>Data aman</b>Hanya dipakai untuk pesanan dan akun member.</span></p>
+            <p><UserRoundCheck size={18} strokeWidth={1.75} aria-hidden /><span><b>Dicek manual</b>Setelah pembayaran dicek, email dan password member dikirim ke WhatsApp.</span></p>
+            <p><MessageCircle size={18} strokeWidth={1.75} aria-hidden /><span><b>Butuh bantuan?</b><a href={WA_URL} rel="noopener">Tanya via WhatsApp</a></span></p>
+          </div>
         </aside>
       </div>
-    </div>
+      </section>
+    </main>
   );
 }

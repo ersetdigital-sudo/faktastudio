@@ -164,9 +164,12 @@ section[id]{scroll-margin-top:16px}
 .d-skill-h{display:flex;align-items:baseline;gap:10px;font-size:22px!important;margin:0 0 14px!important}.d-skill-h small{font:700 11px/1 var(--font,inherit);letter-spacing:.1em;text-transform:uppercase;color:var(--pri);background:var(--soft);border-radius:99px;padding:5px 9px}
 
 /* ---------- checkout & halaman bayar (publik) ---------- */
-.c-wrap{max-width:980px;margin:0 auto;padding:28px 16px 56px;display:grid;gap:18px}
-.c-narrow{max-width:560px}
-.c-logo{padding:0}
+.c-page{background:#f6f5fb;--ln:#e7e3f3;--sh:0 1px 2px rgba(26,18,54,.04),0 6px 20px rgba(26,18,54,.05)}
+.c-hero{padding-bottom:8px}
+.c-narrow{max-width:620px;display:grid;gap:18px}
+.c-trust{display:grid;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--ln)}
+.c-trust p{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink2);line-height:1.5}.c-trust svg{flex:none;color:var(--pri);margin-top:2px}
+.c-trust b{display:block;color:var(--ink);font-size:14px}
 .c-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
 .c-sum{position:sticky;top:20px}
 .c-sum s{color:var(--muted)}
@@ -190,5 +193,5 @@ section[id]{scroll-margin-top:16px}
 .c-state{display:grid;justify-items:center;text-align:center;gap:10px;padding:32px 22px}
 .c-state svg{color:var(--muted)}.c-state.ok svg{color:#3d7a00}
 .c-state .btn{margin-top:6px}
-@media (max-width:820px){.c-grid{grid-template-columns:1fr}.c-sum{position:static;order:-1}}
+@media (max-width:820px){.c-grid{grid-template-columns:1fr}.c-sum{position:static}}
 .d-lapor{display:block;margin-top:4px;font-size:12px!important;font-weight:700;color:var(--pri)!important}
