@@ -9,7 +9,7 @@ import type { Metode } from '../metode';
 import { KATEGORI } from '../kategori';
 import { Shell, IKON, type Menu } from '../Shell';
 import { Laci } from '../Laci';
-import { ChevronRight, CircleCheckBig, Clock3, CreditCard, Eye, FolderDown, LayoutDashboard, MessageCircle, Plus, ShoppingBag, UserRound, Users, X, Paperclip, PackagePlus } from 'lucide-react';
+import { ChevronRight, CircleCheckBig, Clock3, CreditCard, Eye, FolderDown, LayoutDashboard, MessageCircle, Plus, ShoppingBag, UserRound, Users, X, Paperclip, Sparkles } from 'lucide-react';
 import { PRICE, rupiah } from '../../config';
 
 type Q = { tab?: string; q?: string; status?: string; tambah?: string; id?: string; email?: string; metode?: string };
@@ -73,7 +73,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
     { href: '/admin?tab=pelanggan', label: 'Pelanggan', Icon: Users, aktif: tab === 'pelanggan' },
     { href: '/admin?tab=file', label: 'File unduhan', Icon: FolderDown, aktif: tab === 'file' },
     { href: '/admin?tab=metode', label: 'Metode bayar', Icon: CreditCard, aktif: tab === 'metode' },
-    { href: '/admin?tab=addon', label: 'Add-Ons', Icon: PackagePlus, aktif: tab === 'addon' },
+    { href: '/admin?tab=addon', label: 'Add-Ons', Icon: Sparkles, aktif: tab === 'addon' },
     { href: '/akun', label: 'Lihat sebagai pelanggan', Icon: Eye },
   ];
   const tombolTambah = <Link className="btn pri sm" href="/admin?tab=pesanan&tambah=1"><Plus {...IKON} aria-hidden />Tambah pesanan</Link>;

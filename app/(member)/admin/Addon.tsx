@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
 import { createBrowserClient } from '@supabase/ssr';
 import { useRouter } from 'next/navigation';
 import { ArrowDown, ArrowUp, CircleAlert, CircleCheck, ImageUp, Pencil, Plus, Trash2, X } from 'lucide-react';
-import { IKON_ADDON, ikonAddon } from '../../addon-ikon';
+import { IKON_ADDON, IKON_DEFAULT, ikonAddon } from '../../addon-ikon';
 import { IsiKartuAddon } from '../../(situs)/checkout/Addons';
 import { aktifAddon, hapusAddon, simpanAddon, urutkanAddon, type DataAddon, type Hasil } from '../aksi';
 
@@ -96,7 +96,7 @@ export function KelolaAddon({ list, bukaBaru }: { list: Addon[]; bukaBaru: boole
 }
 
 function FormAddon({ awal, tutup, selesai }: { awal: Addon | null; tutup: () => void; selesai: (h: Hasil) => void }) {
-  const asli = useMemo<DataAddon>(() => awal ? { nama: awal.nama, deskripsi: awal.deskripsi ?? '', harga: awal.harga, aktif: awal.aktif, ikon: awal.ikon ?? 'paket', gambar_url: awal.gambar_url ?? '', badge: awal.badge ?? '' } : { nama: '', deskripsi: '', harga: 0, aktif: true, ikon: 'paket', gambar_url: '', badge: '' }, [awal]);
+  const asli = useMemo<DataAddon>(() => awal ? { nama: awal.nama, deskripsi: awal.deskripsi ?? '', harga: awal.harga, aktif: awal.aktif, ikon: awal.ikon && IKON_ADDON[awal.ikon] ? awal.ikon : IKON_DEFAULT, gambar_url: awal.gambar_url ?? '', badge: awal.badge ?? '' } : { nama: '', deskripsi: '', harga: 0, aktif: true, ikon: IKON_DEFAULT, gambar_url: '', badge: '' }, [awal]);
   const fileRef = useRef<HTMLInputElement>(null);
   const [unggah, setUnggah] = useState('');
   async function pilihGambar(file?: File) {
