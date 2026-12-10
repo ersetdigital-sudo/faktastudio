@@ -222,7 +222,10 @@ export default function Page() {
             <div className="flow">
               <div className="flow-topic rv"><span>Topik kamu</span><b>Kenapa motong bawang bikin nangis?</b><small>Contoh asli dari paket</small></div>
               <div className="flow-one rv">
-                <div className="fp-screen"><img src={m('cover-bawang-terang.jpg')} alt="Cover video pendek 9:16: kenapa motong bawang bikin nangis" width={540} height={960} loading="lazy" /><span className="fp-ratio">9:16</span></div>
+                <div className="fp-stack">
+                  <div className="fp-screen fp-back"><img src={m('cover-hook-tosca.jpg')} alt="Cover hook versi tosca: Peringatan, jangan pakai pisau tumpul buat motong bawang" width={540} height={960} loading="lazy" /></div>
+                  <div className="fp-screen"><img src={m('cover-hook-oranye.jpg')} alt="Cover hook 9:16 versi oranye: Peringatan, jangan pakai pisau tumpul buat motong bawang" width={540} height={960} loading="lazy" /><span className="fp-ratio">9:16</span></div>
+                </div>
                 <div className="flow-info">
                   <p className="flow-k">Siap upload ke</p>
                   <ul className="flow-plat">{plats.map(([k, n]) => <li key={k}><PlatIco k={k} />{n}</li>)}</ul>
