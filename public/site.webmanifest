@@ -1,0 +1,14 @@
+{
+  "name": "Fakta Studio",
+  "short_name": "Fakta Studio",
+  "description": "Skill Claude Code untuk bikin video fakta unik.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f6fb",
+  "theme_color": "#4b32a8",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
