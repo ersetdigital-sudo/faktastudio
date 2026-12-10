@@ -16,12 +16,12 @@ const ld = [
   orgLd, webLd,
   {
     '@context': 'https://schema.org', '@type': ['Product', 'SoftwareApplication'], name: 'Fakta Studio V2, skill Claude Code untuk video fakta unik', brand: { '@type': 'Brand', name: 'Fakta Studio' }, manufacturer: { '@id': ORG_ID }, url: `${SITE_URL}/`,
-    description: DEF, image: [og, `${SITE_URL}/media/cover-bawang.jpg`, `${SITE_URL}/media/thumb16-light.jpg`],
+    description: DEF, image: [og, `${SITE_URL}/media/cover-hook-oranye.jpg`, `${SITE_URL}/media/thumb16-light.jpg`],
     applicationCategory: 'MultimediaApplication', operatingSystem: 'Windows, macOS, Linux (lewat Claude Code)', inLanguage: 'id',
     category: 'Skill Claude Code untuk video', keywords: 'skill Claude Code, video fakta unik, template video fakta unik, video edukasi AI, Shorts, Reels, TikTok',
     offers: { '@type': 'Offer', price: String(PRICE), priceCurrency: 'IDR', availability: 'https://schema.org/InStock', url: `${SITE_URL}/`, seller: { '@id': ORG_ID } },
   },
-  vid('Kenapa motong bawang bikin nangis? Contoh video pendek Fakta Studio', 'Contoh video fakta unik 9:16 untuk Shorts, Reels, dan TikTok yang dibuat dengan Fakta Studio dan Claude Code.', 'bawang.mp4', 'bawang-poster.jpg', 'PT45S'),
+  vid('Kenapa motong bawang bikin nangis? Contoh video pendek Fakta Studio', 'Contoh video fakta unik 9:16 untuk Shorts, Reels, dan TikTok yang dibuat dengan Fakta Studio dan Claude Code.', 'bawang.mp4', 'cover-hook-oranye.jpg', 'PT45S'),
   vid('Kenapa motong bawang bikin nangis? Versi video panjang YouTube', 'Contoh video edukasi panjang 16:9 untuk YouTube, dibagi 8 bagian, dibuat dengan Fakta Studio dan Claude Code.', 'panjang.mp4', 'panjang-poster-awal.jpg', 'PT4M42S'),
   vid('Kenapa susah berhenti scroll? Contoh template terang', 'Contoh video pendek fakta unik dengan template terang Fakta Studio.', 'short-terang-suara.mp4', 'short-terang-suara-poster.jpg', 'PT58S'),
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
@@ -37,10 +37,10 @@ type Ep = [string, string, string, string];
 const pilih: { id: string; nama: string; sub: string; judul: string; desc: string; ciri: string[]; eps: Ep[]; note?: string; thumb?: string; wide?: boolean }[] = [
   { id: 'terang', nama: 'Terang', sub: '2 contoh video · 9:16', judul: 'Template Terang', thumb: 'thumb16-light', desc: 'Bersih dan cerah, cocok buat edukasi santai.',
     ciri: ['Ilustrasi flat: meja, kamar, HP di tangan', 'Judul kiri atas, satu kata berwarna', 'Kartu putih untuk data dan sumber', 'Subtitle dengan sorotan kuning'],
-    eps: [['Kenapa susah berhenti scroll?', 'short-terang-suara.mp4', 'cover-scroll-terang.jpg', '58 detik'], ['Kenapa motong bawang bikin nangis?', 'bawang.mp4', 'cover-bawang-terang.jpg', '45 detik']] },
+    eps: [['Kenapa susah berhenti scroll?', 'short-terang-suara.mp4', 'cover-scroll-terang.jpg', '58 detik'], ['Kenapa motong bawang bikin nangis?', 'bawang.mp4', 'cover-hook-oranye.jpg', '45 detik']] },
   { id: 'gelap', nama: 'Gelap', sub: '2 contoh video · 9:16', judul: 'Template Gelap', thumb: 'thumb16-dark', desc: 'Kontras dan dramatis, cocok buat fakta yang bikin kaget.',
     ciri: ['Latar gelap dengan cahaya oranye dan biru', 'Judul di tengah, masuk bergantian kiri-kanan', 'Transisi geser cepat dengan blur', 'Subtitle putih tebal, kata penting kuning'],
-    eps: [['Kenapa susah berhenti scroll?', 'short-gelap-suara.mp4', 'cover-scroll-gelap.jpg', '58 detik'], ['Kenapa motong bawang bikin nangis?', 'bawang-gelap-suara.mp4', 'cover-bawang-gelap.jpg', '45 detik']],
+    eps: [['Kenapa susah berhenti scroll?', 'short-gelap-suara.mp4', 'cover-scroll-gelap.jpg', '58 detik'], ['Kenapa motong bawang bikin nangis?', 'bawang-gelap-suara.mp4', 'cover-hook-tosca.jpg', '45 detik']],
     note: 'Dua naskahnya sama dengan contoh Terang, jadi bedanya kelihatan jelas.' },
   { id: 'panjang', nama: 'Video panjang', sub: 'YouTube · 16:9', judul: 'Video panjang YouTube', desc: 'Topik yang sama dibuat versi lengkap 16:9, dibagi per bagian.',
     ciri: ['Format 16:9 untuk YouTube', 'Dibagi 8 bagian dengan judul bab', 'Ikut tema Terang atau Gelap', 'Thumbnail YouTube ikut dibuat'],
@@ -128,7 +128,7 @@ export default function Page() {
             </div>
             <div className="h-media">
               <div className="dev ph ph-main">
-                <video className="auto" src={m('bawang.mp4')} poster={m('bawang-poster.jpg')} muted loop playsInline preload="none" aria-label="Contoh hasil: video pendek 45 detik, kenapa motong bawang bikin nangis"></video>
+                <video className="auto" src={m('bawang.mp4')} poster={m('cover-hook-oranye.jpg')} muted loop playsInline preload="none" aria-label="Contoh hasil: video pendek 45 detik, kenapa motong bawang bikin nangis"></video>
                 <button className="snd" type="button">Nyalakan suara</button>
               </div>
               <span className="h-float f1" aria-hidden="true"><Check />Riset bersumber</span>

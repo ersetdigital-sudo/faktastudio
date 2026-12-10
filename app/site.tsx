@@ -21,7 +21,7 @@ export const SKILLS: Skill[] = [
     slug: 'fakta-studio', href: '/', nama: 'Fakta Studio', status: 'tersedia', harga: PRICE,
     ringkas: 'Ketik topik, Claude riset bersumber, bikin naskah, animasi, subtitle, cover, dan caption sampai video fakta unik siap upload.',
     untuk: 'Video fakta 9:16 untuk Shorts, Reels, TikTok, plus video panjang YouTube',
-    poster: '/media/bawang-poster.webp', video: '/media/bawang-hemat.mp4',
+    poster: '/media/cover-hook-oranye.webp', video: '/media/bawang-hemat.mp4',
   },
 ];
 export const skillBySlug = (slug: string) => SKILLS.find((s) => s.slug === slug);
