@@ -1,0 +1,81 @@
+import type { Metadata } from 'next';
+import { sb } from '../sb';
+import { buatPesanan } from '../aksi-bayar';
+import { Mark } from '../Shell';
+import { Kirim } from './Kirim';
+import { PRICE, PRICE_NORMAL, PRODUK, WA_BELI_URL, rupiah } from '../../config';
+import { CreditCard, ShieldCheck } from 'lucide-react';
+import { IKON_JENIS, LABEL_JENIS, type Metode } from '../metode';
+
+export const metadata: Metadata = { title: 'Checkout', robots: { index: false, follow: false } };
+
+const GALAT: Record<string, string> = {
+  nama: 'Nama minimal 2 huruf ya.',
+  email: 'Format email belum benar. Akses member dikirim ke email ini.',
+  wa: 'Nomor WhatsApp belum benar. Contoh: 081234567890.',
+  metode: 'Pilih metode pembayaran dulu.',
+  sibuk: 'Terlalu banyak pesanan dalam waktu singkat. Coba lagi beberapa menit lagi.',
+  gagal: 'Pesanan gagal dibuat. Coba lagi sebentar lagi.',
+};
+
+export default async function Checkout({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const q = await searchParams;
+  const s = await sb();
+  const { data } = await s.from('metode_bayar').select('id, jenis, nama, nomor, atas_nama, petunjuk, gambar_url').eq('aktif', true).order('urutan').order('id');
+  const metode = (data ?? []) as Metode[];
+
+  return (
+    <div className="c-wrap">
+      <a className="d-logo c-logo" href="/"><Mark /><span className="wm"><b>fakta</b><i>studio</i></span></a>
+      <div className="c-grid">
+        <section className="m-card">
+          <h2 style={{ fontSize: 22 }}>Checkout</h2>
+          <p className="m-muted" style={{ marginBottom: 16 }}>Isi data, pilih cara bayar, lalu ikuti instruksinya. Akses member dikirim setelah pembayaran dicek.</p>
+          {q.galat && <p className="m-err" style={{ marginBottom: 14 }}>{GALAT[q.galat] ?? GALAT.gagal}</p>}
+          {metode.length ? (
+            <form action={buatPesanan} className="m-form">
+              <label>Nama lengkap<input className="m-in" name="nama" autoComplete="name" defaultValue={q.nama} required minLength={2} maxLength={80} /></label>
+              <label>Email<input className="m-in" name="email" type="email" autoComplete="email" defaultValue={q.email} required maxLength={120} /><small className="m-muted">Dipakai untuk masuk member.</small></label>
+              <label>Nomor WhatsApp<input className="m-in" name="wa" type="tel" inputMode="tel" autoComplete="tel" placeholder="081234567890" defaultValue={q.wa} required pattern="[0-9+ \-]{9,18}" /><small className="m-muted">Data masuk member dikirim ke nomor ini.</small></label>
+              <input className="c-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+              <fieldset className="c-met">
+                <legend>Metode pembayaran</legend>
+                {metode.map((m, i) => {
+                  const Ico = IKON_JENIS[m.jenis] ?? CreditCard;
+                  return (
+                    <label key={m.id} className="c-opt">
+                      <input type="radio" name="metode" value={m.id} required defaultChecked={i === 0} />
+                      <span className="c-ico"><Ico size={20} strokeWidth={1.75} aria-hidden /></span>
+                      <span><b>{m.nama}</b><small>{LABEL_JENIS[m.jenis] ?? m.jenis}</small></span>
+                    </label>
+                  );
+                })}
+              </fieldset>
+              <Kirim />
+              <p className="m-muted c-safe"><ShieldCheck size={16} strokeWidth={2} aria-hidden />Nomor rekening dan instruksi muncul setelah klik tombol di atas.</p>
+            </form>
+          ) : (
+            <div className="m-ok">
+              <p>Metode pembayaran sedang disiapkan. Untuk sementara, pesan lewat WhatsApp dulu ya.</p>
+              <a className="btn pri sm" style={{ marginTop: 10 }} href={WA_BELI_URL} rel="noopener">Pesan via WhatsApp</a>
+            </div>
+          )}
+        </section>
+        <aside className="m-card c-sum">
+          <h2>Ringkasan</h2>
+          <div className="d-dl">
+            <p><span>Produk</span><b>{PRODUK}</b></p>
+            <p><span>Harga normal</span><s>{rupiah(PRICE_NORMAL)}</s></p>
+            <p><span>Harga perkenalan</span><b>{rupiah(PRICE)}</b></p>
+            <p className="c-total"><span>Total</span><b>{rupiah(PRICE)}</b></p>
+          </div>
+          <ul className="d-isi sm" style={{ marginTop: 14 }}>
+            <li>Sekali bayar, bukan langganan</li>
+            <li>Unduh paket dan panduan di member area</li>
+            <li>Update gratis</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  );
+}

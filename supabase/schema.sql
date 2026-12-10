@@ -127,3 +127,5 @@ alter table public.unduhan add column deskripsi text, add column isi text, add c
 -- Aman untuk data lama: semua baris yang ada otomatis jadi 'fakta-studio'. Kode member area sudah siap membacanya.
 -- alter table public.unduhan add column if not exists skill text not null default 'fakta-studio';
 -- create index if not exists unduhan_skill_idx on public.unduhan (skill);
+
+-- Checkout mandiri + metode bayar (sudah dijalankan 10 Des 2026): lihat supabase/migrations/20261210_checkout.sql

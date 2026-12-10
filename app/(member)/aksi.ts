@@ -93,3 +93,42 @@ export async function hapusFile(f: FormData) {
   if (error) throw new Error(error.message);
   revalidatePath('/admin');
 }
+
+// ---------- Metode bayar (tampil di /checkout) ----------
+
+const dataMetode = (f: FormData) => ({
+  jenis: ['bank', 'ewallet', 'qris', 'lainnya'].includes(teks(f, 'jenis')) ? teks(f, 'jenis') : 'lainnya',
+  nama: teks(f, 'nama'), nomor: teks(f, 'nomor') || null, atas_nama: teks(f, 'atas_nama') || null,
+  petunjuk: teks(f, 'petunjuk') || null, gambar_url: teks(f, 'gambar_url') || null,
+  urutan: Number(teks(f, 'urutan')) || 0, aktif: f.get('aktif') === 'on',
+});
+
+export async function tambahMetode(f: FormData) {
+  const { s } = await wajibAdmin();
+  const { error } = await s.from('metode_bayar').insert(dataMetode(f));
+  if (error) throw new Error('Gagal simpan metode: ' + error.message);
+  revalidatePath('/admin'); revalidatePath('/checkout');
+  redirect('/admin?tab=metode');
+}
+
+export async function simpanMetode(f: FormData) {
+  const { s } = await wajibAdmin();
+  const { error } = await s.from('metode_bayar').update(dataMetode(f)).eq('id', Number(teks(f, 'id')));
+  if (error) throw new Error(error.message);
+  revalidatePath('/admin'); revalidatePath('/checkout');
+}
+
+export async function aktifMetode(f: FormData) {
+  const { s } = await wajibAdmin();
+  const { error } = await s.from('metode_bayar').update({ aktif: teks(f, 'aktif') === '1' }).eq('id', Number(teks(f, 'id')));
+  if (error) throw new Error(error.message);
+  revalidatePath('/admin'); revalidatePath('/checkout');
+}
+
+// Pesanan lama tetap menyimpan salinan metodenya, jadi hapus aman.
+export async function hapusMetode(f: FormData) {
+  const { s } = await wajibAdmin();
+  const { error } = await s.from('metode_bayar').delete().eq('id', Number(teks(f, 'id')));
+  if (error) throw new Error(error.message);
+  revalidatePath('/admin'); revalidatePath('/checkout');
+}

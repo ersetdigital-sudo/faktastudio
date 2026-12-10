@@ -1,37 +1,42 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ambilProfil, sesi } from '../sb';
-import { hapusFile, simpanFile, simpanPesanan, tambahPesanan } from '../aksi';
-import { Aktifkan, Upload } from './Klien';
+import { aktifMetode, hapusFile, hapusMetode, simpanFile, simpanMetode, simpanPesanan, tambahMetode, tambahPesanan } from '../aksi';
+import { Aktifkan, GambarMetode, Upload } from './Klien';
+import { JENIS, LABEL_JENIS, IKON_JENIS, type Metode } from '../metode';
 import { KATEGORI } from '../kategori';
 import { Shell, IKON, type Menu } from '../Shell';
 import { Laci } from '../Laci';
-import { ChevronRight, CircleCheckBig, Clock3, Eye, FolderDown, LayoutDashboard, MessageCircle, Plus, ShoppingBag, UserRound, Users, X } from 'lucide-react';
+import { ChevronRight, CircleCheckBig, Clock3, CreditCard, Eye, FolderDown, LayoutDashboard, MessageCircle, Plus, ShoppingBag, UserRound, Users, X, Paperclip } from 'lucide-react';
 import { PRICE, rupiah } from '../../config';
 
-type Q = { tab?: string; q?: string; status?: string; tambah?: string; id?: string; email?: string };
-type Order = { id: number; user_id: string | null; nama: string; wa: string | null; email: string; produk: string; harga: number; status: string; catatan: string | null; paid_at: string | null; created_at: string };
+type Q = { tab?: string; q?: string; status?: string; tambah?: string; id?: string; email?: string; metode?: string };
+type Order = { id: number; user_id: string | null; nama: string; wa: string | null; email: string; produk: string; harga: number; status: string; catatan: string | null; paid_at: string | null; created_at: string;
+  sumber: string; metode: { nama: string; jenis: string } | null; bukti_path: string | null; dilaporkan_at: string | null };
 
 const JUDUL: Record<string, [string, string]> = {
   ringkasan: ['Ringkasan', 'Kondisi penjualan hari ini'],
   pesanan: ['Pesanan', 'Cek transfer, lalu aktifkan akses pembeli'],
   pelanggan: ['Pelanggan', 'Semua orang yang pernah pesan'],
   file: ['File unduhan', 'Paket dan update yang tampil di member'],
+  metode: ['Metode bayar', 'Pilihan pembayaran yang tampil di halaman checkout'],
 };
 const tgl = (d: string) => new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 
 export default async function Admin({ searchParams }: { searchParams: Promise<Q> }) {
   const { s, user } = await sesi();
-  const { tab: t = 'ringkasan', q = '', status = '', tambah, id: detailId, email: detailEmail } = await searchParams;
+  const { tab: t = 'ringkasan', q = '', status = '', tambah, id: detailId, email: detailEmail, metode: metodeBaru } = await searchParams;
   const tab = JUDUL[t] ? t : 'ringkasan';
 
   // Profil + data diambil paralel (satu putaran ke database). RLS tetap menyaring: non-admin dapat data kosong lalu dialihkan.
   // shortcut: semua pesanan diambil sekaligus lalu difilter di server, cukup sampai ribuan pesanan
-  const [profil, { data }, { data: files }] = await Promise.all([
+  const [profil, { data }, { data: files }, { data: metodeData }] = await Promise.all([
     ambilProfil(s, user.id),
     s.from('orders').select('*').order('created_at', { ascending: false }).limit(2000),
     s.from('unduhan').select('*').order('kategori').order('urutan').order('created_at', { ascending: false }),
+    s.from('metode_bayar').select('*').order('urutan').order('id'),
   ]);
+  const metodeList = (metodeData ?? []) as (Metode & { aktif: boolean; urutan: number })[];
   if (profil?.role !== 'admin') redirect('/akun');
   const semua = (data ?? []) as Order[];
   const urutKat = (k: string) => KATEGORI.indexOf(k) + 1 || 99;
@@ -49,11 +54,16 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
     return acc;
   }, {})).filter((p) => !cari || [p.nama, p.email, p.wa ?? ''].some((v) => v.toLowerCase().includes(cari)));
 
+  // Link bukti transfer (privat) hanya dibuat untuk pesanan yang sedang dibuka, berlaku 10 menit.
+  const pathBukti = detailId ? semua.find((x) => String(x.id) === detailId)?.bukti_path : null;
+  const bukti = pathBukti ? (await s.storage.from('bukti').createSignedUrl(pathBukti, 600)).data?.signedUrl : null;
+
   const menu: Menu = [
     { href: '/admin', label: 'Ringkasan', Icon: LayoutDashboard, aktif: tab === 'ringkasan' },
     { href: '/admin?tab=pesanan', label: `Pesanan${menunggu.length ? ` (${menunggu.length})` : ''}`, Icon: ShoppingBag, aktif: tab === 'pesanan' },
     { href: '/admin?tab=pelanggan', label: 'Pelanggan', Icon: Users, aktif: tab === 'pelanggan' },
     { href: '/admin?tab=file', label: 'File unduhan', Icon: FolderDown, aktif: tab === 'file' },
+    { href: '/admin?tab=metode', label: 'Metode bayar', Icon: CreditCard, aktif: tab === 'metode' },
     { href: '/akun', label: 'Lihat sebagai pelanggan', Icon: Eye },
   ];
   const tombolTambah = <Link className="btn pri sm" href="/admin?tab=pesanan&tambah=1"><Plus {...IKON} aria-hidden />Tambah pesanan</Link>;
@@ -65,9 +75,9 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
   const Baris = ({ o }: { o: Order }) => (
     <div className="d-tr">
       <Link className="d-link" href={keDetail(o)} scroll={false}><b>{o.nama}</b><small>{o.email}</small></Link>
-      <div className="hp-hide"><small>{o.wa || '-'}</small><small>{o.produk}</small></div>
+      <div className="hp-hide"><small>{o.wa || '-'}</small><small>{o.metode?.nama ? `${o.produk} · ${o.metode.nama}` : o.produk}</small></div>
       <div className="hp-hide"><b>{rupiah(o.harga)}</b><small>{tgl(o.created_at)}</small></div>
-      <div><span className={`m-tag ${o.status}`}>{label(o.status)}</span></div>
+      <div><span className={`m-tag ${o.status}`}>{label(o.status)}</span>{o.status === 'menunggu' && o.dilaporkan_at && <small className="d-lapor">{o.bukti_path ? 'Ada bukti' : 'Lapor sudah bayar'}</small>}</div>
       <div className="full-hp"><Aktifkan id={o.id} perlu={o.status !== 'lunas' || !o.user_id} /></div>
       <Link className="full d-more" href={keDetail(o)} scroll={false}>Lihat detail{o.catatan ? ' · ada catatan' : ''}<ChevronRight size={15} strokeWidth={2} aria-hidden /></Link>
     </div>
@@ -81,7 +91,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
   );
 
   return (
-    <Shell menu={menu} judul={JUDUL[tab][0]} sub={JUDUL[tab][1]} email={user.email} aksi={tab === 'file' ? undefined : tombolTambah}>
+    <Shell menu={menu} judul={JUDUL[tab][0]} sub={JUDUL[tab][1]} email={user.email} aksi={tab === 'file' ? undefined : tab === 'metode' ? <Link className="btn pri sm" href="/admin?tab=metode&metode=baru"><Plus {...IKON} aria-hidden />Tambah metode</Link> : tombolTambah}>
       {tab === 'ringkasan' && (
         <>
           <div className="d-stats">
@@ -112,7 +122,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
               <Link key={v} className={`d-chip ${status === v ? 'on' : ''}`} href={`/admin?tab=pesanan${v ? `&status=${v}` : ''}${q ? `&q=${encodeURIComponent(q)}` : ''}`}>{l}</Link>
             ))}
           </div>
-          <Tabel list={orders} kosong={cari || status ? 'Tidak ada pesanan yang cocok.' : 'Belum ada pesanan. Klik "Tambah pesanan" setelah ada yang beli di WA.'} />
+          <Tabel list={orders} kosong={cari || status ? 'Tidak ada pesanan yang cocok.' : 'Belum ada pesanan. Pesanan dari halaman checkout masuk ke sini otomatis.'} />
         </>
       )}
 
@@ -129,6 +139,61 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
           {!pelanggan.length && <p className="d-empty">Belum ada pelanggan.</p>}
         </div>
       )}
+
+      {tab === 'metode' && (() => {
+        const FormMetode = ({ m }: { m?: Metode & { aktif: boolean; urutan: number } }) => (
+          <form action={m ? simpanMetode : tambahMetode} className="m-form">
+            {m && <input type="hidden" name="id" value={m.id} />}
+            <div className="m-grid">
+              <label>Jenis<select className="m-in" name="jenis" defaultValue={m?.jenis ?? 'bank'}>{JENIS.map((j) => <option key={j} value={j}>{LABEL_JENIS[j]}</option>)}</select></label>
+              <label>Nama<input className="m-in" name="nama" defaultValue={m?.nama} placeholder="misal: BCA, DANA, QRIS" required /></label>
+            </div>
+            <div className="m-grid">
+              <label>Nomor rekening / HP<input className="m-in" name="nomor" defaultValue={m?.nomor ?? ''} placeholder="kosongkan untuk QRIS" /></label>
+              <label>Atas nama<input className="m-in" name="atas_nama" defaultValue={m?.atas_nama ?? ''} /></label>
+            </div>
+            <label>Petunjuk bayar (satu langkah per baris, opsional)<textarea className="m-in" name="petunjuk" defaultValue={m?.petunjuk ?? ''} placeholder={'Buka aplikasi bank\nPilih transfer ke rekening di atas\nMasukkan nominal persis'} /></label>
+            <GambarMetode awal={m?.gambar_url} />
+            <div className="m-row">
+              <label className="m-row" style={{ fontWeight: 600 }}><input type="checkbox" name="aktif" defaultChecked={m ? m.aktif : true} /> Tampil di checkout</label>
+              <label className="m-row" style={{ fontWeight: 600 }}>Urutan<input className="m-in" name="urutan" type="number" defaultValue={m?.urutan ?? 0} style={{ width: 90 }} /></label>
+            </div>
+            <button className="btn pri sm" style={{ justifySelf: 'start' }}>{m ? 'Simpan' : 'Tambah metode'}</button>
+          </form>
+        );
+        return (
+          <>
+            {metodeBaru === 'baru' && <section className="m-card"><h2>Metode baru</h2><FormMetode /></section>}
+            <section className="m-card">
+              <h2>Metode pembayaran ({metodeList.length})</h2>
+              <p className="m-muted" style={{ marginBottom: 12 }}>Yang aktif tampil di halaman checkout, urutan kecil tampil duluan. Pesanan lama tetap menyimpan data metode saat dipesan.</p>
+              <ul className="m-list">
+                {metodeList.map((m) => {
+                  const Ico = IKON_JENIS[m.jenis] ?? CreditCard;
+                  return (
+                    <li key={m.id} className="m-item" style={{ display: 'block' }}>
+                      <div className="m-row" style={{ justifyContent: 'space-between' }}>
+                        <div className="m-row"><span className="c-ico"><Ico size={20} strokeWidth={1.75} aria-hidden /></span><div><b>{m.nama}</b> <span className={`m-tag ${m.aktif ? 'lunas' : 'abu'}`}>{m.aktif ? 'Aktif' : 'Nonaktif'}</span><p className="m-muted">{LABEL_JENIS[m.jenis]}{m.nomor && ` · ${m.nomor}`}{m.atas_nama && ` · a.n. ${m.atas_nama}`}</p></div></div>
+                        <form action={aktifMetode}><input type="hidden" name="id" value={m.id} /><input type="hidden" name="aktif" value={m.aktif ? '0' : '1'} /><button className="btn out sm">{m.aktif ? 'Nonaktifkan' : 'Aktifkan'}</button></form>
+                      </div>
+                      <details style={{ marginTop: 8 }}>
+                        <summary>Edit / hapus</summary>
+                        <FormMetode m={m} />
+                        <form action={hapusMetode} className="m-row" style={{ marginTop: 10 }}>
+                          <input type="hidden" name="id" value={m.id} />
+                          <label className="m-muted"><input type="checkbox" required /> Ya, hapus metode ini</label>
+                          <button className="btn sm" style={{ background: '#fdecea', color: '#b42318', borderColor: '#f3b8b0' }}>Hapus</button>
+                        </form>
+                      </details>
+                    </li>
+                  );
+                })}
+                {!metodeList.length && <p className="m-muted">Belum ada metode. Klik &quot;Tambah metode&quot;. Selama kosong, halaman checkout mengarahkan pembeli ke WhatsApp.</p>}
+              </ul>
+            </section>
+          </>
+        );
+      })()}
 
       {tab === 'file' && (
         <div className="d-two">
@@ -181,12 +246,18 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
         const wa = waLink(o.wa);
         return (
           <Laci tutup={dasar} judul="Detail pesanan">
+            {o.harga !== PRICE && o.sumber === 'checkout' && <p className="m-err">Harga pesanan ini beda dari harga sekarang ({rupiah(PRICE)}). Cek nominal transfer dengan teliti.</p>}
             <div className="d-dl">
               <p><span>Pembeli</span><b>{o.nama}</b></p>
               <p><span>Email</span>{o.email}</p>
               <p><span>WhatsApp</span>{o.wa || '-'}</p>
               <p><span>Produk</span>{o.produk}</p>
               <p><span>Harga</span><b>{rupiah(o.harga)}</b></p>
+              <p><span>Kode</span>FS-{o.id}</p>
+              <p><span>Sumber</span>{o.sumber === 'checkout' ? 'Checkout web' : o.sumber === 'wa' ? 'Manual (WA)' : o.sumber}</p>
+              <p><span>Metode bayar</span>{o.metode?.nama ?? '-'}</p>
+              <p><span>Lapor sudah bayar</span>{o.dilaporkan_at ? tgl(o.dilaporkan_at) : '-'}</p>
+              <p><span>Bukti transfer</span>{bukti ? <a href={bukti} target="_blank" rel="noopener"><Paperclip size={14} strokeWidth={2} aria-hidden /> Lihat bukti</a> : '-'}</p>
               <p><span>Status</span><span className={`m-tag ${o.status}`}>{label(o.status)}</span></p>
               <p><span>Dipesan</span>{tgl(o.created_at)}</p>
               <p><span>Dibayar</span>{o.paid_at ? tgl(o.paid_at) : '-'}</p>

@@ -32,8 +32,8 @@ export function Penawaran({ rv = '' }: { rv?: string }) {
         <div className="obig" aria-label={`Harga perkenalan ${rupiah(PRICE)}, harga normal ${rupiah(PRICE_NORMAL)}`}><b>{rupiah(PRICE)}</b><s>{rupiah(PRICE_NORMAL)}</s></div>
         <p className="ofine">Sekali bayar · update gratis</p>
         <ul className="inc">{pack.map((x) => <li key={x}><Check />{x}</li>)}</ul>
-        <a className="btn lime xl" href={BUY_URL} rel="noopener">{LYNK_URL ? 'Beli sekarang & mulai bikin' : 'Beli lewat WhatsApp'} <Arrow /></a>
-        {!LYNK_URL && <p className="ogar">Bayar via transfer, dikonfirmasi manual lewat WhatsApp.</p>}
+        <a className="btn lime xl" href={BUY_URL} rel="noopener">Beli sekarang & mulai bikin <Arrow /></a>
+        {!LYNK_URL && <p className="ogar">Bayar via transfer atau e-wallet, akses member dikirim setelah pembayaran dicek.</p>}
         <a className="olink" href={WA_URL} rel="noopener">Masih ragu? Tanya dulu via WhatsApp</a>
       </div>
       <div className="need">
