@@ -22,9 +22,9 @@ export async function keluar() {
 export async function gantiPassword(f: FormData) {
   const { s } = await wajibMasuk();
   const pw = teks(f, 'password');
-  if (pw.length < 8) redirect('/akun?pw=pendek');
+  if (pw.length < 8) redirect('/akun/password?pw=pendek');
   const { error } = await s.auth.updateUser({ password: pw });
-  redirect(error ? '/akun?pw=gagal' : '/akun?pw=ok');
+  redirect(error ? '/akun/password?pw=gagal' : '/akun/password?pw=ok');
 }
 
 // ---------- Admin (semua tulis lewat RLS dengan sesi admin) ----------

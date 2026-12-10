@@ -21,14 +21,14 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#1a1236' };
 
-const ff = (fam: string, w: number, f: string) => `@font-face{font-family:'${fam}';src:url(media/f/${f}-latin-${w}-normal.woff2) format('woff2');font-weight:${w};font-display:swap}`;
+const ff = (fam: string, w: number, f: string) => `@font-face{font-family:'${fam}';src:url(/media/f/${f}-latin-${w}-normal.woff2) format('woff2');font-weight:${w};font-display:swap}`;
 const font = [ff('Poppins', 700, 'poppins'), ff('Poppins', 800, 'poppins'), ff('Be Vietnam Pro', 500, 'be-vietnam-pro'), ff('Be Vietnam Pro', 600, 'be-vietnam-pro'), ff('Be Vietnam Pro', 700, 'be-vietnam-pro')].join('');
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" suppressHydrationWarning>
       <head>
-        <link rel="preload" href="media/f/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/media/f/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossOrigin="" />
         <style dangerouslySetInnerHTML={{ __html: font }} />
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>

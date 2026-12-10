@@ -2,7 +2,8 @@ import { wajibAdmin } from '../sb';
 import { hapusFile, simpanFile, simpanPesanan, tambahPesanan } from '../aksi';
 import { Aktifkan, Upload } from './Klien';
 import { KATEGORI } from '../kategori';
-import { Shell, Ico, type Menu } from '../Shell';
+import { Shell, IKON, type Menu } from '../Shell';
+import { CircleCheckBig, Clock3, Eye, FolderDown, LayoutDashboard, Plus, ShoppingBag, UserRound, Users, X } from 'lucide-react';
 import { PRICE, rupiah } from '../../config';
 
 type Q = { tab?: string; q?: string; status?: string; tambah?: string };
@@ -43,13 +44,13 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
   }, {})).filter((p) => !cari || [p.nama, p.email, p.wa ?? ''].some((v) => v.toLowerCase().includes(cari)));
 
   const menu: Menu = [
-    { href: '/admin', label: 'Ringkasan', ico: 'home', aktif: tab === 'ringkasan' },
-    { href: '/admin?tab=pesanan', label: `Pesanan${menunggu.length ? ` (${menunggu.length})` : ''}`, ico: 'bag', aktif: tab === 'pesanan' },
-    { href: '/admin?tab=pelanggan', label: 'Pelanggan', ico: 'users', aktif: tab === 'pelanggan' },
-    { href: '/admin?tab=file', label: 'File unduhan', ico: 'file', aktif: tab === 'file' },
-    { href: '/akun', label: 'Lihat sebagai pelanggan', ico: 'book' },
+    { href: '/admin', label: 'Ringkasan', Icon: LayoutDashboard, aktif: tab === 'ringkasan' },
+    { href: '/admin?tab=pesanan', label: `Pesanan${menunggu.length ? ` (${menunggu.length})` : ''}`, Icon: ShoppingBag, aktif: tab === 'pesanan' },
+    { href: '/admin?tab=pelanggan', label: 'Pelanggan', Icon: Users, aktif: tab === 'pelanggan' },
+    { href: '/admin?tab=file', label: 'File unduhan', Icon: FolderDown, aktif: tab === 'file' },
+    { href: '/akun', label: 'Lihat sebagai pelanggan', Icon: Eye },
   ];
-  const tombolTambah = <a className="btn pri sm" href="/admin?tab=pesanan&tambah=1"><Ico n="plus" />Tambah pesanan</a>;
+  const tombolTambah = <a className="btn pri sm" href="/admin?tab=pesanan&tambah=1"><Plus {...IKON} aria-hidden />Tambah pesanan</a>;
 
   const Baris = ({ o }: { o: Order }) => (
     <div className="d-tr">
@@ -86,9 +87,9 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
       {tab === 'ringkasan' && (
         <>
           <div className="d-stats">
-            <a className={`d-stat ${menunggu.length ? 'hot' : ''}`} href="/admin?tab=pesanan&status=menunggu" style={{ textDecoration: 'none' }}><span>Menunggu konfirmasi</span><b>{menunggu.length}</b><small>pesanan perlu dicek</small></a>
-            <div className="d-stat"><span>Lunas bulan ini</span><b>{lunasBulanIni.length}</b><small>{rupiah(lunasBulanIni.reduce((n, o) => n + o.harga, 0))}</small></div>
-            <div className="d-stat"><span>Total pelanggan</span><b>{pelanggan.length}</b><small>{pelanggan.filter((p) => p.akun).length} sudah punya akun</small></div>
+            <a className={`d-stat ${menunggu.length ? 'hot' : ''}`} href="/admin?tab=pesanan&status=menunggu" style={{ textDecoration: 'none' }}><Clock3 size={22} strokeWidth={1.75} aria-hidden /><span>Menunggu konfirmasi</span><b>{menunggu.length}</b><small>pesanan perlu dicek</small></a>
+            <div className="d-stat"><CircleCheckBig size={22} strokeWidth={1.75} aria-hidden /><span>Lunas bulan ini</span><b>{lunasBulanIni.length}</b><small>{rupiah(lunasBulanIni.reduce((n, o) => n + o.harga, 0))}</small></div>
+            <div className="d-stat"><UserRound size={22} strokeWidth={1.75} aria-hidden /><span>Total pelanggan</span><b>{pelanggan.length}</b><small>{pelanggan.filter((p) => p.akun).length} sudah punya akun</small></div>
           </div>
           <h2 style={{ fontSize: 18 }}>Perlu dicek</h2>
           <Tabel list={menunggu} kosong="Tidak ada pesanan menunggu. Aman!" />
@@ -176,7 +177,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
         <div className="d-drawer">
           <a href={`/admin?tab=${tab}`} style={{ flex: 1 }} aria-label="Tutup" />
           <section>
-            <header><h2>Tambah pesanan</h2><a className="d-x" href={`/admin?tab=${tab}`} aria-label="Tutup"><Ico n="x" /></a></header>
+            <header><h2>Tambah pesanan</h2><a className="d-x" href={`/admin?tab=${tab}`} aria-label="Tutup"><X {...IKON} aria-hidden /></a></header>
             <form action={tambahPesanan} className="m-form">
               <label>Nama<input className="m-in" name="nama" required autoFocus /></label>
               <label>Nomor WA<input className="m-in" name="wa" inputMode="tel" placeholder="0856…" /></label>

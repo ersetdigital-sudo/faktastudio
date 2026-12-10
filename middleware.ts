@@ -18,4 +18,4 @@ export async function middleware(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ['/masuk', '/akun', '/admin', '/unduh'] };
+export const config = { matcher: ['/masuk', '/akun/:path*', '/admin', '/unduh'] };

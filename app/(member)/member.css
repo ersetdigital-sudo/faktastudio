@@ -96,3 +96,14 @@ section[id]{scroll-margin-top:16px}
 .m-bg summary::after{width:auto;height:auto;background:none;content:"▾";font-size:12px;border-radius:0}
 .m-bg details[open] summary::after{transform:rotate(180deg);background:none}
 .m-bg details>form{margin-top:10px;padding:14px;border-radius:14px;background:#faf9fd;border:1px solid var(--ln)}
+
+/* transisi antar halaman + isi muncul halus */
+@view-transition{navigation:auto}
+@keyframes dIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.d-body>*,.d-head{animation:dIn .28s ease both}.d-body>*:nth-child(2){animation-delay:.04s}.d-body>*:nth-child(3){animation-delay:.08s}
+@media (prefers-reduced-motion:reduce){.d-body>*,.d-head{animation:none}}
+.d-nav a{transition:background .15s,color .15s}.d-nav svg{flex:none}
+.d-preview{display:flex;gap:10px;align-items:center}
+.d-kat{display:flex;align-items:center;gap:10px;margin:0 0 10px!important}.d-kat span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--pri)}
+.btn svg{flex:none}
+.d-preview svg{flex:none}.d-stat{position:relative}.d-stat>svg{position:absolute;right:18px;top:18px;color:var(--pri);opacity:.85}.d-stat.hot>svg{color:var(--ink)}
