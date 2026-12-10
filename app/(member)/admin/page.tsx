@@ -5,6 +5,7 @@ import { hapusFile, simpanFile, simpanPesanan, tambahPesanan } from '../aksi';
 import { Aktifkan, Upload } from './Klien';
 import { KATEGORI } from '../kategori';
 import { Shell, IKON, type Menu } from '../Shell';
+import { Laci } from '../Laci';
 import { ChevronRight, CircleCheckBig, Clock3, Eye, FolderDown, LayoutDashboard, MessageCircle, Plus, ShoppingBag, UserRound, Users, X } from 'lucide-react';
 import { PRICE, rupiah } from '../../config';
 
@@ -17,16 +18,6 @@ const JUDUL: Record<string, [string, string]> = {
   pelanggan: ['Pelanggan', 'Semua orang yang pernah pesan'],
   file: ['File unduhan', 'Paket dan update yang tampil di member'],
 };
-// Panel samping (detail / tambah). Tutup = link balik, tanpa JavaScript.
-const Laci = ({ tutup, judul, children }: { tutup: string; judul: string; children: React.ReactNode }) => (
-  <div className="d-drawer">
-    <Link href={tutup} scroll={false} style={{ flex: 1 }} aria-label="Tutup" />
-    <section>
-      <header><h2>{judul}</h2><Link className="d-x" href={tutup} scroll={false} aria-label="Tutup"><X {...IKON} aria-hidden /></Link></header>
-      {children}
-    </section>
-  </div>
-);
 const tgl = (d: string) => new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 
 export default async function Admin({ searchParams }: { searchParams: Promise<Q> }) {

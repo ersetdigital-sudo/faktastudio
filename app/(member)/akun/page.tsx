@@ -3,9 +3,11 @@ import { ChevronRight, Download } from 'lucide-react';
 import { muatAkun, AkunShell } from './data';
 import { KATEGORI } from '../kategori';
 import { KOLOM, format, ikonKat, ukuranTeks, type FileRow } from './info';
+import { DetailFile } from './DetailFile';
+import { Laci } from '../Laci';
 
-export default async function Unduhan() {
-  const ctx = await muatAkun();
+export default async function Unduhan({ searchParams }: { searchParams: Promise<{ f?: string }> }) {
+  const [ctx, { f: buka }] = await Promise.all([muatAkun(), searchParams]);
   const { data } = await ctx.s.from('unduhan').select(KOLOM).order('urutan').order('created_at', { ascending: false });
   const files = (data ?? []) as FileRow[];
   const aktif = ctx.aktif;
@@ -28,7 +30,7 @@ export default async function Unduhan() {
                 <ul className="m-list">
                   {list!.map((f) => (
                     <li key={f.id} className="m-item d-fitem">
-                      <Link href={`/akun/file/${f.id}`} className="d-fmain">
+                      <Link href={`/akun?f=${f.id}`} scroll={false} className="d-fmain">
                         <b>{f.judul}</b> {f.versi && <span className="m-tag abu">{f.versi}</span>} {terbaru(list!, f) && <span className="m-tag lunas">Terbaru</span>}
                         {(f.deskripsi || f.catatan) && <p className="m-muted d-clamp">{f.deskripsi || f.catatan}</p>}
                         <small className="d-meta">{format(f.path)}{f.ukuran ? ` · ${ukuranTeks(f.ukuran)}` : ''}<span>Lihat detail<ChevronRight size={14} strokeWidth={2} aria-hidden /></span></small>
@@ -42,6 +44,7 @@ export default async function Unduhan() {
           </div>
         ) : <p className="m-muted">Belum ada file. Sebentar lagi kami unggah.</p>}
       </section>
+      {aktif && (() => { const f = files.find((x) => String(x.id) === buka); return f ? <Laci tutup="/akun" judul={f.judul}><DetailFile f={f} /></Laci> : null; })()}
     </AkunShell>
   );
 }

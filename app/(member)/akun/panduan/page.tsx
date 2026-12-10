@@ -3,10 +3,12 @@ import { ChevronRight, Download } from 'lucide-react';
 import { muatAkun, AkunShell } from '../data';
 import { KOLOM, baris, ikonKat, ukuranTeks, type FileRow } from '../info';
 import { WA_URL } from '../../../config';
+import { DetailFile } from '../DetailFile';
+import { Laci } from '../../Laci';
 
 // Panduan = ringkasan isi file panduan/prompt/instruksi (dari data file asli), bukan cuma tombol unduh.
-export default async function Panduan() {
-  const ctx = await muatAkun();
+export default async function Panduan({ searchParams }: { searchParams: Promise<{ f?: string }> }) {
+  const [ctx, { f: buka }] = await Promise.all([muatAkun(), searchParams]);
   const { data } = ctx.aktif
     ? await ctx.s.from('unduhan').select(KOLOM).in('kategori', ['Panduan', 'Skill', 'Instruksi project', 'Prompt']).order('urutan').order('created_at', { ascending: false })
     : { data: [] };
@@ -30,11 +32,12 @@ export default async function Panduan() {
           {f.deskripsi && <p className="m-muted" style={{ marginBottom: 10 }}>{f.deskripsi}</p>}
           {!!isi.length && <ul className="d-isi sm">{isi.map((x) => <li key={x}>{x}</li>)}</ul>}
           <div className="m-row" style={{ marginTop: 14 }}>
-            <Link className="btn out sm" href={`/akun/file/${f.id}`}>Lihat detail<ChevronRight size={15} strokeWidth={2} aria-hidden /></Link>
+            <Link className="btn out sm" href={`/akun/panduan?f=${f.id}`} scroll={false}>Lihat detail<ChevronRight size={15} strokeWidth={2} aria-hidden /></Link>
             <a className="btn pri sm" href={`/unduh?id=${f.id}`}><Download size={16} strokeWidth={2} aria-hidden />Unduh{f.ukuran ? ` · ${ukuranTeks(f.ukuran)}` : ''}</a>
           </div>
         </section>
       ); })}
+      {(() => { const f = files.find((x) => String(x.id) === buka); return f ? <Laci tutup="/akun/panduan" judul={f.judul}><DetailFile f={f} /></Laci> : null; })()}
       <p className="m-muted">Kalau ada versi baru, file-nya muncul di Unduhan. Mentok? <a href={WA_URL} rel="noopener">Tanya via WhatsApp</a>.</p>
     </AkunShell>
   );
