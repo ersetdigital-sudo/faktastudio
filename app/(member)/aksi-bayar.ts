@@ -7,14 +7,15 @@ import { EMAIL_ADMIN, emailAdmin, emailPembeli, kirimEmail, type Pesanan } from 
 const teks = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-// Pembeli tanpa login: pesanan dibuat lewat fungsi SQL buat_pesanan (validasi + rem spam di database).
+// Pembeli tanpa login: pesanan dibuat lewat fungsi SQL buat_pesanan_v2 (validasi + rem spam di database).
 // Harga & produk selalu dari config.ts, bukan dari form.
 export async function buatPesanan(f: FormData) {
   if (teks(f, 'website')) redirect('/checkout?galat=sibuk'); // jebakan bot
   const s = await sb();
   const isian = { p_nama: teks(f, 'nama'), p_email: teks(f, 'email'), p_wa: teks(f, 'wa'), p_metode: Number(teks(f, 'metode')) || 0, p_produk: PRODUK, p_harga: PRICE };
-  let { data, error } = await s.rpc('buat_pesanan', { ...isian, p_batas_jam: BATAS_BAYAR_JAM });
-  if (error?.code === 'PGRST202') ({ data, error } = await s.rpc('buat_pesanan', isian)); // database belum punya kolom batas bayar
+  // Add-on: hanya id yang dikirim, harga & nama diambil database (tidak bisa diakali dari form).
+  const addons = [...new Set(f.getAll('addon').map((x) => Number(x)).filter((n) => Number.isInteger(n) && n > 0))].slice(0, 20);
+  const { data, error } = await s.rpc('buat_pesanan_v2', { ...isian, p_batas_jam: BATAS_BAYAR_JAM, p_addons: addons });
   if (error || !data) {
     const kode = ['nama', 'email', 'wa', 'metode', 'sibuk'].find((k) => error?.message === k) ?? 'gagal';
     const q = new URLSearchParams({ galat: kode, nama: teks(f, 'nama'), email: teks(f, 'email'), wa: teks(f, 'wa') });
@@ -31,7 +32,7 @@ export async function buatPesanan(f: FormData) {
 
 async function ambil(token: string) {
   try {
-    const { data } = await (await sb()).rpc('lihat_pesanan', { p_token: token }).maybeSingle<Pesanan & { created_at: string }>();
+    const { data } = await (await sb()).rpc('lihat_pesanan_v2', { p_token: token }).maybeSingle<Pesanan & { created_at: string }>();
     if (data && !data.batas_bayar) data.batas_bayar = new Date(new Date(data.created_at).getTime() + BATAS_BAYAR_JAM * 3600e3).toISOString();
     return data;
   } catch { return null; }

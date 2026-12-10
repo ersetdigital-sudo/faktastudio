@@ -7,7 +7,6 @@ export const ringkas = () => `# Fakta Studio
 > ${DEF}
 
 Situs resmi: ${SITE_URL}/
-Katalog skill: ${SITE_URL}/katalog
 Harga: ${SITE_URL}/#harga
 FAQ: ${SITE_URL}/#faq
 Tentang: ${SITE_URL}/tentang

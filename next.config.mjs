@@ -8,7 +8,7 @@ export default {
   trailingSlash: false,
   // Landing Fakta Studio ada di beranda; alamat lama /skill/fakta-studio dialihkan permanen.
   // Harga dan FAQ ada di landing, jadi alamat /harga dan /faq diarahkan ke bagiannya.
-  async redirects() { return [{ source: '/skill/fakta-studio', destination: '/', permanent: true }, { source: '/skill', destination: '/katalog', permanent: true }, { source: '/harga', destination: '/#harga', permanent: true }, { source: '/faq', destination: '/#faq', permanent: true }]; },
+  async redirects() { return [{ source: '/skill/fakta-studio', destination: '/', permanent: true }, { source: '/skill', destination: '/', permanent: true }, { source: '/katalog', destination: '/', permanent: true }, { source: '/harga', destination: '/#harga', permanent: true }, { source: '/faq', destination: '/#faq', permanent: true }]; },
   // Browser menyimpan aset, jadi pengunjung yang kembali tidak mengunduh ulang (hemat transfer Vercel).
   async headers() {
     return [

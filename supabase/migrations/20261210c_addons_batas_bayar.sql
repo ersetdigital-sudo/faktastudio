@@ -1,0 +1,8 @@
+-- Add-ons di checkout + batas waktu bayar (sudah dijalankan 10 Des 2026 lewat MCP).
+-- Fungsi baru buat_pesanan_v2 / lihat_pesanan_v2 (aditif, fungsi lama tetap ada supaya tidak perlu DROP).
+-- Isi lengkap sama dengan yang dijalankan: tabel addons (RLS publik baca yang aktif, admin kelola),
+-- kolom orders.batas_bayar + orders.addons (jsonb [{id,nama,harga}]),
+-- buat_pesanan_v2(p_nama, p_email, p_wa, p_metode, p_produk, p_harga, p_batas_jam, p_addons bigint[]):
+--   harga add-on diambil dari tabel addons (aktif), total = p_harga + jumlah add-on,
+-- lihat_pesanan_v2(p_token) mengembalikan batas_bayar dan addons,
+-- token_menunggu / lapor_bayar menolak pesanan yang lewat batas_bayar.

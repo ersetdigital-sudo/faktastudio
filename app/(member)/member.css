@@ -308,3 +308,17 @@ section[id]{scroll-margin-top:16px}
 .o-bukti span{font-size:12.5px;font-weight:600;color:var(--pri)}
 .d-mail{display:block;font-size:13px;font-weight:600;padding:8px 10px;border-radius:10px}.d-mail.ok{background:#e6f7c4;color:#3d5a00}.d-mail.no{background:#fdecea;color:#b42318}
 .m-pw{position:relative;display:block}.m-pw .m-in{padding-right:52px}.m-pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--muted);cursor:pointer}.m-pw button:hover{background:var(--soft);color:var(--pri)}.m-pw button:focus-visible{outline:3px solid rgba(75,50,168,.3)}
+
+/* Add-on checkout */
+.c-add legend small{font-weight:600;color:var(--muted);font-size:13px;margin-left:4px}
+.c-addon{display:flex!important;grid-template-columns:none!important;align-items:center;gap:12px!important;padding:14px;border:1.5px dashed #c9c1e6;border-radius:16px;cursor:pointer;background:#fcfbff;transition:border-color .15s,background .15s,box-shadow .15s}
+.c-addon:hover{border-color:var(--pri)}
+.c-addon input{position:absolute;opacity:0;width:1px;height:1px}
+.c-addon:has(input:focus-visible){outline:3px solid rgba(75,50,168,.35);outline-offset:2px}
+.c-addon:has(input:checked){border-style:solid;border-color:var(--ink);background:#eff8d2;box-shadow:3px 3px 0 var(--ink)}
+.c-addon-ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#efeafd;color:var(--pri);border:1.5px solid transparent}
+.c-addon:has(input:checked) .c-addon-ico{background:var(--pri);color:#fff;border-color:var(--ink)}
+.c-addon-txt{flex:1;min-width:0}.c-addon-txt b{display:block;line-height:1.3}
+.c-addon-txt small{display:block;color:var(--muted);font-weight:500;font-size:13px;line-height:1.45;margin-top:2px}
+.c-addon-harga{flex:none;font:800 15px var(--display);color:var(--pri);white-space:nowrap}
+.c-add-row span{color:var(--pri)}

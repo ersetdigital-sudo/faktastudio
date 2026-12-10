@@ -4,6 +4,7 @@ import { buatPesanan } from '../../(member)/aksi-bayar';
 import Crumb from '../Crumb';
 import '../../(member)/member.css';
 import { Kirim } from './Kirim';
+import { PilihAddon, RincianAddon, TotalLive, type AddonPublik } from './Addons';
 import { PRICE, PRICE_NORMAL, PRODUK, WA_BELI_URL, WA_URL, rupiah } from '../../config';
 import { CreditCard, LockKeyhole, MessageCircle, ShieldCheck, UserRoundCheck } from 'lucide-react';
 import { IKON_JENIS, LABEL_JENIS, type Metode } from '../../(member)/metode';
@@ -24,6 +25,8 @@ export default async function Checkout({ searchParams }: { searchParams: Promise
   const s = await sb();
   const { data } = await s.from('metode_bayar').select('id, jenis, nama, nomor, atas_nama, petunjuk, gambar_url').eq('aktif', true).order('urutan').order('id');
   const metode = (data ?? []) as Metode[];
+  const { data: ad } = await s.from('addons').select('id, nama, deskripsi, harga').eq('aktif', true).order('urutan').order('id');
+  const addons = (ad ?? []) as AddonPublik[];
 
   return (
     <main id="isi" className="c-page">
@@ -56,7 +59,8 @@ export default async function Checkout({ searchParams }: { searchParams: Promise
                   );
                 })}
               </fieldset>
-              <Kirim total={rupiah(PRICE)} />
+              {addons.length > 0 && <PilihAddon list={addons} />}
+              <Kirim dasar={PRICE} />
               <p className="m-muted c-safe"><ShieldCheck size={16} strokeWidth={2} aria-hidden />Nomor rekening dan instruksi muncul setelah klik tombol di atas.</p>
             </form>
           ) : (
@@ -72,7 +76,8 @@ export default async function Checkout({ searchParams }: { searchParams: Promise
             <p><span>Produk</span><b>{PRODUK}</b></p>
             <p><span>Harga normal</span><s>{rupiah(PRICE_NORMAL)}</s></p>
             <p><span>Harga perkenalan</span><b>{rupiah(PRICE)}</b></p>
-            <p className="c-total"><span>Total</span><b>{rupiah(PRICE)}</b></p>
+            <RincianAddon />
+            <p className="c-total"><span>Total</span><b><TotalLive dasar={PRICE} /></b></p>
           </div>
           <ul className="d-isi sm" style={{ marginTop: 14 }}>
             <li>Sekali bayar, bukan langganan</li>

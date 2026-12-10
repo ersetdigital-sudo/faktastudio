@@ -129,4 +129,4 @@ alter table public.unduhan add column deskripsi text, add column isi text, add c
 -- create index if not exists unduhan_skill_idx on public.unduhan (skill);
 
 -- Checkout mandiri + metode bayar (sudah dijalankan 10 Des 2026): lihat supabase/migrations/20261210_checkout.sql
--- Batas bayar (sudah dijalankan 10 Des 2026): lihat supabase/migrations/20261210b_batas_bayar.sql
+-- Batas bayar + add-ons (sudah dijalankan 10 Des 2026): lihat supabase/migrations/20261210c_addons_batas_bayar.sql

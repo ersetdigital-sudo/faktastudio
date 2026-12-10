@@ -4,16 +4,17 @@ import { ambilProfil, sesi } from '../sb';
 import { hapusFile, simpanFile, simpanPesanan, tambahPesanan } from '../aksi';
 import { Aktifkan, Upload } from './Klien';
 import { KelolaMetode } from './Metode';
+import { KelolaAddon, type Addon } from './Addon';
 import type { Metode } from '../metode';
 import { KATEGORI } from '../kategori';
 import { Shell, IKON, type Menu } from '../Shell';
 import { Laci } from '../Laci';
-import { ChevronRight, CircleCheckBig, Clock3, CreditCard, Eye, FolderDown, LayoutDashboard, MessageCircle, Plus, ShoppingBag, UserRound, Users, X, Paperclip } from 'lucide-react';
+import { ChevronRight, CircleCheckBig, Clock3, CreditCard, Eye, FolderDown, LayoutDashboard, MessageCircle, Plus, ShoppingBag, UserRound, Users, X, Paperclip, PackagePlus } from 'lucide-react';
 import { PRICE, rupiah } from '../../config';
 
 type Q = { tab?: string; q?: string; status?: string; tambah?: string; id?: string; email?: string; metode?: string };
 type Order = { id: number; user_id: string | null; nama: string; wa: string | null; email: string; produk: string; harga: number; status: string; catatan: string | null; paid_at: string | null; created_at: string;
-  sumber: string; metode: { nama: string; jenis: string; nomor?: string | null; atas_nama?: string | null } | null; bukti_path: string | null; dilaporkan_at: string | null; batas_bayar?: string | null };
+  sumber: string; metode: { nama: string; jenis: string; nomor?: string | null; atas_nama?: string | null } | null; bukti_path: string | null; dilaporkan_at: string | null; batas_bayar?: string | null; addons?: { nama: string; harga: number }[] | null };
 
 const JUDUL: Record<string, [string, string]> = {
   ringkasan: ['Ringkasan', 'Kondisi penjualan hari ini'],
@@ -21,6 +22,7 @@ const JUDUL: Record<string, [string, string]> = {
   pelanggan: ['Pelanggan', 'Semua orang yang pernah pesan'],
   file: ['File unduhan', 'Paket dan update yang tampil di member'],
   metode: ['Metode bayar', 'Pilihan pembayaran yang tampil di halaman checkout'],
+  addon: ['Add-ons', 'Produk tambahan opsional di halaman checkout'],
 };
 // Semua waktu ditampilkan dalam WIB (server Vercel berjalan di UTC).
 const tgl = (d: string) => new Date(d).toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', year: 'numeric' });
@@ -35,12 +37,14 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
 
   // Profil + data diambil paralel (satu putaran ke database). RLS tetap menyaring: non-admin dapat data kosong lalu dialihkan.
   // shortcut: semua pesanan diambil sekaligus lalu difilter di server, cukup sampai ribuan pesanan
-  const [profil, { data }, { data: files }, { data: metodeData }] = await Promise.all([
+  const [profil, { data }, { data: files }, { data: metodeData }, { data: addonData }] = await Promise.all([
     ambilProfil(s, user.id),
     s.from('orders').select('*').order('created_at', { ascending: false }).limit(2000),
     s.from('unduhan').select('*').order('kategori').order('urutan').order('created_at', { ascending: false }),
     s.from('metode_bayar').select('*').order('urutan').order('id'),
+    s.from('addons').select('*').order('urutan').order('id'),
   ]);
+  const addonList = (addonData ?? []) as Addon[];
   const metodeList = (metodeData ?? []) as (Metode & { aktif: boolean; urutan: number })[];
   if (profil?.role !== 'admin') redirect('/akun');
   const semua = (data ?? []) as Order[];
@@ -69,6 +73,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
     { href: '/admin?tab=pelanggan', label: 'Pelanggan', Icon: Users, aktif: tab === 'pelanggan' },
     { href: '/admin?tab=file', label: 'File unduhan', Icon: FolderDown, aktif: tab === 'file' },
     { href: '/admin?tab=metode', label: 'Metode bayar', Icon: CreditCard, aktif: tab === 'metode' },
+    { href: '/admin?tab=addon', label: 'Add-ons', Icon: PackagePlus, aktif: tab === 'addon' },
     { href: '/akun', label: 'Lihat sebagai pelanggan', Icon: Eye },
   ];
   const tombolTambah = <Link className="btn pri sm" href="/admin?tab=pesanan&tambah=1"><Plus {...IKON} aria-hidden />Tambah pesanan</Link>;
@@ -80,7 +85,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
   const Baris = ({ o }: { o: Order }) => (
     <div className="d-tr">
       <Link className="d-link" href={keDetail(o)} scroll={false}><b>{o.nama}</b><small>FS-{o.id} · {o.email}</small></Link>
-      <div className="hp-hide"><small>{o.wa || '-'}</small><small>{o.metode?.nama ? `${o.produk} · ${o.metode.nama}` : o.produk}</small></div>
+      <div className="hp-hide"><small>{o.wa || '-'}</small><small>{o.produk}{o.addons?.length ? ` + ${o.addons.length} add-on` : ''}{o.metode?.nama ? ` · ${o.metode.nama}` : ''}</small></div>
       <div className="hp-hide"><b>{rupiah(o.harga)}</b><small>{tgl(o.created_at)} · {jam(o.created_at)}</small></div>
       <div><span className={`m-tag ${o.status}`}>{label(o.status)}</span>{o.status === 'menunggu' && o.dilaporkan_at && <small className="d-cek">Perlu dicek{o.bukti_path ? ' · ada bukti' : ''}</small>}{o.status === 'menunggu' && !o.dilaporkan_at && o.batas_bayar && new Date(o.batas_bayar).getTime() < Date.now() && <small className="d-lapor" style={{ color: '#b42318' }}>Lewat batas bayar</small>}</div>
       <div className="full-hp"><Aktifkan id={o.id} perlu={o.status !== 'lunas' || !o.user_id} /></div>
@@ -96,7 +101,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
   );
 
   return (
-    <Shell menu={menu} judul={JUDUL[tab][0]} sub={JUDUL[tab][1]} email={user.email} aksi={tab === 'file' ? undefined : tab === 'metode' ? <Link className="btn pri sm" href="/admin?tab=metode&metode=baru" scroll={false}><Plus {...IKON} aria-hidden />Tambah metode</Link> : tombolTambah}>
+    <Shell menu={menu} judul={JUDUL[tab][0]} sub={JUDUL[tab][1]} email={user.email} aksi={tab === 'file' ? undefined : tab === 'metode' ? <Link className="btn pri sm" href="/admin?tab=metode&metode=baru" scroll={false}><Plus {...IKON} aria-hidden />Tambah metode</Link> : tab === 'addon' ? <Link className="btn pri sm" href="/admin?tab=addon&metode=baru" scroll={false}><Plus {...IKON} aria-hidden />Tambah add-on</Link> : tombolTambah}>
       {!process.env.RESEND_API_KEY && (tab === 'ringkasan' || tab === 'pesanan') && (
         <p className="m-err" style={{ fontWeight: 500 }}><b>Email otomatis belum aktif.</b> Tambahkan RESEND_API_KEY (sama dengan password SMTP Resend di Supabase) di Vercel → Settings → Environment Variables, lalu Redeploy. Sampai itu, kirim akses lewat WA.</p>
       )}
@@ -149,6 +154,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
       )}
 
       {tab === 'metode' && <KelolaMetode list={metodeList} bukaBaru={metodeBaru === 'baru'} />}
+      {tab === 'addon' && <KelolaAddon list={addonList} bukaBaru={metodeBaru === 'baru'} />}
 
       {tab === 'file' && (
         <div className="d-two">
@@ -201,7 +207,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
         const wa = waLink(o.wa);
         return (
           <Laci tutup={dasar} judul="Detail pesanan">
-            {o.harga !== PRICE && o.sumber === 'checkout' && <p className="m-err">Harga pesanan ini beda dari harga sekarang ({rupiah(PRICE)}). Cek nominal transfer dengan teliti.</p>}
+            {o.harga - (o.addons ?? []).reduce((n, x) => n + x.harga, 0) !== PRICE && o.sumber === 'checkout' && <p className="m-err">Harga pesanan ini beda dari harga sekarang ({rupiah(PRICE)}). Cek nominal transfer dengan teliti.</p>}
             {(() => {
               const sekarang = Date.now();
               const lewat = o.status === 'menunggu' && o.batas_bayar && new Date(o.batas_bayar).getTime() < sekarang;
@@ -256,7 +262,11 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
                       <p><span>Metode</span><b>{m?.nama ?? '-'}</b></p>
                       {m?.nomor && <p><span>Tujuan</span>{m.nomor}</p>}
                       {m?.atas_nama && <p><span>Atas nama</span>{m.atas_nama}</p>}
-                      <p><span>Nominal</span><b>{rupiah(o.harga)}</b></p>
+                      {!!o.addons?.length && <>
+                        <p><span>{o.produk}</span>{rupiah(o.harga - o.addons.reduce((n, x) => n + x.harga, 0))}</p>
+                        {o.addons.map((x) => <p key={x.nama}><span>+ {x.nama}</span>{rupiah(x.harga)}</p>)}
+                      </>}
+                      <p><span>{o.addons?.length ? 'Total' : 'Nominal'}</span><b>{rupiah(o.harga)}</b></p>
                       <p><span>Batas bayar</span>{o.batas_bayar ? wib(o.batas_bayar) : '-'}</p>
                     </div>
                   </div>

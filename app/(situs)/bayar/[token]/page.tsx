@@ -10,7 +10,7 @@ import { CircleCheckBig, Clock3, LockKeyhole, MessageCircle, UserRoundCheck, XCi
 
 export const metadata: Metadata = { title: 'Pembayaran', robots: { index: false, follow: false } };
 
-type P = { id: number; nama: string; email: string; wa: string | null; produk: string; harga: number; status: string; ada_bukti: boolean; dilaporkan_at: string | null; created_at: string; batas_bayar?: string | null;
+type P = { id: number; nama: string; email: string; wa: string | null; produk: string; harga: number; status: string; ada_bukti: boolean; dilaporkan_at: string | null; created_at: string; batas_bayar?: string | null; addons?: { nama: string; harga: number }[] | null;
   metode: { jenis: string; nama: string; nomor: string | null; atas_nama: string | null; petunjuk: string | null; gambar_url: string | null } | null };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -18,7 +18,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export default async function Bayar({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   if (!UUID.test(token)) notFound();
-  const { data } = await (await sb()).rpc('lihat_pesanan', { p_token: token }).maybeSingle<P>();
+  const { data } = await (await sb()).rpc('lihat_pesanan_v2', { p_token: token }).maybeSingle<P>();
   if (!data) notFound();
   const o = data, m = o.metode;
   const kode = `FS-${o.id}`;
@@ -109,7 +109,10 @@ export default async function Bayar({ params }: { params: Promise<{ token: strin
           <h2>Ringkasan pesanan</h2>
           <div className="d-dl">
             <p><span>Kode</span><b>{kode}</b></p>
-            <p><span>Produk</span><b>{o.produk}</b></p>
+            {o.addons?.length ? <>
+              <p><span>{o.produk}</span>{rupiah(o.harga - o.addons.reduce((n, x) => n + x.harga, 0))}</p>
+              {o.addons.map((x) => <p key={x.nama}><span>+ {x.nama}</span>{rupiah(x.harga)}</p>)}
+            </> : <p><span>Produk</span><b>{o.produk}</b></p>}
             <p><span>Nama</span>{o.nama}</p>
             <p><span>Email</span><span className="c-wrap-txt">{o.email}</span></p>
             <p><span>WhatsApp</span>{o.wa}</p>

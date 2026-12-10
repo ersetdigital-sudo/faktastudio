@@ -35,15 +35,19 @@ function bungkus(judul: string, isi: string) {
 </table></td></tr></table></body></html>`;
 }
 
-export type Pesanan = { id: number; nama: string; email: string; wa: string | null; produk: string; harga: number; status: string; batas_bayar?: string | null; dilaporkan_at?: string | null; ada_bukti?: boolean;
+export type Pesanan = { id: number; nama: string; email: string; wa: string | null; produk: string; harga: number; status: string; batas_bayar?: string | null; dilaporkan_at?: string | null; ada_bukti?: boolean; addons?: { nama: string; harga: number }[] | null;
   metode: { jenis: string; nama: string; nomor: string | null; atas_nama: string | null } | null };
+// Rincian produk + add-on (kosong kalau tanpa add-on, cukup baris Produk).
+const rincian = (o: Pesanan) => o.addons?.length
+  ? baris(o.produk, rupiah(o.harga - o.addons.reduce((n, x) => n + x.harga, 0))) + o.addons.map((x) => baris(`+ ${x.nama}`, rupiah(x.harga))).join('')
+  : baris('Produk', esc(o.produk));
 const jam = (d?: string | null) => d ? new Date(d).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + ' WIB' : '-';
 
 export function emailPembeli(o: Pesanan, token: string) {
   const m = o.metode;
   const isi = `<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#3a2f5e;">Halo ${esc(o.nama)}, pesanan kamu sudah tercatat. Selesaikan pembayaran sebelum <b style="color:#1a1236;">${esc(jam(o.batas_bayar))}</b> ya.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e2def0;border-bottom:1px solid #e2def0;">
-${baris('Kode pesanan', `FS-${o.id}`)}${baris('Produk', esc(o.produk))}${m ? baris('Bayar lewat', esc(m.nama)) : ''}${m?.nomor ? baris(m.jenis === 'bank' ? 'Nomor rekening' : 'Nomor', esc(m.nomor)) : ''}${m?.atas_nama ? baris('Atas nama', esc(m.atas_nama)) : ''}
+${baris('Kode pesanan', `FS-${o.id}`)}${rincian(o)}${m ? baris('Bayar lewat', esc(m.nama)) : ''}${m?.nomor ? baris(m.jenis === 'bank' ? 'Nomor rekening' : 'Nomor', esc(m.nomor)) : ''}${m?.atas_nama ? baris('Atas nama', esc(m.atas_nama)) : ''}
 <tr><td style="padding:12px 0;font-size:15px;color:#1a1236;font-weight:700;">Total</td><td style="padding:12px 0;text-align:right;font-size:22px;font-weight:800;color:#4b32a8;">${rupiah(o.harga)}</td></tr></table>
 <p style="margin:16px 0 0;font-size:14px;line-height:1.6;color:#3a2f5e;">Transfer persis sesuai nominal. Setelah bayar, buka halaman pembayaran lalu klik <b>Saya sudah bayar</b>. Data masuk member dikirim ke email ini setelah dicek, jadi cek juga folder spam ya.</p>
 ${tombol(`${SITE_URL}/bayar/${token}`, 'Buka halaman pembayaran')}`;
@@ -53,7 +57,7 @@ ${tombol(`${SITE_URL}/bayar/${token}`, 'Buka halaman pembayaran')}`;
 export function emailAdmin(o: Pesanan, jenis: 'baru' | 'lapor') {
   const isi = `<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#3a2f5e;">${jenis === 'baru' ? 'Ada pesanan baru dari halaman checkout.' : `Pembeli melapor sudah bayar${o.ada_bukti ? ' dan mengunggah bukti' : ''}. Cek mutasi dulu sebelum aktifkan.`}</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e2def0;border-bottom:1px solid #e2def0;">
-${baris('Kode', `FS-${o.id}`)}${baris('Nama', esc(o.nama))}${baris('Email', esc(o.email))}${baris('WhatsApp', esc(o.wa))}${baris('Metode', esc(o.metode?.nama ?? '-'))}${baris('Nominal', rupiah(o.harga))}${baris('Status', jenis === 'baru' ? 'Menunggu pembayaran' : 'Lapor sudah bayar')}${baris('Batas bayar', esc(jam(o.batas_bayar)))}
+${baris('Kode', `FS-${o.id}`)}${baris('Nama', esc(o.nama))}${baris('Email', esc(o.email))}${baris('WhatsApp', esc(o.wa))}${o.addons?.length ? rincian(o) : ''}${baris('Metode', esc(o.metode?.nama ?? '-'))}${baris('Nominal', rupiah(o.harga))}${baris('Status', jenis === 'baru' ? 'Menunggu pembayaran' : 'Lapor sudah bayar')}${baris('Batas bayar', esc(jam(o.batas_bayar)))}
 </table>${tombol(`${SITE_URL}/admin?tab=pesanan&id=${o.id}`, 'Buka di admin')}`;
   return bungkus(jenis === 'baru' ? `Pesanan baru FS-${o.id} · ${rupiah(o.harga)}` : `FS-${o.id} lapor sudah bayar`, isi);
 }

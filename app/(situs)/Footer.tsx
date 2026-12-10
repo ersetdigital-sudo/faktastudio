@@ -12,7 +12,7 @@ export default function Footer() {
           <p>Skill Claude Code untuk kreator Indonesia. Dibuat di {KOTA}, {PROVINSI}.</p>
         </div>
         <div><h4>Menu</h4>{NAV.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}</div>
-        <div><h4>Katalog</h4>{SKILLS.map((s) => <Link key={s.slug} href={s.href}>{s.nama}</Link>)}<Link href="/katalog">Lihat katalog</Link><Link href="/masuk" prefetch={false}>Masuk member</Link></div>
+        <div><h4>Skill</h4>{SKILLS.map((s) => <Link key={s.slug} href={s.href}>{s.nama}</Link>)}<Link href="/masuk" prefetch={false}>Masuk member</Link></div>
         <div className="fcontact">
           <h4>Kontak</h4>
           <p className="fwa">WhatsApp <b>{WA_TAMPIL_LOKAL}</b></p>

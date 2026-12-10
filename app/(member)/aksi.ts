@@ -165,3 +165,49 @@ export async function urutkanMetode(ids: number[]): Promise<Hasil> {
   segar();
   return { ok: true, pesan: 'Urutan disimpan.' };
 }
+
+// ---------- Add-ons (produk tambahan opsional di /checkout) ----------
+
+export type DataAddon = { nama: string; deskripsi: string; harga: number; aktif: boolean };
+
+export async function simpanAddon(id: number | null, d: DataAddon): Promise<Hasil> {
+  const { s } = await wajibAdmin();
+  if (!d.nama.trim()) return { ok: false, pesan: 'Nama add-on wajib diisi.' };
+  if (!Number.isInteger(d.harga) || d.harga < 0) return { ok: false, pesan: 'Harga harus angka (rupiah, tanpa titik).' };
+  const isi = { nama: d.nama.trim(), deskripsi: d.deskripsi.trim() || null, harga: d.harga, aktif: d.aktif };
+  if (id) {
+    const { error } = await s.from('addons').update(isi).eq('id', id);
+    if (error) return { ok: false, pesan: 'Gagal menyimpan: ' + error.message };
+  } else {
+    const { data: akhir } = await s.from('addons').select('urutan').order('urutan', { ascending: false }).limit(1).maybeSingle();
+    const { error } = await s.from('addons').insert({ ...isi, urutan: (akhir?.urutan ?? 0) + 1 });
+    if (error) return { ok: false, pesan: 'Gagal menambah: ' + error.message };
+  }
+  segar();
+  return { ok: true, pesan: id ? `${isi.nama} tersimpan.` : `${isi.nama} ditambahkan.` };
+}
+
+export async function aktifAddon(id: number, aktif: boolean): Promise<Hasil> {
+  const { s } = await wajibAdmin();
+  const { error } = await s.from('addons').update({ aktif }).eq('id', id);
+  if (error) return { ok: false, pesan: 'Gagal mengubah status: ' + error.message };
+  segar();
+  return { ok: true, pesan: aktif ? 'Add-on tampil di checkout.' : 'Add-on disembunyikan dari checkout.' };
+}
+
+export async function hapusAddon(id: number): Promise<Hasil> {
+  const { s } = await wajibAdmin();
+  const { error } = await s.from('addons').delete().eq('id', id);
+  if (error) return { ok: false, pesan: 'Gagal menghapus: ' + error.message };
+  segar();
+  return { ok: true, pesan: 'Add-on dihapus.' };
+}
+
+export async function urutkanAddon(ids: number[]): Promise<Hasil> {
+  const { s } = await wajibAdmin();
+  const hasil = await Promise.all(ids.map((id, i) => s.from('addons').update({ urutan: i + 1 }).eq('id', id)));
+  const gagal = hasil.find((r) => r.error);
+  if (gagal) return { ok: false, pesan: 'Gagal mengubah urutan: ' + gagal.error!.message };
+  segar();
+  return { ok: true, pesan: 'Urutan disimpan.' };
+}

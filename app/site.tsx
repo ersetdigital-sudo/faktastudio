@@ -1,5 +1,5 @@
 // Kerangka situs: menu, daftar skill, data brand, dan pembuat metadata per halaman.
-// Skill baru cukup ditambah di SKILLS; halaman katalog, sitemap, dan member area ikut membaca dari sini.
+// Skill baru cukup ditambah di SKILLS; sitemap, footer, dan member area ikut membaca dari sini.
 import type { Metadata } from 'next';
 import { SITE_URL, WA_NUMBER, WA_URL, PRICE } from './config';
 
@@ -12,7 +12,7 @@ export const WA_TAMPIL_LOKAL = '0' + WA_NUMBER.slice(2).replace(/^(\d{3})(\d{4})
 export const LOGO = `${SITE_URL}/icon-512.png`;
 
 export const NAV: [string, string][] = [
-  ['/', 'Beranda'], ['/katalog', 'Katalog'], ['/tentang', 'Tentang kami'], ['/kontak', 'Kontak'],
+  ['/', 'Beranda'], ['/tentang', 'Tentang kami'], ['/kontak', 'Kontak'],
 ];
 
 export type Skill = { slug: string; href: string; nama: string; ringkas: string; untuk: string; harga: number; status: 'tersedia' | 'segera'; poster: string; video?: string };
@@ -28,7 +28,7 @@ export const skillBySlug = (slug: string) => SKILLS.find((s) => s.slug === slug)
 
 // Halaman di sitemap. Landing Fakta Studio ada di beranda (/); skill berikutnya bisa punya halaman sendiri.
 export const HALAMAN: { path: string; prioritas: number }[] = [
-  { path: '/', prioritas: 1 }, { path: '/katalog', prioritas: 0.8 },
+  { path: '/', prioritas: 1 },
   { path: '/tentang', prioritas: 0.5 }, { path: '/kontak', prioritas: 0.5 },
 ];
 export const DIPERBARUI = '2026-12-10';
