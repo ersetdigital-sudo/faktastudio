@@ -24,6 +24,9 @@ const ld = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 
+// Versi hemat untuk tampil di halaman (asli tetap disimpan, JSON-LD & og tetap pakai .jpg):
+// gambar .jpg -> .webp, video contoh -> *-hemat.mp4 (dikompres ulang, kemiripan >99%).
+const m = (f: string) => 'media/' + f.replace(/\.jpg$/, '.webp').replace(/^(bawang|short-terang-suara|short-gelap-suara|bawang-gelap-suara)\.mp4$/, '$1-hemat.mp4');
 // pemilih template di bagian harga: [judul episode, file video, poster, label durasi]
 type Ep = [string, string, string, string];
 const pilih: { id: string; nama: string; sub: string; judul: string; desc: string; ciri: string[]; eps: Ep[]; note?: string; thumb?: string; wide?: boolean }[] = [
@@ -145,7 +148,7 @@ export default function Page() {
             </div>
             <div className="h-media">
               <div className="dev ph ph-main">
-                <video className="auto" src="media/bawang.mp4" poster="media/bawang-poster.jpg" muted loop playsInline preload="none" aria-label="Contoh hasil: video pendek 45 detik, kenapa motong bawang bikin nangis"></video>
+                <video className="auto" src={m('bawang.mp4')} poster={m('bawang-poster.jpg')} muted loop playsInline preload="none" aria-label="Contoh hasil: video pendek 45 detik, kenapa motong bawang bikin nangis"></video>
                 <button className="snd" type="button">Nyalakan suara</button>
               </div>
               <span className="h-float f1" aria-hidden="true"><Check />Riset bersumber</span>
@@ -241,7 +244,7 @@ export default function Page() {
               <div className="flow-grid">
                 {plats.map(([n, c, img, items, cap, wide]) => (
                   <figure className={`fp rv${wide ? ' wide' : ''}`} key={n}>
-                    <div className="fp-screen"><img src={`media/${img}`} alt={`${wide ? 'Thumbnail' : 'Cover'} ${n}: kenapa motong bawang bikin nangis`} width={wide ? 960 : 540} height={wide ? 540 : 960} loading="lazy" /><span className="fp-ratio">{wide ? '16:9' : '9:16'}</span></div>
+                    <div className="fp-screen"><img src={m(img)} alt={`${wide ? 'Thumbnail' : 'Cover'} ${n}: kenapa motong bawang bikin nangis`} width={wide ? 960 : 540} height={wide ? 540 : 960} loading="lazy" /><span className="fp-ratio">{wide ? '16:9' : '9:16'}</span></div>
                     <figcaption>
                       <b className="fp-name"><i className={`pdot-${c}`} aria-hidden="true">{n.split(' ').pop()!.charAt(0)}</i>{n}</b>
                       <ul>{items.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -346,7 +349,7 @@ export default function Page() {
                         {p.eps.map(([j, f, po, d]) => (
                           <figure className="pk-vid" key={f}>
                             <div className="tplay">
-                              <video src={`media/${f}`} poster={`media/${po}`} playsInline preload="none" aria-label={`Contoh ${p.judul}: ${j}`}></video>
+                              <video src={m(f)} poster={m(po)} playsInline preload="none" aria-label={`Contoh ${p.judul}: ${j}`}></video>
                               <button className="vplay" type="button" aria-label={`Putar: ${j}`}><Play /></button>
                               <span className="vdur">{d}</span>
                             </div>
@@ -366,8 +369,8 @@ export default function Page() {
                       <div className="pk-art">
                         <p className="pk-count">Cover &amp; thumbnail tema {p.nama}<span>Digambar otomatis oleh Fakta Studio, warnanya ikut tema</span></p>
                         <div className="pk-art-row">
-                          <figure className="pk-thumb"><img src={`media/${p.thumb}.jpg`} alt={`Thumbnail YouTube tema ${p.nama}`} width={960} height={540} loading="lazy" /><figcaption>Thumbnail YouTube 16:9</figcaption></figure>
-                          {p.eps.map(([j, , po]) => <figure key={po}><img src={`media/${po}`} alt={`Cover tema ${p.nama}: ${j}`} width={540} height={960} loading="lazy" /><figcaption>Cover: {j}</figcaption></figure>)}
+                          <figure className="pk-thumb"><img src={m(`${p.thumb}.jpg`)} alt={`Thumbnail YouTube tema ${p.nama}`} width={960} height={540} loading="lazy" /><figcaption>Thumbnail YouTube 16:9</figcaption></figure>
+                          {p.eps.map(([j, , po]) => <figure key={po}><img src={m(po)} alt={`Cover tema ${p.nama}: ${j}`} width={540} height={960} loading="lazy" /><figcaption>Cover: {j}</figcaption></figure>)}
                         </div>
                       </div>
                     )}
