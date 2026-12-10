@@ -1,6 +1,7 @@
 import { SITE_URL, BUY_URL, LYNK_URL, WA_URL, WA_TAMPIL, PRICE, PRICE_NORMAL, SHOW_PREVIEW_NOTE, rupiah } from './config';
 import { DESC, DEF, faq } from './content';
 import Interaktif from './Interaktif';
+import { BadgeCheck, Clapperboard, Image as ImageIcon, PenLine, type LucideIcon } from 'lucide-react';
 
 const og = `${SITE_URL}/media/og.jpg`;
 const vid = (name: string, description: string, file: string, poster: string, duration: string) => ({
@@ -57,11 +58,11 @@ const steps: [string, string, string][] = [
   ['Rekam suara', 'Pakai ElevenLabs atau suaramu sendiri. Subtitle per kata, animasi, dan cover disusun otomatis.', '"ini mp3-nya, lanjut"'],
   ['Cek, lalu upload', 'Lihat dulu hasilnya sebelum dijadikan video final. Ada yang kurang? Bilang aja lewat chat. Hasil akhirnya langsung dipisah per platform.', '"oke, jadiin video final terus siapin buat upload"'],
 ];
-const gets: [string, string][] = [
-  ['Video siap upload', 'Video pendek vertikal di bawah 1 menit, atau video panjang YouTube yang dibagi per bagian.'],
-  ['Cover dan thumbnail', 'Gambar sampul untuk video pendek dan thumbnail YouTube, warnanya serasi dengan videonya.'],
-  ['Teks postingan tiap platform', 'Teks postingan untuk Shorts, Reels, TikTok, dan YouTube, lengkap dengan sumber dan hashtag.'],
-  ['Catatan sumber', 'Tiap fakta dicek ke sumber aslinya. Yang belum pasti ditandai, jadi kamu tahu mana yang perlu dicek ulang.'],
+const gets: [LucideIcon, string, string][] = [
+  [Clapperboard, 'Video siap upload', 'Video 9:16 di bawah 1 menit, atau video panjang YouTube yang dibagi per bagian.'],
+  [ImageIcon, 'Cover & thumbnail', 'Sampul tiap video pendek dan thumbnail YouTube, warnanya ikut tema.'],
+  [PenLine, 'Teks postingan', 'Judul, caption, hashtag, dan sumber untuk Shorts, Reels, TikTok, dan YouTube.'],
+  [BadgeCheck, 'Fakta ada sumbernya', 'Tiap fakta dicek ke sumber asli. Yang belum pasti ditandai, jadi kamu tahu mana yang perlu dicek ulang.'],
 ];
 const who: [string, string, string][] = [
   ['Kreator edukasi', 'Ide banyak, tapi satu video bisa makan seharian.', 'Claude yang riset dan produksi, kamu fokus ke topik dan suara.'],
@@ -241,10 +242,10 @@ export default function Page() {
             <div className="head center rv">
               <span className="kick">Hasilnya</span>
               <h2>Satu topik jadi Shorts, Reels, TikTok, dan YouTube</h2>
-              <p className="lead">Bukan cuma videonya. Cover, teks postingan, dan sumber faktanya ikut jadi, sudah dipisah per platform.</p>
+              <p className="lead">Bukan cuma video. Cover, teks postingan, dan sumber faktanya ikut jadi, rapi per platform.</p>
             </div>
             <div className="flow">
-              <div className="flow-topic rv"><span>Topik kamu</span><b>Kenapa motong bawang bikin nangis?</b><small>Contoh asli dari paket · cover menyesuaikan area aman tiap platform</small></div>
+              <div className="flow-topic rv"><span>Topik kamu</span><b>Kenapa motong bawang bikin nangis?</b><small>Contoh asli dari paket</small></div>
               <div className="flow-one rv">
                 <div className="fp-screen"><img src={m('cover-bawang-terang.jpg')} alt="Cover video pendek 9:16: kenapa motong bawang bikin nangis" width={540} height={960} loading="lazy" /><span className="fp-ratio">9:16</span></div>
                 <div className="flow-info">
@@ -257,9 +258,9 @@ export default function Page() {
               </div>
             </div>
             <ul className="gets">
-              {gets.map(([t, d], i) => (
+              {gets.map(([G, t, d]) => (
                 <li className="rv" key={t}>
-                  <span className="gets-ico" aria-hidden="true">{['▶', '▣', '✎', '✓'][i]}</span>
+                  <span className="gets-ico" aria-hidden="true"><G size={20} strokeWidth={1.9} /></span>
                   <div><h3>{t}</h3><p>{d}</p></div>
                 </li>
               ))}
