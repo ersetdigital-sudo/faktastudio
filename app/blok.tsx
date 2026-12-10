@@ -33,7 +33,7 @@ export function Penawaran({ rv = '' }: { rv?: string }) {
         <p className="ofine">Sekali bayar · update gratis</p>
         <ul className="inc">{pack.map((x) => <li key={x}><Check />{x}</li>)}</ul>
         <a className="btn lime xl" href={BUY_URL} rel="noopener">Beli sekarang & mulai bikin <Arrow /></a>
-        {!LYNK_URL && <p className="ogar">Bayar via transfer atau e-wallet, akses member dikirim setelah pembayaran dicek.</p>}
+        {!LYNK_URL && <p className="ogar">Bayar via transfer atau e-wallet, data masuk member dikirim ke email setelah pembayaran dicek.</p>}
         <a className="olink" href={WA_URL} rel="noopener">Masih ragu? Tanya dulu via WhatsApp</a>
       </div>
       <div className="need">

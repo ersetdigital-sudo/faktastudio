@@ -45,7 +45,7 @@ export function emailPembeli(o: Pesanan, token: string) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e2def0;border-bottom:1px solid #e2def0;">
 ${baris('Kode pesanan', `FS-${o.id}`)}${baris('Produk', esc(o.produk))}${m ? baris('Bayar lewat', esc(m.nama)) : ''}${m?.nomor ? baris(m.jenis === 'bank' ? 'Nomor rekening' : 'Nomor', esc(m.nomor)) : ''}${m?.atas_nama ? baris('Atas nama', esc(m.atas_nama)) : ''}
 <tr><td style="padding:12px 0;font-size:15px;color:#1a1236;font-weight:700;">Total</td><td style="padding:12px 0;text-align:right;font-size:22px;font-weight:800;color:#4b32a8;">${rupiah(o.harga)}</td></tr></table>
-<p style="margin:16px 0 0;font-size:14px;line-height:1.6;color:#3a2f5e;">Transfer persis sesuai nominal. Setelah bayar, buka halaman pembayaran lalu klik <b>Saya sudah bayar</b>. Data masuk member dikirim ke WhatsApp kamu setelah dicek.</p>
+<p style="margin:16px 0 0;font-size:14px;line-height:1.6;color:#3a2f5e;">Transfer persis sesuai nominal. Setelah bayar, buka halaman pembayaran lalu klik <b>Saya sudah bayar</b>. Data masuk member dikirim ke email ini setelah dicek, jadi cek juga folder spam ya.</p>
 ${tombol(`${SITE_URL}/bayar/${token}`, 'Buka halaman pembayaran')}`;
   return bungkus(`Pesanan FS-${o.id}: tinggal bayar`, isi);
 }

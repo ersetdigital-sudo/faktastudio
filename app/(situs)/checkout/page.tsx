@@ -40,8 +40,8 @@ export default async function Checkout({ searchParams }: { searchParams: Promise
           {metode.length ? (
             <form action={buatPesanan} className="m-form">
               <label>Nama lengkap<input className="m-in" name="nama" autoComplete="name" defaultValue={q.nama} required minLength={2} maxLength={80} /></label>
-              <label>Email<input className="m-in" name="email" type="email" autoComplete="email" defaultValue={q.email} required maxLength={120} /><small className="m-muted">Dipakai untuk masuk member.</small></label>
-              <label>Nomor WhatsApp<input className="m-in" name="wa" type="tel" inputMode="tel" autoComplete="tel" placeholder="081234567890" defaultValue={q.wa} required pattern="[0-9+ \-]{9,18}" /><small className="m-muted">Data masuk member dikirim ke nomor ini.</small></label>
+              <label>Email<input className="m-in" name="email" type="email" autoComplete="email" defaultValue={q.email} required maxLength={120} /><small className="m-muted">Data masuk member dikirim ke email ini. Pastikan benar.</small></label>
+              <label>Nomor WhatsApp<input className="m-in" name="wa" type="tel" inputMode="tel" autoComplete="tel" placeholder="081234567890" defaultValue={q.wa} required pattern="[0-9+ \-]{9,18}" /><small className="m-muted">Untuk bantuan kalau ada kendala.</small></label>
               <input className="c-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
               <fieldset className="c-met">
                 <legend>Metode pembayaran</legend>
@@ -81,7 +81,7 @@ export default async function Checkout({ searchParams }: { searchParams: Promise
           </ul>
           <div className="c-trust">
             <p><LockKeyhole size={18} strokeWidth={1.75} aria-hidden /><span><b>Data aman</b>Hanya dipakai untuk pesanan dan akun member.</span></p>
-            <p><UserRoundCheck size={18} strokeWidth={1.75} aria-hidden /><span><b>Dicek manual</b>Setelah pembayaran dicek, email dan password member dikirim ke WhatsApp.</span></p>
+            <p><UserRoundCheck size={18} strokeWidth={1.75} aria-hidden /><span><b>Dicek manual</b>Setelah pembayaran dicek, data masuk member dikirim ke email kamu (cek folder spam).</span></p>
             <p><MessageCircle size={18} strokeWidth={1.75} aria-hidden /><span><b>Butuh bantuan?</b><a href={WA_URL} rel="noopener">Tanya via WhatsApp</a></span></p>
           </div>
         </aside>

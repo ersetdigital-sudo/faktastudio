@@ -41,7 +41,7 @@ export default async function Bayar({ params }: { params: Promise<{ token: strin
         <section className="m-card c-state ok">
           <CircleCheckBig size={36} strokeWidth={1.75} aria-hidden />
           <h2>Pembayaran sudah diterima</h2>
-          <p className="m-muted">Data masuk member sudah dikirim ke WhatsApp {o.wa}. Masuk pakai email {o.email}.</p>
+          <p className="m-muted">Data masuk member sudah dikirim ke email {o.email} (cek juga folder spam). Belum masuk? Hubungi kami via WhatsApp.</p>
           <a className="btn pri" href="/masuk">Masuk member</a>
         </section>
       )}
@@ -91,7 +91,7 @@ export default async function Bayar({ params }: { params: Promise<{ token: strin
             {o.dilaporkan_at ? (
               <>
                 <h2>Terima kasih, pembayaran sedang dicek</h2>
-                <p className="m-muted">Setelah dicek, data masuk member (email dan password) dikirim ke WhatsApp {o.wa}. Simpan halaman ini kalau mau cek status lagi.</p>
+                <p className="m-muted">Setelah dicek, data masuk member dikirim ke email {o.email}. Cek juga folder spam. Belum masuk dalam beberapa jam? Hubungi kami via WhatsApp.</p>
                 {!o.ada_bukti && <Lapor token={token} ulang />}
                 <a className="btn out sm" style={{ marginTop: 12 }} href={waKonfirmasi} rel="noopener">Tanya via WhatsApp</a>
               </>
@@ -118,7 +118,7 @@ export default async function Bayar({ params }: { params: Promise<{ token: strin
           </div>
           <div className="c-trust">
             <p><LockKeyhole size={18} strokeWidth={1.75} aria-hidden /><span><b>Link pribadi</b>Simpan halaman ini untuk cek status pesanan.</span></p>
-            <p><UserRoundCheck size={18} strokeWidth={1.75} aria-hidden /><span><b>Dicek manual</b>Setelah pembayaran dicek, email dan password member dikirim ke WhatsApp.</span></p>
+            <p><UserRoundCheck size={18} strokeWidth={1.75} aria-hidden /><span><b>Dicek manual</b>Setelah pembayaran dicek, data masuk member dikirim ke email kamu (cek folder spam).</span></p>
             <p><MessageCircle size={18} strokeWidth={1.75} aria-hidden /><span><b>Butuh bantuan?</b><a href={waKonfirmasi} rel="noopener">Tanya via WhatsApp</a></span></p>
           </div>
         </aside>

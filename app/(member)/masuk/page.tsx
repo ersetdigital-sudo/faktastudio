@@ -9,7 +9,7 @@ export default async function Masuk({ searchParams }: { searchParams: Promise<{ 
     <section className="m-card m-auth">
       <a className="d-logo" href="/" style={{ padding: 0, marginBottom: 18 }}><Mark /><span className="wm"><b>fakta</b><i>studio</i></span></a>
       <h2 style={{ fontSize: 24 }}>Masuk member</h2>
-      <p className="m-muted" style={{ marginBottom: 14 }}>Pakai email dan password yang dikirim lewat WhatsApp setelah pembayaran.</p>
+      <p className="m-muted" style={{ marginBottom: 14 }}>Pakai email dan password yang dikirim ke email kamu setelah pembayaran (cek folder spam).</p>
       {salah && <p className="m-err" style={{ marginBottom: 12 }}>Email atau password salah. Coba lagi ya.</p>}
       <form action={masuk} className="m-form">
         <label>Email<input className="m-in" name="email" type="email" autoComplete="email" required /></label>
