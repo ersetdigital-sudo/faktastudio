@@ -97,12 +97,15 @@ const Arrow = () => <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden=
 const Mark = () => <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><defs><linearGradient id="fsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6a4fd0" /><stop offset="1" stopColor="#38228a" /></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#fsg)" /><path d="M16 13.2v13.6c0 .9 1 1.5 1.8 1l10.6-6.8c.7-.5.7-1.5 0-2l-10.6-6.8c-.8-.5-1.8.1-1.8 1z" fill="#fff" /><circle cx="31" cy="9" r="5" fill="#d6f36a" stroke="#fff" strokeWidth="2" /></svg>;
 const Logo = () => <a className="logo" href="#" aria-label="Fakta Studio, ke atas"><Mark /><span className="wm"><b>fakta</b><i>studio</i><em>V2</em></span></a>;
 // hasil per platform, contoh asli episode bawang dari paket: [nama, kelas warna, gambar, isi, cuplikan caption, layar lebar?]
-const plats: [string, string, string, string[], string, boolean][] = [
-  ['YouTube Shorts', 'yt', 'cover-bawang-shorts.jpg', ['Video 9:16', 'Cover', 'Judul & deskripsi'], 'Kenapa Motong Bawang Bikin Nangis, Tapi Bawang Putih Nggak? #shorts', false],
-  ['Instagram Reels', 'ig', 'cover-bawang-terang.jpg', ['Video 9:16', 'Cover', 'Caption + hashtag'], 'Kamu tim nangis atau tim kacamata renang? Tulis di komentar 👇', false],
-  ['TikTok', 'tt', 'cover-bawang-tiktok.jpg', ['Video 9:16', 'Cover', 'Caption singkat'], 'Jawabannya ada di enzim kedua. #faktaunik #sains', false],
-  ['YouTube', 'yt', 'thumb16-light.jpg', ['Video panjang 16:9', 'Thumbnail', 'Judul, deskripsi, bab', 'Subtitle'], 'Kenapa Bawang Bikin Kita Nangis? (Tapi Bawang Putih Nggak)', true],
-];
+// Ikon kecil penanda platform tujuan (bukan logo resmi/kerja sama).
+const PlatIco = ({ k }: { k: string }) => (
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+    {k === 'yt' && <><rect x="1" y="4" width="22" height="16" rx="5" fill="#ff0033" /><path d="M10 8.5v7l6-3.5z" fill="#fff" /></>}
+    {k === 'ig' && <><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#feda75" /><stop offset=".45" stopColor="#d62976" /><stop offset="1" stopColor="#4f5bd5" /></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igg)" /><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" strokeWidth="2" /><circle cx="17.3" cy="6.7" r="1.3" fill="#fff" /></>}
+    {k === 'tt' && <><rect x="2" y="2" width="20" height="20" rx="6" fill="#111" /><path d="M13.2 6v8.1a2.6 2.6 0 1 1-2.2-2.6" fill="none" stroke="#25f4ee" strokeWidth="2" transform="translate(-.6 .4)" /><path d="M13.2 6v8.1a2.6 2.6 0 1 1-2.2-2.6M13.2 6c.4 1.9 1.6 3 3.6 3.2" fill="none" stroke="#fff" strokeWidth="2" /></>}
+  </svg>
+);
+const plats: [string, string][] = [['yt', 'YouTube Shorts'], ['ig', 'Instagram Reels'], ['tt', 'TikTok']];
 const why: [string, string, string, string][] = [
   ['src', 'Fakta ada sumbernya', 'Tiap fakta dicek ke sumber asli.', 'Sumber: jurnal & situs resmi'],
   ['wand', 'Tanpa software edit', 'Animasi dan subtitle jadi otomatis.', 'Cukup ngobrol sama Claude'],
@@ -242,17 +245,15 @@ export default function Page() {
             </div>
             <div className="flow">
               <div className="flow-topic rv"><span>Topik kamu</span><b>Kenapa motong bawang bikin nangis?</b><small>Contoh asli dari paket · cover menyesuaikan area aman tiap platform</small></div>
-              <div className="flow-grid">
-                {plats.map(([n, c, img, items, cap, wide]) => (
-                  <figure className={`fp rv${wide ? ' wide' : ''}`} key={n}>
-                    <div className="fp-screen"><img src={m(img)} alt={`${wide ? 'Thumbnail' : 'Cover'} ${n}: kenapa motong bawang bikin nangis`} width={wide ? 960 : 540} height={wide ? 540 : 960} loading="lazy" /><span className="fp-ratio">{wide ? '16:9' : '9:16'}</span></div>
-                    <figcaption>
-                      <b className="fp-name"><i className={`pdot-${c}`} aria-hidden="true">{n.split(' ').pop()!.charAt(0)}</i>{n}</b>
-                      <ul>{items.map((x) => <li key={x}>{x}</li>)}</ul>
-                      <q>{cap}</q>
-                    </figcaption>
-                  </figure>
-                ))}
+              <div className="flow-one rv">
+                <div className="fp-screen"><img src={m('cover-bawang-terang.jpg')} alt="Cover video pendek 9:16: kenapa motong bawang bikin nangis" width={540} height={960} loading="lazy" /><span className="fp-ratio">9:16</span></div>
+                <div className="flow-info">
+                  <p className="flow-k">Siap upload ke</p>
+                  <ul className="flow-plat">{plats.map(([k, n]) => <li key={k}><PlatIco k={k} />{n}</li>)}</ul>
+                  <ul className="flow-get">{['Video 9:16', 'Cover per platform', 'Judul & caption per platform', 'Subtitle'].map((x) => <li key={x}><Check />{x}</li>)}</ul>
+                  <q>Kenapa Motong Bawang Bikin Nangis, Tapi Bawang Putih Nggak? #shorts</q>
+                  <p className="flow-long"><PlatIco k="yt" /><span><b>Juga ada versi panjang 16:9 untuk YouTube</b>, lengkap dengan thumbnail, judul, deskripsi, dan bab.</span></p>
+                </div>
               </div>
             </div>
             <ul className="gets">
@@ -443,7 +444,7 @@ export default function Page() {
           <div><h4>Bantuan</h4><a href="#faq">Pertanyaan umum</a><a href="#faq">Catatan lisensi</a></div>
           <div className="fcontact"><h4>Kontak</h4><p className="fwa">WhatsApp <b>{WA_TAMPIL}</b></p><a className="btn pri fwa-btn" href={WA_URL} rel="noopener">Chat WhatsApp <Arrow /></a></div>
         </div>
-        <div className="wrap fbot"><span>© 2026 Fakta Studio</span><span>Bukan produk resmi Anthropic, Remotion, ElevenLabs, atau Tripo.</span></div>
+        <div className="wrap fbot"><span>© 2026 Fakta Studio</span><span>Bukan produk resmi Anthropic, Remotion, ElevenLabs, atau Tripo. YouTube, Instagram, dan TikTok adalah merek milik pemiliknya.</span></div>
       </footer>
       <a className="sticky-buy" href="#harga">Mulai bikin video fakta <Arrow /></a>
       <Interaktif />
