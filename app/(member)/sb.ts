@@ -19,12 +19,22 @@ export async function sb() {
   });
 }
 
+// Sesi cepat: token diverifikasi lokal (kunci ES256 publik, di-cache), tanpa bolak-balik ke server auth.
+export async function sesi() {
+  const s = await sb();
+  const { data } = await s.auth.getClaims();
+  const c = data?.claims;
+  if (!c?.sub) redirect('/masuk');
+  return { s, user: { id: c.sub, email: c.email as string | undefined } };
+}
+
+export const ambilProfil = (s: Awaited<ReturnType<typeof sb>>, id: string) =>
+  s.from('profiles').select('nama, wa, role').eq('id', id).single().then((r) => r.data);
+
 // Ambil user + profil, atau lempar ke /masuk.
 export async function wajibMasuk() {
-  const s = await sb();
-  const { data: { user } } = await s.auth.getUser();
-  if (!user) redirect('/masuk');
-  const { data: profil } = await s.from('profiles').select('nama, wa, role').eq('id', user.id).single();
+  const { s, user } = await sesi();
+  const profil = await ambilProfil(s, user.id);
   return { s, user, admin: profil?.role === 'admin', profil };
 }
 

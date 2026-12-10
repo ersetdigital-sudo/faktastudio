@@ -17,7 +17,7 @@ export default async function Unduhan() {
   };
 
   return (
-    <AkunShell href="/akun" ctx={ctx} judul="Unduhan" sub={aktif ? `Halo, ${ctx.profil?.nama || 'kak'}! Akses kamu aktif.` : 'Akses belum aktif. Kalau sudah transfer, kabari kami via WhatsApp ya.'}>
+    <AkunShell href="/akun" ctx={ctx} judul="Unduhan" sub={aktif ? `Halo, ${ctx.nama}! Akses kamu aktif.` : 'Akses belum aktif. Kalau sudah transfer, kabari kami via WhatsApp ya.'}>
       <section className="m-card" id="unduhan">
                 {!aktif ? <p className="m-muted">Muncul setelah pembayaran dikonfirmasi.</p> : grup.length ? (
           <div className="m-form" style={{ gap: 18 }}>

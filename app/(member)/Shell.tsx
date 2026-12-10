@@ -1,5 +1,5 @@
+import Link from 'next/link';
 import { keluar } from './aksi';
-
 import { LogOut, Menu as MenuIco, type LucideIcon } from 'lucide-react';
 
 // Semua ikon member area dari satu set (lucide), ukuran & stroke seragam.
@@ -12,21 +12,21 @@ export const Mark = () => (
 export type Menu = { href: string; label: string; Icon: LucideIcon; aktif?: boolean }[];
 
 // Kerangka dashboard: sidebar kiri (desktop), menu geser (HP) tanpa JavaScript lewat checkbox.
-export function Shell({ menu, judul, sub, aksi, email, children }: { menu: Menu; judul: string; sub?: string; aksi?: React.ReactNode; email?: string; children: React.ReactNode }) {
+export function Shell({ menu, judul, sub, aksi, email, keluar: bisaKeluar = true, children }: { menu: Menu; judul: string; sub?: string; aksi?: React.ReactNode; email?: string; keluar?: boolean; children: React.ReactNode }) {
   return (
     <div className="d-app">
       <input type="checkbox" id="d-nav" className="d-tog" aria-hidden="true" />
       <label htmlFor="d-nav" className="d-scrim" aria-hidden="true" />
       <aside className="d-side">
-        <a className="d-logo" href="/"><Mark /><span className="wm"><b>fakta</b><i>studio</i></span></a>
+        <Link className="d-logo" href="/"><Mark /><span className="wm"><b>fakta</b><i>studio</i></span></Link>
         <nav className="d-nav" aria-label="Menu">
           {menu.map((m) => (
-            <a key={m.href} href={m.href} className={m.aktif ? 'on' : undefined} aria-current={m.aktif ? 'page' : undefined}><m.Icon {...IKON} aria-hidden />{m.label}</a>
+            <Link key={m.href} href={m.href} prefetch className={m.aktif ? 'on' : undefined} aria-current={m.aktif ? 'page' : undefined}><m.Icon {...IKON} aria-hidden />{m.label}</Link>
           ))}
         </nav>
         <div className="d-foot">
           {email && <p className="d-email" title={email}>{email}</p>}
-          <form action={keluar}><button className="d-out"><LogOut {...IKON} aria-hidden />Keluar</button></form>
+          {bisaKeluar && <form action={keluar}><button className="d-out"><LogOut {...IKON} aria-hidden />Keluar</button></form>}
         </div>
       </aside>
       <div className="d-main">

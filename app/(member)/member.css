@@ -107,3 +107,20 @@ section[id]{scroll-margin-top:16px}
 .d-kat{display:flex;align-items:center;gap:10px;margin:0 0 10px!important}.d-kat span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--pri)}
 .btn svg{flex:none}
 .d-preview svg{flex:none}.d-stat{position:relative}.d-stat>svg{position:absolute;right:18px;top:18px;color:var(--pri);opacity:.85}.d-stat.hot>svg{color:var(--ink)}
+
+/* bar pratinjau pelanggan (melayang di bawah, tidak mengganggu layout) */
+.d-pv{position:fixed;z-index:90;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 24px);padding:10px 10px 10px 18px;border-radius:99px;background:linear-gradient(150deg,#5a3fc4,#38228a);color:#fff;box-shadow:0 14px 40px rgba(56,34,138,.4)}
+.d-pv span{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.d-pv small{color:#c9c2e8;font-size:13px}.d-pv .btn{border:0;flex:none}
+@media (max-width:640px){.d-pv{border-radius:18px;bottom:12px}.d-pv small{display:none}}
+.m-bg:has(.d-pv) .d-body{padding-bottom:110px}
+
+/* detail & skeleton */
+.d-link{display:block;min-width:0;text-decoration:none;color:inherit}.d-link:hover b{color:var(--pri);text-decoration:underline;text-underline-offset:3px}
+.d-more{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--pri);text-decoration:none;justify-self:start}.d-more:hover{text-decoration:underline}
+.d-dl{display:grid;gap:0;border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.d-dl p{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;font-size:14.5px;border-top:1px solid var(--ln)}.d-dl p:first-child{border-top:0}
+.d-dl p>span:first-child{color:var(--muted)}
+.d-box{padding:14px;border-radius:14px;background:#faf9fd;border:1px solid var(--ln)}
+.d-sub{font-size:15px;margin:4px 0 10px}
+.m-item a{text-decoration:none;color:inherit;min-width:0}
+

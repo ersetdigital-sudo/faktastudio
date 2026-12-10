@@ -14,7 +14,9 @@ export async function middleware(req: NextRequest) {
       },
     },
   });
-  await s.auth.getUser();
+  const { data } = await s.auth.getClaims(); // menyegarkan sesi bila token kedaluwarsa
+  // Belum login: langsung alihkan di sini (cepat, tanpa memuat halaman dulu).
+  if (!data?.claims && /^\/(akun|admin)/.test(req.nextUrl.pathname)) return NextResponse.redirect(new URL('/masuk', req.url));
   return res;
 }
 

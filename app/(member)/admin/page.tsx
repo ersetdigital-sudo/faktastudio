@@ -1,12 +1,14 @@
-import { wajibAdmin } from '../sb';
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import { ambilProfil, sesi } from '../sb';
 import { hapusFile, simpanFile, simpanPesanan, tambahPesanan } from '../aksi';
 import { Aktifkan, Upload } from './Klien';
 import { KATEGORI } from '../kategori';
 import { Shell, IKON, type Menu } from '../Shell';
-import { CircleCheckBig, Clock3, Eye, FolderDown, LayoutDashboard, Plus, ShoppingBag, UserRound, Users, X } from 'lucide-react';
+import { ChevronRight, CircleCheckBig, Clock3, Eye, FolderDown, LayoutDashboard, MessageCircle, Plus, ShoppingBag, UserRound, Users, X } from 'lucide-react';
 import { PRICE, rupiah } from '../../config';
 
-type Q = { tab?: string; q?: string; status?: string; tambah?: string };
+type Q = { tab?: string; q?: string; status?: string; tambah?: string; id?: string; email?: string };
 type Order = { id: number; user_id: string | null; nama: string; wa: string | null; email: string; produk: string; harga: number; status: string; catatan: string | null; paid_at: string | null; created_at: string };
 
 const JUDUL: Record<string, [string, string]> = {
@@ -15,18 +17,31 @@ const JUDUL: Record<string, [string, string]> = {
   pelanggan: ['Pelanggan', 'Semua orang yang pernah pesan'],
   file: ['File unduhan', 'Paket dan update yang tampil di member'],
 };
+// Panel samping (detail / tambah). Tutup = link balik, tanpa JavaScript.
+const Laci = ({ tutup, judul, children }: { tutup: string; judul: string; children: React.ReactNode }) => (
+  <div className="d-drawer">
+    <Link href={tutup} scroll={false} style={{ flex: 1 }} aria-label="Tutup" />
+    <section>
+      <header><h2>{judul}</h2><Link className="d-x" href={tutup} scroll={false} aria-label="Tutup"><X {...IKON} aria-hidden /></Link></header>
+      {children}
+    </section>
+  </div>
+);
 const tgl = (d: string) => new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
 
 export default async function Admin({ searchParams }: { searchParams: Promise<Q> }) {
-  const { s, user } = await wajibAdmin();
-  const { tab: t = 'ringkasan', q = '', status = '', tambah } = await searchParams;
+  const { s, user } = await sesi();
+  const { tab: t = 'ringkasan', q = '', status = '', tambah, id: detailId, email: detailEmail } = await searchParams;
   const tab = JUDUL[t] ? t : 'ringkasan';
 
+  // Profil + data diambil paralel (satu putaran ke database). RLS tetap menyaring: non-admin dapat data kosong lalu dialihkan.
   // shortcut: semua pesanan diambil sekaligus lalu difilter di server, cukup sampai ribuan pesanan
-  const [{ data }, { data: files }] = await Promise.all([
+  const [profil, { data }, { data: files }] = await Promise.all([
+    ambilProfil(s, user.id),
     s.from('orders').select('*').order('created_at', { ascending: false }).limit(2000),
     s.from('unduhan').select('*').order('kategori').order('urutan').order('created_at', { ascending: false }),
   ]);
+  if (profil?.role !== 'admin') redirect('/akun');
   const semua = (data ?? []) as Order[];
   const urutKat = (k: string) => KATEGORI.indexOf(k) + 1 || 99;
   files?.sort((x, y) => urutKat(x.kategori) - urutKat(y.kategori) || x.urutan - y.urutan);
@@ -50,28 +65,20 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
     { href: '/admin?tab=file', label: 'File unduhan', Icon: FolderDown, aktif: tab === 'file' },
     { href: '/akun', label: 'Lihat sebagai pelanggan', Icon: Eye },
   ];
-  const tombolTambah = <a className="btn pri sm" href="/admin?tab=pesanan&tambah=1"><Plus {...IKON} aria-hidden />Tambah pesanan</a>;
+  const tombolTambah = <Link className="btn pri sm" href="/admin?tab=pesanan&tambah=1"><Plus {...IKON} aria-hidden />Tambah pesanan</Link>;
+  const dasar = `/admin?tab=${tab}${status ? `&status=${status}` : ''}${q ? `&q=${encodeURIComponent(q)}` : ''}`;
+  const keDetail = (o: Order) => `${dasar}&id=${o.id}`;
+  const waLink = (wa: string | null) => wa ? `https://wa.me/${wa.replace(/\D/g, '').replace(/^0/, '62')}` : null;
+  const label = (st: string) => (st === 'menunggu' ? 'Menunggu' : st === 'lunas' ? 'Lunas' : 'Batal');
 
   const Baris = ({ o }: { o: Order }) => (
     <div className="d-tr">
-      <div><b>{o.nama}</b><small>{o.email}</small></div>
+      <Link className="d-link" href={keDetail(o)} scroll={false}><b>{o.nama}</b><small>{o.email}</small></Link>
       <div className="hp-hide"><small>{o.wa || '-'}</small><small>{o.produk}</small></div>
       <div className="hp-hide"><b>{rupiah(o.harga)}</b><small>{tgl(o.created_at)}</small></div>
-      <div><span className={`m-tag ${o.status}`}>{o.status === 'menunggu' ? 'Menunggu' : o.status === 'lunas' ? 'Lunas' : 'Batal'}</span></div>
+      <div><span className={`m-tag ${o.status}`}>{label(o.status)}</span></div>
       <div className="full-hp"><Aktifkan id={o.id} perlu={o.status !== 'lunas' || !o.user_id} /></div>
-      <details className="full">
-        <summary>Ubah status / catatan{o.catatan ? ' · ada catatan' : ''}</summary>
-        <form action={simpanPesanan} className="m-form">
-          <input type="hidden" name="id" value={o.id} />
-          <div className="m-grid">
-            <select className="m-in" name="status" defaultValue={o.status}>
-              <option value="menunggu">Menunggu</option><option value="lunas">Lunas</option><option value="batal">Batal (cabut akses)</option>
-            </select>
-            <button className="btn out sm">Simpan</button>
-          </div>
-          <textarea className="m-in" name="catatan" defaultValue={o.catatan ?? ''} placeholder="Catatan" />
-        </form>
-      </details>
+      <Link className="full d-more" href={keDetail(o)} scroll={false}>Lihat detail{o.catatan ? ' · ada catatan' : ''}<ChevronRight size={15} strokeWidth={2} aria-hidden /></Link>
     </div>
   );
   const Tabel = ({ list, kosong }: { list: Order[]; kosong: string }) => (
@@ -111,7 +118,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
         <>
           <div className="d-chips">
             {[['', 'Semua'], ['menunggu', 'Menunggu'], ['lunas', 'Lunas'], ['batal', 'Batal']].map(([v, l]) => (
-              <a key={v} className={`d-chip ${status === v ? 'on' : ''}`} href={`/admin?tab=pesanan${v ? `&status=${v}` : ''}${q ? `&q=${encodeURIComponent(q)}` : ''}`}>{l}</a>
+              <Link key={v} className={`d-chip ${status === v ? 'on' : ''}`} href={`/admin?tab=pesanan${v ? `&status=${v}` : ''}${q ? `&q=${encodeURIComponent(q)}` : ''}`}>{l}</Link>
             ))}
           </div>
           <Tabel list={orders} kosong={cari || status ? 'Tidak ada pesanan yang cocok.' : 'Belum ada pesanan. Klik "Tambah pesanan" setelah ada yang beli di WA.'} />
@@ -123,7 +130,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
           <div className="d-tr c3 th"><div>Pelanggan</div><div>Pesanan</div><div>Akun</div></div>
           {pelanggan.map((p) => (
             <div key={p.email} className="d-tr c3">
-              <div><b>{p.nama}</b><small>{p.email}{p.wa && ` · ${p.wa}`}</small></div>
+              <Link className="d-link" href={`${dasar}&email=${encodeURIComponent(p.email)}`} scroll={false}><b>{p.nama}</b><small>{p.email}{p.wa && ` · ${p.wa}`}</small></Link>
               <div className="hp-hide"><b>{rupiah(p.total)}</b><small>{p.n} pesanan · terakhir {tgl(p.terakhir)}</small></div>
               <div>{p.akun ? <span className="m-tag lunas">Punya akun</span> : <span className="m-tag abu">Belum ada akun</span>}</div>
             </div>
@@ -172,6 +179,67 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
           </section>
         </div>
       )}
+
+      {detailId && (() => {
+        const o = semua.find((x) => String(x.id) === detailId);
+        if (!o) return null;
+        const lain = semua.filter((x) => x.id !== o.id && x.email.toLowerCase() === o.email.toLowerCase());
+        const wa = waLink(o.wa);
+        return (
+          <Laci tutup={dasar} judul="Detail pesanan">
+            <div className="d-dl">
+              <p><span>Pembeli</span><b>{o.nama}</b></p>
+              <p><span>Email</span>{o.email}</p>
+              <p><span>WhatsApp</span>{o.wa || '-'}</p>
+              <p><span>Produk</span>{o.produk}</p>
+              <p><span>Harga</span><b>{rupiah(o.harga)}</b></p>
+              <p><span>Status</span><span className={`m-tag ${o.status}`}>{label(o.status)}</span></p>
+              <p><span>Dipesan</span>{tgl(o.created_at)}</p>
+              <p><span>Dibayar</span>{o.paid_at ? tgl(o.paid_at) : '-'}</p>
+              <p><span>Akun member</span>{o.user_id ? 'Sudah dibuat' : 'Belum'}</p>
+            </div>
+            <div className="m-row">
+              <Aktifkan id={o.id} perlu={o.status !== 'lunas' || !o.user_id} />
+              {wa && <a className="btn out sm" href={wa} target="_blank" rel="noopener"><MessageCircle size={16} strokeWidth={2} aria-hidden />Chat WA</a>}
+            </div>
+            <form action={simpanPesanan} className="m-form d-box">
+              <input type="hidden" name="id" value={o.id} />
+              <label>Status<select className="m-in" name="status" defaultValue={o.status}>
+                <option value="menunggu">Menunggu</option><option value="lunas">Lunas</option><option value="batal">Batal (cabut akses)</option>
+              </select></label>
+              <label>Catatan<textarea className="m-in" name="catatan" defaultValue={o.catatan ?? ''} placeholder="misal: transfer BCA a.n. …" /></label>
+              <button className="btn out sm">Simpan perubahan</button>
+            </form>
+            {!!lain.length && (
+              <div><h3 className="d-sub">Pesanan lain dari pembeli ini</h3>
+                <ul className="m-list">{lain.map((x) => <li key={x.id} className="m-item"><Link href={keDetail(x)} scroll={false}><b>{x.produk}</b><p className="m-muted">{rupiah(x.harga)} · {tgl(x.created_at)}</p></Link><span className={`m-tag ${x.status}`}>{label(x.status)}</span></li>)}</ul>
+              </div>
+            )}
+          </Laci>
+        );
+      })()}
+
+      {detailEmail && (() => {
+        const list = semua.filter((x) => x.email.toLowerCase() === detailEmail.toLowerCase());
+        if (!list.length) return null;
+        const p = list[0]; const wa = waLink(p.wa);
+        const total = list.filter((x) => x.status === 'lunas').reduce((n, x) => n + x.harga, 0);
+        return (
+          <Laci tutup={dasar} judul="Detail pelanggan">
+            <div className="d-dl">
+              <p><span>Nama</span><b>{p.nama}</b></p>
+              <p><span>Email</span>{p.email}</p>
+              <p><span>WhatsApp</span>{p.wa || '-'}</p>
+              <p><span>Total belanja</span><b>{rupiah(total)}</b></p>
+              <p><span>Akun member</span>{list.some((x) => x.user_id) ? 'Sudah dibuat' : 'Belum'}</p>
+            </div>
+            {wa && <a className="btn out sm" href={wa} target="_blank" rel="noopener" style={{ justifySelf: 'start' }}><MessageCircle size={16} strokeWidth={2} aria-hidden />Chat WA</a>}
+            <div><h3 className="d-sub">Riwayat pesanan ({list.length})</h3>
+              <ul className="m-list">{list.map((x) => <li key={x.id} className="m-item"><Link href={`/admin?tab=pesanan&id=${x.id}`} scroll={false}><b>{x.produk}</b><p className="m-muted">{rupiah(x.harga)} · {tgl(x.created_at)}</p></Link><span className={`m-tag ${x.status}`}>{label(x.status)}</span></li>)}</ul>
+            </div>
+          </Laci>
+        );
+      })()}
 
       {tambah && (
         <div className="d-drawer">
