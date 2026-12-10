@@ -26,7 +26,7 @@ const font = [ff('Poppins', 700, 'poppins'), ff('Poppins', 800, 'poppins'), ff('
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning>
       <head>
         <link rel="preload" href="media/f/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossOrigin="" />
         <style dangerouslySetInnerHTML={{ __html: font }} />

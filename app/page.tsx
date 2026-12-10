@@ -124,7 +124,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       {SHOW_PREVIEW_NOTE && <div className="preview">Pratinjau: tombol beli dan WhatsApp masih memakai link sementara.</div>}
-      <div className="topbar"><div className="wrap row"><span>Bikin video edukasi pakai AI · Shorts, Reels, TikTok, YouTube</span><nav aria-label="Bantuan"><a href="#faq">FAQ</a><a href={WA_URL} rel="noopener">WhatsApp</a></nav></div></div>
+      <div className="topbar"><div className="wrap row"><span>Bikin video edukasi pakai AI · Shorts, Reels, TikTok, YouTube</span><nav aria-label="Bantuan"><a href="#faq">FAQ</a><a href="/masuk">Masuk member</a><a href={WA_URL} rel="noopener">WhatsApp</a></nav></div></div>
       <header className="top">
         <div className="wrap row">
           <Logo />

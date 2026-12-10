@@ -1,0 +1,71 @@
+'use server';
+import { randomBytes } from 'node:crypto';
+import { redirect } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
+import { sb, wajibAdmin, wajibMasuk } from './sb';
+
+const teks = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
+
+export async function masuk(f: FormData) {
+  const s = await sb();
+  const { data, error } = await s.auth.signInWithPassword({ email: teks(f, 'email').toLowerCase(), password: teks(f, 'password') });
+  if (error || !data.user) redirect('/masuk?salah=1');
+  const { data: p } = await s.from('profiles').select('role').eq('id', data.user.id).single();
+  redirect(p?.role === 'admin' ? '/admin' : '/akun');
+}
+
+export async function keluar() {
+  await (await sb()).auth.signOut();
+  redirect('/masuk');
+}
+
+export async function gantiPassword(f: FormData) {
+  const { s } = await wajibMasuk();
+  const pw = teks(f, 'password');
+  if (pw.length < 8) redirect('/akun?pw=pendek');
+  const { error } = await s.auth.updateUser({ password: pw });
+  redirect(error ? '/akun?pw=gagal' : '/akun?pw=ok');
+}
+
+// ---------- Admin (semua tulis lewat RLS dengan sesi admin) ----------
+
+export async function tambahPesanan(f: FormData) {
+  const { s } = await wajibAdmin();
+  const { error } = await s.from('orders').insert({
+    nama: teks(f, 'nama'), wa: teks(f, 'wa') || null, email: teks(f, 'email').toLowerCase(),
+    produk: teks(f, 'produk') || 'Fakta Studio V2', harga: Number(teks(f, 'harga')) || 0,
+    status: 'menunggu', catatan: teks(f, 'catatan') || null,
+  });
+  if (error) throw new Error('Gagal simpan pesanan: ' + error.message);
+  revalidatePath('/admin');
+}
+
+export async function simpanPesanan(f: FormData) {
+  const { s } = await wajibAdmin();
+  const status = teks(f, 'status');
+  const { error } = await s.from('orders').update({
+    status, catatan: teks(f, 'catatan') || null,
+    ...(status !== 'lunas' && { paid_at: null }),
+  }).eq('id', Number(teks(f, 'id')));
+  if (error) throw new Error(error.message);
+  revalidatePath('/admin');
+}
+
+export type HasilAktif = { pesan: string; email?: string; password?: string; wa?: string } | null;
+
+// Tandai lunas + buat akun pembeli kalau belum ada. Password baru hanya ditampilkan sekali ke admin.
+export async function aktifkan(_: HasilAktif, f: FormData): Promise<HasilAktif> {
+  const { s } = await wajibAdmin();
+  const { data: o } = await s.from('orders').select('*').eq('id', Number(teks(f, 'id'))).single();
+  if (!o) return { pesan: 'Pesanan tidak ditemukan.' };
+
+  // Akun dibuat lewat fungsi SQL khusus admin (lihat supabase/schema.sql), jadi aplikasi tidak butuh kunci rahasia.
+  const password = randomBytes(6).toString('base64url'); // 8 karakter, gampang diketik ulang
+  const { data: akun, error: e1 } = await s.rpc('admin_buat_akun', { p_email: o.email, p_password: password, p_nama: o.nama, p_wa: o.wa }).single<{ user_id: string; baru: boolean }>();
+  if (e1 || !akun) return { pesan: 'Gagal buat akun: ' + e1?.message };
+
+  const { error } = await s.from('orders').update({ status: 'lunas', paid_at: new Date().toISOString(), user_id: akun.user_id }).eq('id', o.id);
+  if (error) return { pesan: 'Gagal update pesanan: ' + error.message };
+  revalidatePath('/admin');
+  return { pesan: akun.baru ? 'Akses aktif, akun baru dibuat.' : 'Akses aktif (akun sudah ada, password tidak berubah).', email: o.email, password: akun.baru ? password : undefined, wa: o.wa ?? undefined };
+}

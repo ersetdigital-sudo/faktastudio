@@ -1,9 +1,7 @@
 /** @type {import('next').NextConfig} */
-// Static export: hasilnya HTML statis di folder out/, bisa di-host di Vercel, Netlify, Cloudflare Pages.
-// PREVIEW=1 membuat path aset relatif supaya bisa dibuka di pratinjau artifact.
+// Jalan di Vercel (bukan static export lagi) karena member area butuh server.
+// Landing "/" tetap dibangun statis saat build, jadi tetap secepat sebelumnya.
 export default {
-  output: 'export',
   images: { unoptimized: true },
   trailingSlash: false,
-  assetPrefix: process.env.PREVIEW ? '.' : undefined,
 };

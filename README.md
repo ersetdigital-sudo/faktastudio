@@ -1,4 +1,4 @@
-# Landing page Fakta Studio (Next.js, static export)
+# Landing page + member area Fakta Studio (Next.js di Vercel)
 
 ## Ganti sebelum tayang
 Buka `app/config.ts`, lalu isi:
@@ -15,7 +15,21 @@ Harga (normal dan perkenalan) juga di file yang sama. FAQ ada di `app/content.ts
 ## Jalankan
 npm install
 npm run dev     # pratinjau lokal
-npm run build   # hasil statis di folder out/
+npm run build   # cek build (landing "/" tetap statis)
 
-Upload isi `out/` ke Vercel, Netlify, atau Cloudflare Pages (gratis).
+Deploy di Vercel (impor repo GitHub). Landing dibangun statis, halaman member jalan di server.
+
+## Member area (/masuk, /akun, /admin)
+1. Buat project Supabase, jalankan `supabase/schema.sql` di SQL editor.
+2. Salin `.env.example` jadi `.env.local` dan isi. Isi 2 variabel yang sama di Vercel > Settings > Environment Variables:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+   Tidak ada kunci rahasia: akun pembeli dibuat lewat fungsi SQL `admin_buat_akun` yang hanya bisa dipanggil admin.
+3. Akun admin: buat user di Supabase > Authentication (centang Auto Confirm), lalu jalankan
+   `update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'EMAIL_ADMIN');`
+4. Supabase > Authentication > URL Configuration: isi Site URL dengan domain final.
+
+Alur: pesanan masuk via WA, admin tambah pesanan di /admin, cek transfer, klik "Lunas & aktifkan".
+Akun pembeli dibuat otomatis dengan password acak, teks WA siap kirim muncul di layar.
+Lynk.id nanti: tambah webhook yang insert ke `orders` dengan `sumber='lynk'` dan `ref_eksternal` = id transaksi (unik, jadi tidak dobel), lalu panggil logika yang sama dengan tombol aktifkan.
 Setelah tayang, daftarkan domain di Google Search Console dan kirim sitemap.xml.
