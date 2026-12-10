@@ -1,4 +1,4 @@
-// Potongan tampilan yang dipakai di beberapa halaman (landing skill, /harga, /faq).
+// Potongan tampilan yang dipakai di beberapa halaman (landing di beranda).
 import { BUY_URL, LYNK_URL, WA_URL, PRICE, PRICE_NORMAL, rupiah } from './config';
 import { faq } from './content';
 

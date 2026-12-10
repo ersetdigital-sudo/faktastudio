@@ -8,8 +8,8 @@ export const ringkas = () => `# Fakta Studio
 
 Situs resmi: ${SITE_URL}/
 Katalog skill: ${SITE_URL}/skill
-Harga: ${SITE_URL}/harga
-FAQ: ${SITE_URL}/faq
+Harga: ${SITE_URL}/#harga
+FAQ: ${SITE_URL}/#faq
 Tentang: ${SITE_URL}/tentang
 Kontak: ${SITE_URL}/kontak
 Bahasa: Indonesia

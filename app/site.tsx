@@ -12,7 +12,7 @@ export const WA_TAMPIL_LOKAL = '0' + WA_NUMBER.slice(2).replace(/^(\d{3})(\d{4})
 export const LOGO = `${SITE_URL}/icon-512.png`;
 
 export const NAV: [string, string][] = [
-  ['/', 'Beranda'], ['/skill', 'Skill'], ['/harga', 'Harga'], ['/faq', 'FAQ'], ['/tentang', 'Tentang kami'], ['/kontak', 'Kontak'],
+  ['/', 'Beranda'], ['/skill', 'Skill'], ['/tentang', 'Tentang kami'], ['/kontak', 'Kontak'],
 ];
 
 export type Skill = { slug: string; href: string; nama: string; ringkas: string; untuk: string; harga: number; status: 'tersedia' | 'segera'; poster: string; video?: string };
@@ -28,8 +28,8 @@ export const skillBySlug = (slug: string) => SKILLS.find((s) => s.slug === slug)
 
 // Halaman di sitemap. Landing Fakta Studio ada di beranda (/); skill berikutnya bisa punya halaman /skill/<slug>.
 export const HALAMAN: { path: string; prioritas: number }[] = [
-  { path: '/', prioritas: 1 }, { path: '/skill', prioritas: 0.8 }, { path: '/harga', prioritas: 0.7 },
-  { path: '/faq', prioritas: 0.6 }, { path: '/tentang', prioritas: 0.5 }, { path: '/kontak', prioritas: 0.5 },
+  { path: '/', prioritas: 1 }, { path: '/skill', prioritas: 0.8 },
+  { path: '/tentang', prioritas: 0.5 }, { path: '/kontak', prioritas: 0.5 },
 ];
 export const DIPERBARUI = '2026-12-10';
 

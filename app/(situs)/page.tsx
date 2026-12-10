@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { SITE_URL, BUY_URL, WA_URL, PRICE, SHOW_PREVIEW_NOTE, rupiah } from '../config';
-import { TITLE, DESC, DEF } from '../content';
+import { TITLE, DESC, DEF, faq } from '../content';
 import Interaktif from '../Interaktif';
 import { Check, Arrow, Penawaran, DaftarFaq } from '../blok';
 import { meta, Ld, ORG_ID, orgLd, webLd } from '../site';
@@ -24,6 +24,7 @@ const ld = [
   vid('Kenapa motong bawang bikin nangis? Contoh video pendek Fakta Studio', 'Contoh video fakta unik 9:16 untuk Shorts, Reels, dan TikTok yang dibuat dengan Fakta Studio dan Claude Code.', 'bawang.mp4', 'bawang-poster.jpg', 'PT45S'),
   vid('Kenapa motong bawang bikin nangis? Versi video panjang YouTube', 'Contoh video edukasi panjang 16:9 untuk YouTube, dibagi 8 bagian, dibuat dengan Fakta Studio dan Claude Code.', 'panjang.mp4', 'panjang-poster-awal.jpg', 'PT4M42S'),
   vid('Kenapa susah berhenti scroll? Contoh template terang', 'Contoh video pendek fakta unik dengan template terang Fakta Studio.', 'short-terang-suara.mp4', 'short-terang-suara-poster.jpg', 'PT58S'),
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 
 export const metadata: Metadata = meta({ title: TITLE, description: DESC, path: '/', absolut: true });
