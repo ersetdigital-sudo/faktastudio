@@ -13,7 +13,7 @@ import { PRICE, rupiah } from '../../config';
 
 type Q = { tab?: string; q?: string; status?: string; tambah?: string; id?: string; email?: string; metode?: string };
 type Order = { id: number; user_id: string | null; nama: string; wa: string | null; email: string; produk: string; harga: number; status: string; catatan: string | null; paid_at: string | null; created_at: string;
-  sumber: string; metode: { nama: string; jenis: string } | null; bukti_path: string | null; dilaporkan_at: string | null; batas_bayar?: string | null };
+  sumber: string; metode: { nama: string; jenis: string; nomor?: string | null; atas_nama?: string | null } | null; bukti_path: string | null; dilaporkan_at: string | null; batas_bayar?: string | null };
 
 const JUDUL: Record<string, [string, string]> = {
   ringkasan: ['Ringkasan', 'Kondisi penjualan hari ini'],
@@ -22,7 +22,11 @@ const JUDUL: Record<string, [string, string]> = {
   file: ['File unduhan', 'Paket dan update yang tampil di member'],
   metode: ['Metode bayar', 'Pilihan pembayaran yang tampil di halaman checkout'],
 };
-const tgl = (d: string) => new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+// Semua waktu ditampilkan dalam WIB (server Vercel berjalan di UTC).
+const tgl = (d: string) => new Date(d).toLocaleDateString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', year: 'numeric' });
+const jam = (d: string) => new Date(d).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' }) + ' WIB';
+const wib = (d: string) => `${tgl(d)}, ${jam(d)}`;
+const durasi = (ms: number) => { const m = Math.round(Math.abs(ms) / 60e3); return m < 60 ? `${m} menit` : m < 1440 ? `${Math.floor(m / 60)} jam ${m % 60} menit` : `${Math.floor(m / 1440)} hari`; };
 
 export default async function Admin({ searchParams }: { searchParams: Promise<Q> }) {
   const { s, user } = await sesi();
@@ -75,10 +79,10 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
 
   const Baris = ({ o }: { o: Order }) => (
     <div className="d-tr">
-      <Link className="d-link" href={keDetail(o)} scroll={false}><b>{o.nama}</b><small>{o.email}</small></Link>
+      <Link className="d-link" href={keDetail(o)} scroll={false}><b>{o.nama}</b><small>FS-{o.id} · {o.email}</small></Link>
       <div className="hp-hide"><small>{o.wa || '-'}</small><small>{o.metode?.nama ? `${o.produk} · ${o.metode.nama}` : o.produk}</small></div>
-      <div className="hp-hide"><b>{rupiah(o.harga)}</b><small>{tgl(o.created_at)}</small></div>
-      <div><span className={`m-tag ${o.status}`}>{label(o.status)}</span>{o.status === 'menunggu' && o.dilaporkan_at && <small className="d-lapor">{o.bukti_path ? 'Ada bukti' : 'Lapor sudah bayar'}</small>}{o.status === 'menunggu' && !o.dilaporkan_at && o.batas_bayar && new Date(o.batas_bayar).getTime() < Date.now() && <small className="d-lapor" style={{ color: '#b42318' }}>Lewat batas bayar</small>}</div>
+      <div className="hp-hide"><b>{rupiah(o.harga)}</b><small>{tgl(o.created_at)} · {jam(o.created_at)}</small></div>
+      <div><span className={`m-tag ${o.status}`}>{label(o.status)}</span>{o.status === 'menunggu' && o.dilaporkan_at && <small className="d-cek">Perlu dicek{o.bukti_path ? ' · ada bukti' : ''}</small>}{o.status === 'menunggu' && !o.dilaporkan_at && o.batas_bayar && new Date(o.batas_bayar).getTime() < Date.now() && <small className="d-lapor" style={{ color: '#b42318' }}>Lewat batas bayar</small>}</div>
       <div className="full-hp"><Aktifkan id={o.id} perlu={o.status !== 'lunas' || !o.user_id} /></div>
       <Link className="full d-more" href={keDetail(o)} scroll={false}>Lihat detail{o.catatan ? ' · ada catatan' : ''}<ChevronRight size={15} strokeWidth={2} aria-hidden /></Link>
     </div>
@@ -195,23 +199,76 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
         return (
           <Laci tutup={dasar} judul="Detail pesanan">
             {o.harga !== PRICE && o.sumber === 'checkout' && <p className="m-err">Harga pesanan ini beda dari harga sekarang ({rupiah(PRICE)}). Cek nominal transfer dengan teliti.</p>}
-            <div className="d-dl">
-              <p><span>Pembeli</span><b>{o.nama}</b></p>
-              <p><span>Email</span>{o.email}</p>
-              <p><span>WhatsApp</span>{o.wa || '-'}</p>
-              <p><span>Produk</span>{o.produk}</p>
-              <p><span>Harga</span><b>{rupiah(o.harga)}</b></p>
-              <p><span>Kode</span>FS-{o.id}</p>
-              <p><span>Sumber</span>{o.sumber === 'checkout' ? 'Checkout web' : o.sumber === 'wa' ? 'Manual (WA)' : o.sumber}</p>
-              <p><span>Metode bayar</span>{o.metode?.nama ?? '-'}</p>
-              <p><span>Batas bayar</span>{o.batas_bayar ? new Date(o.batas_bayar).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' WIB' : '-'}</p>
-              <p><span>Lapor sudah bayar</span>{o.dilaporkan_at ? tgl(o.dilaporkan_at) : '-'}</p>
-              <p><span>Bukti transfer</span>{bukti ? <a href={bukti} target="_blank" rel="noopener"><Paperclip size={14} strokeWidth={2} aria-hidden /> Lihat bukti</a> : '-'}</p>
-              <p><span>Status</span><span className={`m-tag ${o.status}`}>{label(o.status)}</span></p>
-              <p><span>Dipesan</span>{tgl(o.created_at)}</p>
-              <p><span>Dibayar</span>{o.paid_at ? tgl(o.paid_at) : '-'}</p>
-              <p><span>Akun member</span>{o.user_id ? 'Sudah dibuat' : 'Belum'}</p>
-            </div>
+            {(() => {
+              const sekarang = Date.now();
+              const lewat = o.status === 'menunggu' && o.batas_bayar && new Date(o.batas_bayar).getTime() < sekarang;
+              const langkah: [string, string | null, string][] = [
+                ['Pesanan dibuat', o.created_at, o.sumber === 'checkout' ? 'Lewat checkout web' : 'Ditambah manual'],
+                ['Lapor sudah bayar', o.dilaporkan_at, o.bukti_path ? 'Dengan bukti transfer' : 'Tanpa bukti'],
+                ['Lunas', o.paid_at, 'Pembayaran dikonfirmasi'],
+                ['Akses member aktif', o.user_id ? o.paid_at : null, 'Akun bisa masuk /masuk'],
+              ];
+              const m = o.metode;
+              return (
+                <>
+                  <div className="o-hero">
+                    <div className="m-row" style={{ justifyContent: 'space-between' }}>
+                      <span className="o-kode">FS-{o.id}</span>
+                      <span className="m-row" style={{ gap: 6 }}>
+                        {o.status === 'menunggu' && o.dilaporkan_at && <span className="m-tag o-cek">Perlu dicek</span>}
+                        {lewat && <span className="m-tag batal">Lewat batas</span>}
+                        <span className={`m-tag ${o.status}`}>{label(o.status)}</span>
+                      </span>
+                    </div>
+                    <b className="o-nom">{rupiah(o.harga)}</b>
+                    <p className="o-meta">{o.produk} · dipesan {wib(o.created_at)}</p>
+                    {o.status === 'menunggu' && o.batas_bayar && (
+                      <p className={`o-batas${lewat ? ' habis' : ''}`}><Clock3 size={15} strokeWidth={2} aria-hidden />{lewat ? `Lewat batas ${durasi(sekarang - new Date(o.batas_bayar).getTime())} lalu` : `Sisa ${durasi(new Date(o.batas_bayar).getTime() - sekarang)}`} · batas {wib(o.batas_bayar)}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <h3 className="d-sub">Riwayat</h3>
+                    <ol className="o-tl">
+                      {langkah.map(([j, w, k]) => (
+                        <li key={j} className={w ? 'ok' : ''}><span className="o-dot" /><div><b>{j}</b><small>{w ? `${wib(w)} · ${k}` : 'Belum'}</small></div></li>
+                      ))}
+                      {o.status === 'batal' && <li className="ok batal"><span className="o-dot" /><div><b>Dibatalkan</b><small>Akses dicabut</small></div></li>}
+                    </ol>
+                  </div>
+
+                  <div>
+                    <h3 className="d-sub">Pembeli</h3>
+                    <div className="d-dl">
+                      <p><span>Nama</span><b>{o.nama}</b></p>
+                      <p><span>Email</span><span className="c-wrap-txt">{o.email}</span></p>
+                      <p><span>WhatsApp</span>{o.wa || '-'}</p>
+                      <p><span>Akun member</span>{o.user_id ? 'Sudah dibuat' : 'Belum'}</p>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="d-sub">Pembayaran</h3>
+                    <div className="d-dl">
+                      <p><span>Metode</span><b>{m?.nama ?? '-'}</b></p>
+                      {m?.nomor && <p><span>Tujuan</span>{m.nomor}</p>}
+                      {m?.atas_nama && <p><span>Atas nama</span>{m.atas_nama}</p>}
+                      <p><span>Nominal</span><b>{rupiah(o.harga)}</b></p>
+                      <p><span>Batas bayar</span>{o.batas_bayar ? wib(o.batas_bayar) : '-'}</p>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="d-sub">Bukti transfer</h3>
+                    {bukti ? (
+                      /\.pdf$/i.test(o.bukti_path ?? '')
+                        ? <a className="btn out sm" href={bukti} target="_blank" rel="noopener"><Paperclip size={15} strokeWidth={2} aria-hidden />Buka bukti (PDF)</a>
+                        : <a className="o-bukti" href={bukti} target="_blank" rel="noopener" title="Buka ukuran penuh"><img src={bukti} alt={`Bukti transfer FS-${o.id}`} /><span>Klik untuk perbesar</span></a>
+                    ) : <p className="m-muted">{o.dilaporkan_at ? 'Pembeli lapor tanpa unggah bukti. Cek mutasi rekening.' : 'Belum ada.'}</p>}
+                  </div>
+                </>
+              );
+            })()}
             <div className="m-row">
               <Aktifkan id={o.id} perlu={o.status !== 'lunas' || !o.user_id} />
               {wa && <a className="btn out sm" href={wa} target="_blank" rel="noopener"><MessageCircle size={16} strokeWidth={2} aria-hidden />Chat WA</a>}
@@ -221,12 +278,12 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
               <label>Status<select className="m-in" name="status" defaultValue={o.status}>
                 <option value="menunggu">Menunggu</option><option value="lunas">Lunas</option><option value="batal">Batal (cabut akses)</option>
               </select></label>
-              <label>Catatan<textarea className="m-in" name="catatan" defaultValue={o.catatan ?? ''} placeholder="misal: transfer BCA a.n. …" /></label>
-              <button className="btn out sm">Simpan perubahan</button>
+              <label>Catatan internal<textarea className="m-in" name="catatan" defaultValue={o.catatan ?? ''} placeholder="misal: transfer BCA a.n. …" /></label>
+              <button className="btn out sm">Simpan status &amp; catatan</button>
             </form>
             {!!lain.length && (
               <div><h3 className="d-sub">Pesanan lain dari pembeli ini</h3>
-                <ul className="m-list">{lain.map((x) => <li key={x.id} className="m-item"><Link href={keDetail(x)} scroll={false}><b>{x.produk}</b><p className="m-muted">{rupiah(x.harga)} · {tgl(x.created_at)}</p></Link><span className={`m-tag ${x.status}`}>{label(x.status)}</span></li>)}</ul>
+                <ul className="m-list">{lain.map((x) => <li key={x.id} className="m-item"><Link href={keDetail(x)} scroll={false}><b>{x.produk}</b><p className="m-muted">FS-{x.id} · {rupiah(x.harga)} · {wib(x.created_at)}</p></Link><span className={`m-tag ${x.status}`}>{label(x.status)}</span></li>)}</ul>
               </div>
             )}
           </Laci>
