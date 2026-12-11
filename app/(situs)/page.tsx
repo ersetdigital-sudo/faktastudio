@@ -17,7 +17,7 @@ const ld = [
   orgLd, webLd,
   {
     '@context': 'https://schema.org', '@type': ['Product', 'SoftwareApplication'], name: 'Fakta Studio V2, skill Claude Code untuk video fakta unik', brand: { '@type': 'Brand', name: 'Fakta Studio' }, manufacturer: { '@id': ORG_ID }, url: `${SITE_URL}/`,
-    description: DEF, image: [og, `${SITE_URL}/media/cover-hook-oranye.jpg`, `${SITE_URL}/media/thumb16-light.jpg`],
+    description: DEF, image: [og, `${SITE_URL}/media/cover-hook-oranye.jpg`, `${SITE_URL}/media/thumb16-larangan-oranye.jpg`],
     applicationCategory: 'MultimediaApplication', operatingSystem: 'Windows, macOS, Linux (lewat Claude Code)', inLanguage: 'id',
     category: 'Skill Claude Code untuk video', keywords: 'skill Claude Code, video fakta unik, template video fakta unik, video edukasi AI, Shorts, Reels, TikTok',
     offers: { '@type': 'Offer', price: String(PRICE), priceCurrency: 'IDR', availability: 'https://schema.org/InStock', url: `${SITE_URL}/`, seller: { '@id': ORG_ID } },
@@ -34,10 +34,10 @@ const m = (f: string) => '/media/' + f.replace(/\.jpg$/, '.webp').replace(/^(baw
 // pemilih template di bagian harga: [judul episode, file video, poster, label durasi]
 type Ep = [string, string, string, string];
 const pilih: { id: string; nama: string; sub: string; judul: string; desc: string; ciri: string[]; eps: Ep[]; note?: string; thumb?: string; wide?: boolean }[] = [
-  { id: 'terang', nama: 'Terang', sub: '2 contoh video · 9:16', judul: 'Template Terang', thumb: 'thumb16-light', desc: 'Bersih dan cerah, cocok buat edukasi santai.',
+  { id: 'terang', nama: 'Terang', sub: '2 contoh video · 9:16', judul: 'Template Terang', thumb: 'thumb16-larangan-oranye', desc: 'Bersih dan cerah, cocok buat edukasi santai.',
     ciri: ['Ilustrasi flat: meja, kamar, HP di tangan', 'Judul kiri atas, satu kata berwarna', 'Kartu putih untuk data dan sumber', 'Subtitle dengan sorotan kuning'],
     eps: [['Kenapa susah berhenti scroll?', 'short-terang-suara.mp4', 'cover-scroll-terang.jpg', '58 detik'], ['Kenapa motong bawang bikin nangis?', 'bawang.mp4', 'cover-hook-oranye.jpg', '45 detik']] },
-  { id: 'gelap', nama: 'Gelap', sub: '2 contoh video · 9:16', judul: 'Template Gelap', thumb: 'thumb16-dark', desc: 'Kontras dan dramatis, cocok buat fakta yang bikin kaget.',
+  { id: 'gelap', nama: 'Gelap', sub: '2 contoh video · 9:16', judul: 'Template Gelap', thumb: 'thumb16-banding-gelap', desc: 'Kontras dan dramatis, cocok buat fakta yang bikin kaget.',
     ciri: ['Latar gelap dengan cahaya oranye dan biru', 'Judul di tengah, masuk bergantian kiri-kanan', 'Transisi geser cepat dengan blur', 'Subtitle putih tebal, kata penting kuning'],
     eps: [['Kenapa susah berhenti scroll?', 'short-gelap-suara.mp4', 'cover-scroll-gelap.jpg', '58 detik'], ['Kenapa motong bawang bikin nangis?', 'bawang-gelap-suara.mp4', 'cover-hook-tosca.jpg', '45 detik']],
     note: 'Dua naskahnya sama dengan contoh Terang, jadi bedanya kelihatan jelas.' },
