@@ -28,6 +28,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="id" suppressHydrationWarning>
       <head>
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt: ringkasan Fakta Studio untuk AI" />
+        <link rel="alternate" type="text/plain" href="/llms-full.txt" title="llms-full.txt: versi lengkap untuk AI" />
         <link rel="preload" href="/media/f/poppins-latin-800-normal.woff2" as="font" type="font/woff2" crossOrigin="" />
         <style dangerouslySetInnerHTML={{ __html: font }} />
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

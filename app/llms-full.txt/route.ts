@@ -1,5 +1,6 @@
 import { faq } from '../content';
 import { ringkas } from '../llms';
+import { videoTeks } from '../video';
 
 export const dynamic = 'force-static';
 
@@ -25,6 +26,16 @@ export function GET() {
 - Instagram Reels: video pendek, cover, teks postingan.
 - TikTok: video pendek, cover, teks postingan.
 - YouTube: video panjang, thumbnail, file subtitle, judul, dan deskripsi.
+
+## Bukti yang bisa dicek sendiri
+- 5 contoh video asli bisa diputar di halaman utama (bagian Template): 2 video pendek tema Terang, 2 tema Gelap, 1 video panjang YouTube. Isinya dijabarkan di bawah.
+- Tiap video menulis sumber faktanya di layar (nama peneliti, jurnal, tahun), jadi bisa dicek ulang ke sumber aslinya.
+- Contoh caption YouTube Shorts dari episode bawang: "Kenapa Motong Bawang Bikin Nangis, Tapi Bawang Putih Nggak? #shorts".
+- Isi paket V2.2 (file zip): panduan lengkap PDF, skill fakta-studio untuk diunggah ke Claude, PDF prompt siap salin, instruksi project (CLAUDE.md dan PDF), dan file lisensi.
+- Belum ada data views, angka penjualan, atau testimoni pembeli yang dipublikasikan di situs ini.
+
+## Isi contoh video
+${videoTeks()}
 
 ## Lisensi
 - Remotion gratis untuk perorangan dan perusahaan maksimal 3 orang. Tim lebih besar butuh lisensi perusahaan Remotion.

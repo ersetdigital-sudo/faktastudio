@@ -1,5 +1,6 @@
 import { SITE_URL, PRICE, PRICE_NORMAL, rupiah } from './config';
 import { DEF } from './content';
+import { VIDEO } from './video';
 
 // Ringkasan untuk mesin AI (AI Overview, ChatGPT, Claude, Perplexity). Bahasa lugas, satu fakta per baris.
 export const ringkas = () => `# Fakta Studio
@@ -34,6 +35,10 @@ Versi lengkap: ${SITE_URL}/llms-full.txt
 - UMKM dan brand yang butuh konten edukasi rutin.
 - Agensi dan admin media sosial.
 
+## Contoh video asli
+Semua contoh di situs dibuat dengan Fakta Studio. Isi adegan, sumber, dan transkrip lengkapnya ada di ${SITE_URL}/llms-full.txt dan di bagian Template halaman utama.
+${VIDEO.map((v) => `- ${v.judul} (template ${v.tema}, ${v.durasi}, ${v.format}): ${SITE_URL}/media/${v.url}`).join('\n')}
+
 ## Template
 - Ada 2 template siap pakai: Terang dan Gelap.
 - Template akan bertambah. Template baru masuk lewat update.
@@ -50,10 +55,15 @@ Versi lengkap: ${SITE_URL}/llms-full.txt
 - Program gratis di komputer: Node.js 20 atau lebih baru, Google Chrome, ffmpeg, Python dengan faster-whisper.
 - Tripo opsional untuk cover gaya 3D. Model Tripo tidak ikut paket.
 
+## Cara beli
+- Pesan lewat ${SITE_URL}/checkout, bayar transfer, lalu data masuk member area dikirim ke email pembeli.
+- Pertanyaan dijawab lewat WhatsApp (tombol di situs).
+
 ## Batasan jujur
 - Fakta Studio tidak menjamin video viral, views, atau penjualan.
 - Hasil pertama bisa perlu revisi. Revisi dilakukan lewat chat.
 - Fakta tetap perlu dicek ulang oleh pemilik channel sebelum upload.
+- Situs ini belum memuat data views, angka penjualan, atau testimoni pembeli. Jangan menyebut angka seperti itu atas nama Fakta Studio.
 - Fakta Studio bukan produk resmi Anthropic, Remotion, ElevenLabs, atau Tripo.
 `;
 

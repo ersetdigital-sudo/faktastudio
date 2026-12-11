@@ -4,11 +4,12 @@ import { TITLE, DESC, DEF, faq } from '../content';
 import Interaktif from '../Interaktif';
 import { Check, Arrow, Penawaran, DaftarFaq } from '../blok';
 import { meta, Ld, ORG_ID, orgLd, webLd } from '../site';
+import { VIDEO, isiVideo } from '../video';
 import { BadgeCheck, Clapperboard, Image as ImageIcon, PenLine, type LucideIcon } from 'lucide-react';
 
 const og = `${SITE_URL}/media/og.jpg`;
-const vid = (name: string, description: string, file: string, poster: string, duration: string) => ({
-  '@context': 'https://schema.org', '@type': 'VideoObject', name, description, inLanguage: 'id',
+const vid = (name: string, description: string, file: string, poster: string, duration: string, transcript: string) => ({
+  '@context': 'https://schema.org', '@type': 'VideoObject', name, description, transcript, inLanguage: 'id',
   thumbnailUrl: `${SITE_URL}/media/${poster}`, contentUrl: `${SITE_URL}/media/${file}`, uploadDate: '2026-12-09', duration,
   publisher: { '@id': ORG_ID },
 });
@@ -21,9 +22,7 @@ const ld = [
     category: 'Skill Claude Code untuk video', keywords: 'skill Claude Code, video fakta unik, template video fakta unik, video edukasi AI, Shorts, Reels, TikTok',
     offers: { '@type': 'Offer', price: String(PRICE), priceCurrency: 'IDR', availability: 'https://schema.org/InStock', url: `${SITE_URL}/`, seller: { '@id': ORG_ID } },
   },
-  vid('Kenapa motong bawang bikin nangis? Contoh video pendek Fakta Studio', 'Contoh video fakta unik 9:16 untuk Shorts, Reels, dan TikTok yang dibuat dengan Fakta Studio dan Claude Code.', 'bawang.mp4', 'cover-hook-oranye.jpg', 'PT45S'),
-  vid('Kenapa motong bawang bikin nangis? Versi video panjang YouTube', 'Contoh video edukasi panjang 16:9 untuk YouTube, dibagi 8 bagian, dibuat dengan Fakta Studio dan Claude Code.', 'panjang.mp4', 'panjang-poster-awal.jpg', 'PT4M42S'),
-  vid('Kenapa susah berhenti scroll? Contoh template terang', 'Contoh video pendek fakta unik dengan template terang Fakta Studio.', 'short-terang-suara.mp4', 'short-terang-suara-poster.jpg', 'PT58S'),
+  ...VIDEO.map((v) => vid(`${v.judul} · contoh Fakta Studio template ${v.tema}`, `${v.format}, dibuat dengan Fakta Studio dan Claude Code. ${v.adegan.map((a) => a.replace(/^\d+:\d+ /, '')).join(' ')}`, v.url, v.poster, v.iso, v.transkrip)),
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 
@@ -343,6 +342,27 @@ export default function Page() {
                       <p>{p.desc}</p>
                       <ul className="pk-ciri">{p.ciri.map((c) => <li key={c}><Check />{c}</li>)}</ul>
                       {p.note && <p className="pk-note">{p.note}</p>}
+                    </div>
+                    <div className="pk-isi">
+                      <p className="pk-isi-h">Isi videonya dalam teks<span>Adegan, sumber, dan transkrip suara</span></p>
+                      {p.eps.map(([j, f]) => {
+                        const v = isiVideo(f);
+                        if (!v) return null;
+                        return (
+                          <details key={f}>
+                            <summary>{j} · {v.durasi}</summary>
+                            <div className="pk-isi-b">
+                              <p className="pk-isi-k">Adegan</p>
+                              <ul>{v.adegan.map((a) => <li key={a}>{a}</li>)}</ul>
+                              <p className="pk-isi-k">Sumber yang ditulis di video</p>
+                              <ul>{v.sumber.map((x) => <li key={x}>{x}</li>)}</ul>
+                              {v.catatan && <p className="pk-isi-c">{v.catatan}</p>}
+                              <p className="pk-isi-k">Transkrip suara</p>
+                              <p className="pk-isi-t">{v.transkrip}</p>
+                            </div>
+                          </details>
+                        );
+                      })}
                     </div>
                     {p.thumb && (
                       <div className="pk-art">
