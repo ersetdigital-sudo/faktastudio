@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
   alternates: { canonical: '/tentang' },
-  openGraph: { type: 'website', locale: 'id_ID', siteName: 'Fakta Studio', title: TITLE, description: DESC, url: '/tentang', images: [{ url: '/media/og.jpg', width: 1200, height: 630, alt: 'Tentang Fakta Studio' }] },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['/media/og.jpg'] },
+  openGraph: { type: 'website', locale: 'id_ID', siteName: 'Fakta Studio', title: TITLE, description: DESC, url: '/tentang', images: [{ url: '/media/og-hook.jpg', width: 1200, height: 630, alt: 'Tentang Fakta Studio' }] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['/media/og-hook.jpg'] },
 };
 
 const org = orgLd;
