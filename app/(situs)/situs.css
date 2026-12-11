@@ -9,7 +9,11 @@
 .s-laci{display:none}
 @media (max-width:1140px){.s-burger{display:flex}.s-laci{display:block}}
 @media (max-width:420px){.s-masuk{display:none}}
-.fcols a.s-ig{margin-top:8px}
+.s-sos{display:flex;gap:10px;margin:12px 0 14px}
+.fcols a.s-sosb{display:grid;place-items:center;width:44px;height:44px;margin:0;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--ink);-webkit-tap-highlight-color:transparent;transition:background .18s,color .18s,transform .18s,box-shadow .18s}
+.fcols a.s-sosb:hover{background:var(--pri);color:var(--lime2);transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
+.fcols a.s-sosb:active{transform:translateY(1px);box-shadow:0 1px 0 var(--ink)}
+.fcols a.s-sosb:focus-visible{outline:3px solid var(--pri2);outline-offset:2px}
 .fcontact .fwa+.fwa{margin-top:6px}
 
 /* Halaman isi */

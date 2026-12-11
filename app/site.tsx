@@ -8,6 +8,7 @@ export const KOTA = 'Sumedang';
 export const PROVINSI = 'Jawa Barat';
 export const INSTAGRAM = 'https://www.instagram.com/animasidarikode/';
 export const IG_HANDLE = '@animasidarikode';
+export const YOUTUBE = 'https://www.youtube.com/@animasidarikode';
 export const WA_TAMPIL_LOKAL = '0' + WA_NUMBER.slice(2).replace(/^(\d{3})(\d{4})(\d+)$/, '$1-$2-$3'); // 0856-0332-4143
 export const LOGO = `${SITE_URL}/icon-512.png`;
 
@@ -50,7 +51,7 @@ export const orgLd = {
   '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: BRAND, url: `${SITE_URL}/`, logo: LOGO,
   description: 'Fakta Studio membuat skill Claude Code untuk kreator konten Indonesia, dimulai dari skill untuk bikin video fakta unik yang bersumber.',
   address: { '@type': 'PostalAddress', addressLocality: KOTA, addressRegion: PROVINSI, addressCountry: 'ID' },
-  sameAs: [INSTAGRAM],
+  sameAs: [INSTAGRAM, YOUTUBE],
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', telephone: `+${WA_NUMBER}`, url: WA_URL, availableLanguage: ['id'] }],
 };
 export const webLd = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE_URL}/#situs`, name: BRAND, url: `${SITE_URL}/`, inLanguage: 'id', publisher: { '@id': ORG_ID } };

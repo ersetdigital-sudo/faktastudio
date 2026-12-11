@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { WA_URL } from '../config';
-import { NAV, SKILLS, INSTAGRAM, IG_HANDLE, WA_TAMPIL_LOKAL, KOTA, PROVINSI } from '../site';
+import { NAV, SKILLS, INSTAGRAM, IG_HANDLE, YOUTUBE, WA_TAMPIL_LOKAL, KOTA, PROVINSI } from '../site';
+import { SosIkon } from '../logos';
 import { Mark, Arrow } from '../blok';
 
 export default function Footer() {
@@ -16,7 +17,10 @@ export default function Footer() {
         <div className="fcontact">
           <h4>Kontak</h4>
           <p className="fwa">WhatsApp <b>{WA_TAMPIL_LOKAL}</b></p>
-          <a className="s-ig" href={INSTAGRAM} rel="noopener me" target="_blank">Instagram {IG_HANDLE}</a>
+          <div className="s-sos">
+            <a className="s-sosb" href={YOUTUBE} target="_blank" rel="noopener noreferrer me" aria-label="YouTube @animasidarikode" title="YouTube"><SosIkon name="youtube" /></a>
+            <a className="s-sosb" href={INSTAGRAM} target="_blank" rel="noopener noreferrer me" aria-label={`Instagram ${IG_HANDLE}`} title="Instagram"><SosIkon name="instagram" /></a>
+          </div>
           <p className="fwa">{KOTA}, {PROVINSI}</p>
           <a className="btn pri fwa-btn" href={WA_URL} rel="noopener">Chat WhatsApp <Arrow /></a>
         </div>

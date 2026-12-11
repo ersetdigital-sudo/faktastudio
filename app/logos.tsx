@@ -13,3 +13,8 @@ export function PlatLogo({ name }: { name: Plat }) {
     </span>
   );
 }
+
+// Ikon sosmed kecil untuk footer: ikon saja, nama dibaca dari aria-label.
+export function SosIkon({ name }: { name: 'youtube' | 'instagram' }) {
+  return <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d={P[name]} fill="currentColor" /></svg>;
+}
