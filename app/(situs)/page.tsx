@@ -30,10 +30,10 @@ export const metadata: Metadata = meta({ title: TITLE, description: DESC, path: 
 
 // Versi hemat untuk tampil di halaman (asli tetap disimpan, JSON-LD & og tetap pakai .jpg):
 // gambar .jpg -> .webp, video contoh -> *-hemat.mp4 (dikompres ulang, kemiripan >99%).
-const m = (f: string) => '/media/' + f.replace(/\.jpg$/, '.webp').replace(/^(bawang|short-terang-suara|short-gelap-suara|bawang-gelap-suara)\.mp4$/, '$1-hemat.mp4');
+const m = (f: string) => '/media/' + f.replace(/\.jpg$/, '.webp').replace(/^(bawang|short-terang-suara|short-gelap-suara|bawang-gelap-suara|otak-kosong|air-fryer)\.mp4$/, '$1-hemat.mp4');
 // pemilih template di bagian harga: [judul episode, file video, poster, label durasi]
 type Ep = [string, string, string, string];
-const pilih: { id: string; nama: string; sub: string; judul: string; desc: string; ciri: string[]; eps: Ep[]; note?: string; thumb?: string; wide?: boolean }[] = [
+const pilih: { id: string; nama: string; sub: string; judul: string; desc: string; ciri: string[]; eps: Ep[]; note?: string; thumb?: string; wide?: boolean; hitung?: string }[] = [
   { id: 'terang', nama: 'Terang', sub: '2 contoh video · 9:16', judul: 'Template Terang', thumb: 'thumb16-larangan-oranye', desc: 'Bersih dan cerah, cocok buat edukasi santai.',
     ciri: ['Ilustrasi flat: meja, kamar, HP di tangan', 'Judul kiri atas, satu kata berwarna', 'Kartu putih untuk data dan sumber', 'Subtitle dengan sorotan kuning'],
     eps: [['Kenapa susah berhenti scroll?', 'short-terang-suara.mp4', 'cover-scroll-terang.jpg', '58 detik'], ['Kenapa motong bawang bikin nangis?', 'bawang.mp4', 'cover-hook-oranye.jpg', '45 detik']] },
@@ -41,6 +41,10 @@ const pilih: { id: string; nama: string; sub: string; judul: string; desc: strin
     ciri: ['Latar gelap dengan cahaya oranye dan biru', 'Judul di tengah, masuk bergantian kiri-kanan', 'Transisi geser cepat dengan blur', 'Subtitle putih tebal, kata penting kuning'],
     eps: [['Kenapa susah berhenti scroll?', 'short-gelap-suara.mp4', 'cover-scroll-gelap.jpg', '58 detik'], ['Kenapa motong bawang bikin nangis?', 'bawang-gelap-suara.mp4', 'cover-hook-tosca.jpg', '45 detik']],
     note: 'Dua naskahnya sama dengan contoh Terang, jadi bedanya kelihatan jelas.' },
+  { id: 'contoh', nama: 'Contoh episode', sub: '2 contoh baru · 9:16', judul: 'Contoh episode siap pakai', hitung: '2 contoh episode siap pakai', desc: 'Episode utuh yang bisa kamu tiru topiknya: minta "bikin video seperti contoh ini tapi topik X", Claude yang menyesuaikan.',
+    ciri: ['Otak Kosong: topik abstrak, anak kartun, ekspresi dan gestur', 'Air Fryer: peringatan benda rumah tangga, kamera potong ke dalam dan hentakan', 'Sudah termasuk naskah, suara, cover, dan catatan sumber', 'Ruangan dan palet warna bisa diganti sesuai channel-mu'],
+    eps: [['Kenapa otak bisa tiba-tiba kosong?', 'otak-kosong.mp4', 'cover-otak-kosong.jpg', '50 detik'], ['Jangan rebus sabun di air fryer', 'air-fryer.mp4', 'cover-air-fryer.jpg', '55 detik']],
+    note: 'Ini contoh hasil dari Fakta Studio, bukan jaminan jumlah penonton.' },
   { id: 'panjang', nama: 'Video panjang', sub: 'YouTube · 16:9', judul: 'Video panjang YouTube', desc: 'Topik yang sama dibuat versi lengkap 16:9, dibagi per bagian.',
     ciri: ['Format 16:9 untuk YouTube', 'Dibagi 8 bagian dengan judul bab', 'Ikut tema Terang atau Gelap', 'Thumbnail YouTube ikut dibuat'],
     eps: [['Kenapa motong bawang bikin nangis? (tema Terang)', 'panjang.mp4', 'panjang-poster-awal.jpg', '4 menit 42 detik']], wide: true },
@@ -310,9 +314,9 @@ export default function Page() {
           <div className="wrap">
             <div className="head center rv"><h2>Sekali bayar, dipakai terus</h2><p className="lead">Satu paket untuk episode-episode berikutnya. Tanpa langganan bulanan dari kami, dan update-nya gratis.</p></div>
             <div className="tpl rv" id="contoh">
-              <div className="tpl-h"><span className="tpl-count">2</span><div><b>Template siap pakai, dan akan bertambah</b><span>Pilih tampilan yang cocok sama channel-mu. Template baru masuk lewat update gratis.</span></div></div>
+              <div className="tpl-h"><span className="tpl-count">2</span><div><b>Template siap pakai, dan akan bertambah</b><span>Pilih tampilan yang cocok sama channel-mu. Template baru masuk lewat update gratis. Ada juga 4 contoh episode siap pakai yang bisa kamu tiru topiknya.</span></div></div>
               <div className="pk">
-                <div className="pk-tabs" role="tablist" aria-label="Pilih template">
+                <div className="pk-tabs" role="tablist" aria-label="Pilih template atau contoh episode">
                   {pilih.map((p, i) => (
                     <button type="button" role="tab" className={`pk-tab pk-${p.id}`} id={`pk-${p.id}`} aria-controls={`pkp-${p.id}`} aria-selected={i === 0} key={p.id}>
                       <span className="pk-sw" aria-hidden="true"><i /><i /><i /></span><b>{p.nama}</b><small>{p.sub}</small>
@@ -322,7 +326,7 @@ export default function Page() {
                 {pilih.map((p, i) => (
                   <div className={`pk-panel pk-${p.id}`} role="tabpanel" id={`pkp-${p.id}`} aria-labelledby={`pk-${p.id}`} hidden={i !== 0} key={p.id}>
                     <div className={`pk-stage${p.wide ? ' wide' : ''}`}>
-                      <p className="pk-count">{p.wide ? 'Contoh video panjang' : `${p.eps.length} contoh video tema ${p.nama}`}<span>{p.wide ? 'Tekan play untuk memutar' : 'Dua-duanya bisa diputar, tekan tombol play'}</span></p>
+                      <p className="pk-count">{p.wide ? 'Contoh video panjang' : (p.hitung ?? `${p.eps.length} contoh video tema ${p.nama}`)}<span>{p.wide ? 'Tekan play untuk memutar' : 'Dua-duanya bisa diputar, tekan tombol play'}</span></p>
                       <div className="pk-duo">
                         {p.eps.map(([j, f, po, d]) => (
                           <figure className="pk-vid" key={f}>

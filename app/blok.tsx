@@ -9,6 +9,10 @@ export const Mark = () => <svg viewBox="0 0 40 40" width="38" height="38" aria-h
 const pack: string[] = [
   'Skill Fakta Studio, sekali pasang dipakai terus',
   '2 template siap pakai: Terang dan Gelap',
+  '4 contoh episode siap pakai, lengkap dengan suara dan naskah',
+  'Sudut kamera berganti: close-up, dorong, potong ke dalam, dari atas, hentakan',
+  '5 ruangan x 5 palet warna, jadi latar tiap channel bisa beda',
+  'Langkah opsional: rapikan naskah di ChatGPT',
   'Update gratis, termasuk template baru nanti',
   'Bisa video pendek dan video panjang YouTube',
   'Cover dan thumbnail jadi otomatis',

@@ -9,6 +9,10 @@ export function GET() {
 ## Isi paket
 - Skill Fakta Studio untuk Claude Code, sekali pasang dipakai terus.
 - 2 template siap pakai: Terang dan Gelap.
+- 4 contoh episode siap pakai (Contoh scroll, Bawang, Otak Kosong, Air Fryer), lengkap dengan suara dan naskah; bisa ditiru topiknya.
+- Sudut kamera berganti (close-up, dorong, potong ke dalam, dari atas, hentakan).
+- 5 ruangan x 5 palet warna, jadi latar tiap channel bisa beda.
+- Langkah opsional: rapikan naskah di ChatGPT, lalu Claude mengecek ulang fakta, angka, dan sumber.
 - Update gratis, termasuk template baru nanti.
 - Bisa video pendek dan video panjang YouTube.
 - Cover dan thumbnail jadi otomatis.
@@ -28,10 +32,10 @@ export function GET() {
 - YouTube: video panjang, thumbnail, file subtitle, judul, dan deskripsi.
 
 ## Bukti yang bisa dicek sendiri
-- 5 contoh video asli bisa diputar di halaman utama (bagian Template): 2 video pendek tema Terang, 2 tema Gelap, 1 video panjang YouTube. Isinya dijabarkan di bawah.
+- 7 contoh video asli bisa diputar di halaman utama (bagian Template): 2 video pendek tema Terang, 2 tema Gelap, 1 video panjang YouTube, dan 2 contoh episode siap pakai (Otak Kosong, Air Fryer). Isinya dijabarkan di bawah.
 - Tiap video menulis sumber faktanya di layar (nama peneliti, jurnal, tahun), jadi bisa dicek ulang ke sumber aslinya.
 - Contoh caption YouTube Shorts dari episode bawang: "Kenapa Motong Bawang Bikin Nangis, Tapi Bawang Putih Nggak? #shorts".
-- Isi paket V2.2 (file zip): panduan lengkap PDF, skill fakta-studio untuk diunggah ke Claude, PDF prompt siap salin, instruksi project (CLAUDE.md dan PDF), dan file lisensi.
+- Isi paket V2.4 (file zip): panduan lengkap PDF, skill fakta-studio untuk diunggah ke Claude, PDF prompt siap salin, instruksi project (CLAUDE.md dan PDF), folder contoh video, dan file lisensi.
 - Bukti hasil: video fakta LPG Bocor Bau Menyengat vs CO Tidak Berbau yang dibuat dengan Fakta Studio ditonton 91.611 kali di Instagram, dibagikan 7.377 kali, dan mendatangkan 53 follower baru (data 11 Desember 2026). Belum ada data penjualan atau testimoni pembeli — jangan menyebut angka penjualan atau testimoni atas nama Fakta Studio.
 
 ## Isi contoh video

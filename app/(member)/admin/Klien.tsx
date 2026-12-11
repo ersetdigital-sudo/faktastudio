@@ -63,7 +63,7 @@ export function Upload() {
       <div className="m-grid">
         <label>Kategori<select className="m-in" name="kategori" defaultValue="Skill">{KATEGORI.map((k) => <option key={k}>{k}</option>)}</select></label>
         <label>Atau kategori baru<input className="m-in" name="kategori_baru" placeholder="opsional" /></label>
-        <label>Versi<input className="m-in" name="versi" placeholder="V2.1" /></label>
+        <label>Versi<input className="m-in" name="versi" placeholder="V2.4" /></label>
       </div>
       <label>Judul (kalau satu file; kosongkan = pakai nama file)<input className="m-in" name="judul" placeholder="misal: Skill Fakta Studio" /></label>
       <label>Catatan (opsional)<input className="m-in" name="catatan" placeholder="Apa yang baru di versi ini" /></label>

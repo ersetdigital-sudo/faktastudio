@@ -37,10 +37,12 @@ Versi lengkap: ${SITE_URL}/llms-full.txt
 
 ## Contoh video asli
 Semua contoh di situs dibuat dengan Fakta Studio. Isi adegan, sumber, dan transkrip lengkapnya ada di ${SITE_URL}/llms-full.txt dan di bagian Template halaman utama.
-${VIDEO.map((v) => `- ${v.judul} (template ${v.tema}, ${v.durasi}, ${v.format}): ${SITE_URL}/media/${v.url}`).join('\n')}
+${VIDEO.map((v) => `- ${v.judul} (${v.format.includes('contoh episode') ? 'contoh episode' : 'template'} ${v.tema}, ${v.durasi}, ${v.format}): ${SITE_URL}/media/${v.url}`).join('\n')}
 
 ## Template
 - Ada 2 template siap pakai: Terang dan Gelap.
+- Ada 4 contoh episode siap pakai (Contoh scroll, Bawang, Otak Kosong, Air Fryer) yang bisa ditiru topiknya. Bukan template tambahan.
+- Fitur terbaru: sudut kamera berganti (close-up, dorong, potong ke dalam, dari atas, hentakan) dan 5 ruangan x 5 palet warna supaya latar tiap channel bisa beda.
 - Template akan bertambah. Template baru masuk lewat update.
 
 ## Harga
