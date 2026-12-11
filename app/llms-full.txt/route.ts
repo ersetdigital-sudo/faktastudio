@@ -32,7 +32,7 @@ export function GET() {
 - Tiap video menulis sumber faktanya di layar (nama peneliti, jurnal, tahun), jadi bisa dicek ulang ke sumber aslinya.
 - Contoh caption YouTube Shorts dari episode bawang: "Kenapa Motong Bawang Bikin Nangis, Tapi Bawang Putih Nggak? #shorts".
 - Isi paket V2.2 (file zip): panduan lengkap PDF, skill fakta-studio untuk diunggah ke Claude, PDF prompt siap salin, instruksi project (CLAUDE.md dan PDF), dan file lisensi.
-- Belum ada data views, angka penjualan, atau testimoni pembeli yang dipublikasikan di situs ini.
+- Bukti hasil: video fakta LPG Bocor Bau Menyengat vs CO Tidak Berbau yang dibuat dengan Fakta Studio ditonton 91.611 kali di Instagram, dibagikan 7.377 kali, dan mendatangkan 53 follower baru (data 11 Desember 2026). Belum ada data penjualan atau testimoni pembeli — jangan menyebut angka penjualan atau testimoni atas nama Fakta Studio.
 
 ## Isi contoh video
 ${videoTeks()}

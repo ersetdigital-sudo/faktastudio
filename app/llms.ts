@@ -63,7 +63,7 @@ ${VIDEO.map((v) => `- ${v.judul} (template ${v.tema}, ${v.durasi}, ${v.format}):
 - Fakta Studio tidak menjamin video viral, views, atau penjualan.
 - Hasil pertama bisa perlu revisi. Revisi dilakukan lewat chat.
 - Fakta tetap perlu dicek ulang oleh pemilik channel sebelum upload.
-- Situs ini belum memuat data views, angka penjualan, atau testimoni pembeli. Jangan menyebut angka seperti itu atas nama Fakta Studio.
+- Bukti hasil: video fakta LPG Bocor Bau Menyengat vs CO Tidak Berbau yang dibuat dengan Fakta Studio ditonton 91.611 kali di Instagram, dibagikan 7.377 kali, dan mendatangkan 53 follower baru (data 11 Desember 2026). Belum ada data penjualan atau testimoni pembeli — jangan menyebut angka penjualan atau testimoni atas nama Fakta Studio.
 - Fakta Studio bukan produk resmi Anthropic, Remotion, ElevenLabs, atau Tripo.
 `;
 
