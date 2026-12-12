@@ -122,9 +122,9 @@ export default function Page() {
         <section className="hero">
           <div className="wrap hero-grid">
             <div className="h-head">
-              <span className="h-kick">Skill Claude Code · video fakta 9:16</span>
-              <h1>Ketik topiknya, jadi <mark>video fakta.</mark></h1>
-              <p className="lead">Riset bersumber, naskah, subtitle, cover, dan caption dikerjakan Claude. Kamu tinggal rekam suara dan cek hasilnya.</p>
+              <span className="h-kick">Tanpa skill edit video</span>
+              <h1>Dari &quot;topiknya apa ya?&quot; jadi <mark>video fakta siap upload.</mark></h1>
+              <p className="lead">Ketik satu topik. Claude yang riset ke sumber asli, nulis naskah, bikin animasi, subtitle, dan cover. Kamu tinggal rekam suara dan cek hasilnya.</p>
             </div>
             <div className="h-media">
               <div className="dev ph ph-main">
@@ -137,7 +137,7 @@ export default function Page() {
               <span className="h-cap">Contoh asli · 45 detik</span>
             </div>
             <ul className="h-ticks">
-              <li><Check />Tanpa skill edit video</li>
+              <li><Check />Riset bersumber</li>
               <li><Check />2 template siap pakai</li>
               <li><Check />Sekali bayar</li>
               <li><Check />Update gratis</li>
@@ -145,7 +145,7 @@ export default function Page() {
             <div className="h-cta">
               <a className="btn pri lg" href={BUY_URL} rel="noopener">Mulai sekarang · {rupiah(PRICE)} <Arrow /></a>
               <a className="h-link" href="#contoh">Lihat contoh hasil ↓</a>
-              <p className="h-note">Sekali bayar, bukan langganan. Pesan langsung di sini, tanya lewat WhatsApp.</p>
+              <p className="h-note">Sekali bayar, update gratis. Butuh langganan Claude berbayar dan suara (ElevenLabs atau rekaman sendiri).</p>
             </div>
           </div>
         </section>
