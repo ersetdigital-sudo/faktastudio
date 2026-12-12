@@ -138,9 +138,6 @@ details>p,details>ul{padding:0 18px 18px;margin:0;color:var(--ink2)}.lic{margin-
 .pk-panel.pk-terang{background:linear-gradient(180deg,#efe5d2,#f3ecdf)}
 .pk-panel.pk-gelap{background:radial-gradient(60% 50% at 95% 0%,rgba(255,106,31,.42),transparent 70%),radial-gradient(55% 50% at 0% 100%,rgba(60,90,200,.4),transparent 70%),radial-gradient(rgba(255,255,255,.13) 1.2px,transparent 1.4px) 0 0/22px 22px,#0e1015;color:#fff}
 .pk-panel.pk-panjang{background:var(--soft)}
-.pk-panel.pk-contoh{background:linear-gradient(180deg,#efe5d2,#f3ecdf)}
-.pk-contoh .pk-sw i:nth-child(1){background:#4b32a8}.pk-contoh .pk-sw i:nth-child(2){background:#d7f04f}.pk-contoh .pk-sw i:nth-child(3){background:#f3ecdf}
-.pk-contoh .pk-ciri svg{color:#2e8b57}.pk-contoh .pk-art{border-top-color:rgba(26,18,54,.25)}
 .pk-stage .tplay{border:3px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink)}
 .pk-gelap .pk-stage .tplay{border-color:#000;box-shadow:0 6px 0 #000,0 0 0 1px rgba(255,255,255,.15)}
 .pk-stage.wide .tplay{aspect-ratio:16/9}
@@ -160,7 +157,7 @@ details>p,details>ul{padding:0 18px 18px;margin:0;color:var(--ink2)}.lic{margin-
 .pk-vid{margin:0}.pk-vid figcaption{margin-top:12px;font:800 15px/1.3 var(--display);text-align:center}
 .pk-gelap .pk-vid figcaption{color:#fff}
 .pk-art{grid-column:1/-1;border-top:2px dashed currentColor;padding-top:20px;margin-top:4px}.pk-gelap .pk-art{border-top-color:rgba(255,255,255,.3)}.pk-terang .pk-art{border-top-color:rgba(26,18,54,.25)}
-.pk-art-row{display:grid;grid-template-columns:minmax(0,256fr) minmax(0,81fr) minmax(0,81fr);gap:14px;align-items:start}
+.pk-art-row{display:grid;grid-template-columns:var(--cols,minmax(0,256fr) minmax(0,81fr) minmax(0,81fr));gap:14px;align-items:start}
 .pk-art figure{margin:0}.pk-art img{display:block;width:100%;height:auto;aspect-ratio:9/16;border:2.5px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);background:#fff}
 .pk-gelap .pk-art img{border-color:#000;box-shadow:0 4px 0 #000,0 0 0 1px rgba(255,255,255,.15)}
 .pk-art .pk-thumb img{aspect-ratio:16/9}.pk-art figcaption{font:700 12.5px/1.3 var(--font);overflow-wrap:anywhere;margin-top:8px;text-align:center;opacity:.85}
