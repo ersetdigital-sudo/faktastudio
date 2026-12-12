@@ -128,7 +128,7 @@ export default function Page() {
             </div>
             <div className="h-media">
               <div className="dev ph ph-main">
-                <video className="auto" src={m('bawang.mp4')} poster={m('cover-hook-oranye.jpg')} muted loop playsInline preload="none" aria-label="Contoh hasil: video pendek 45 detik, kenapa motong bawang bikin nangis"></video>
+                <video className="auto" src={m('bawang.mp4')} poster={m('cover-hook-oranye.jpg')} muted loop playsInline preload="auto" aria-label="Contoh hasil: video pendek 45 detik, kenapa motong bawang bikin nangis"></video>
                 <button className="snd" type="button">Nyalakan suara</button>
               </div>
               <span className="h-float f1" aria-hidden="true"><Check />Riset bersumber</span>

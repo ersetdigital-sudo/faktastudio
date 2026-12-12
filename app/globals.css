@@ -367,3 +367,24 @@ a.tt-k:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}.tt-k>span
 .pk-gelap .pk-isi details{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff}
 .pk-gelap .pk-isi summary::after{background:rgba(255,255,255,.14);color:#fff}.pk-gelap .pk-isi details[open] summary::after{background:#ff6a1f}
 .pk-gelap .pk-isi-b{color:#cfd3dd}
+
+/* Gerak tambahan: hero masuk bertahap, centang mockup memantul, tombol terasa ditekan */
+@keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes heroPop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes tickPop{0%{transform:scale(0)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes kmGlow{0%{box-shadow:0 0 0 0 rgba(214,243,106,.55)}100%{box-shadow:0 0 0 12px rgba(214,243,106,0)}}
+@media (prefers-reduced-motion:no-preference){
+  .hero .h-head{animation:heroIn .6s ease-out both}
+  .hero .h-media{animation:heroPop .8s .15s cubic-bezier(.2,.8,.2,1) both}
+  .hero .h-ticks{animation:heroIn .6s .3s ease-out both}
+  .hero .h-cta{animation:heroIn .6s .42s ease-out both}
+  .js .kmock.in .km-steps li svg{animation:tickPop .4s both}
+  .js .kmock.in .km-steps li{animation:kmIn .45s ease-out forwards,kmGlow .9s ease-out both}
+  .js .kmock.in .km-steps li:nth-child(1),.js .kmock.in .km-steps li:nth-child(1) svg{animation-delay:.35s}
+  .js .kmock.in .km-steps li:nth-child(2),.js .kmock.in .km-steps li:nth-child(2) svg{animation-delay:.7s}
+  .js .kmock.in .km-steps li:nth-child(3),.js .kmock.in .km-steps li:nth-child(3) svg{animation-delay:1.05s}
+  .js .kmock.in .km-steps li:nth-child(4),.js .kmock.in .km-steps li:nth-child(4) svg{animation-delay:1.4s}
+  .js .kmock.in .km-steps li:nth-child(5),.js .kmock.in .km-steps li:nth-child(5) svg{animation-delay:1.75s}
+  .js .kmock.in .km-steps li:nth-child(6),.js .kmock.in .km-steps li:nth-child(6) svg{animation-delay:2.1s}
+  .btn:active{transform:translateY(1px)!important;box-shadow:none!important}
+}
