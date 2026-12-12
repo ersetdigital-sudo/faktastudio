@@ -8,16 +8,16 @@ export const Mark = () => <svg viewBox="0 0 40 40" width="38" height="38" aria-h
 
 const pack: string[] = [
   'Skill Fakta Studio, sekali pasang dipakai terus',
-  '2 template siap pakai: Terang dan Gelap',
-  '4 contoh episode siap pakai, lengkap dengan suara dan naskah',
+  '2 template siap pakai (Terang dan Gelap) plus 4 contoh episode lengkap dengan suara dan naskah',
+  'Video pendek dan video panjang YouTube, cover dan thumbnail ikut jadi',
+  'Panduan PDF dan prompt siap salin',
+  'Update gratis, termasuk template baru',
+];
+const lengkap: string[] = [
   'Sudut kamera berganti: close-up, dorong, potong ke dalam, dari atas, hentakan',
   '5 ruangan x 5 palet warna, jadi latar tiap channel bisa beda',
   'Langkah opsional: rapikan naskah di ChatGPT',
-  'Update gratis, termasuk template baru nanti',
-  'Bisa video pendek dan video panjang YouTube',
-  'Cover dan thumbnail jadi otomatis',
   'Cek otomatis komputermu sudah siap atau belum',
-  'Panduan PDF dan contoh prompt tinggal salin',
   'File lisensi font dan kode yang diadaptasi',
 ];
 const need: [string, string, string[]][] = [
@@ -29,16 +29,17 @@ const need: [string, string, string[]][] = [
 // Kartu harga + daftar yang perlu disiapkan.
 export function Penawaran({ rv = '' }: { rv?: string }) {
   return (
+    <>
     <div className={`offer${rv}`}>
       <div className="ocard">
         <div className="otags"><span className="tag-lime">Harga perkenalan</span><span className="tag-save">Hemat {rupiah(PRICE_NORMAL - PRICE)}</span></div>
         <p className="oname">Fakta Studio V2, paket lengkap</p>
         <div className="obig" aria-label={`Harga perkenalan ${rupiah(PRICE)}, harga normal ${rupiah(PRICE_NORMAL)}`}><b>{rupiah(PRICE)}</b><s>{rupiah(PRICE_NORMAL)}</s></div>
-        <p className="ofine">Sekali bayar · update gratis</p>
+        <p className="ofine">Sekali bayar, tanpa langganan dari kami · update gratis</p>
         <ul className="inc">{pack.map((x) => <li key={x}><Check />{x}</li>)}</ul>
-        <a className="btn lime xl" href={BUY_URL} rel="noopener">Beli sekarang & mulai bikin <Arrow /></a>
+        <a className="btn lime xl" href={BUY_URL} rel="noopener">Beli sekarang <Arrow /></a>
         {!LYNK_URL && <p className="ogar">Bayar via transfer atau e-wallet, data masuk member dikirim ke email setelah pembayaran dicek.</p>}
-        <a className="olink" href={WA_URL} rel="noopener">Masih ragu? Tanya dulu via WhatsApp</a>
+        <a className="olink" href={WA_URL} rel="noopener">Ada yang mau ditanyain dulu? Chat WhatsApp, dijawab langsung</a>
       </div>
       <div className="need">
         <h3>Yang perlu kamu siapkan</h3>
@@ -49,6 +50,11 @@ export function Penawaran({ rv = '' }: { rv?: string }) {
         <p className="small">Paket gratis ElevenLabs tidak boleh untuk konten komersial. Model Tripo tidak ikut paket.</p>
       </div>
     </div>
+    <details className="lic" style={{ marginTop: 16 }}>
+      <summary>Lihat isi lengkap paket</summary>
+      <ul>{lengkap.map((x) => <li key={x}>{x}</li>)}</ul>
+    </details>
+    </>
   );
 }
 

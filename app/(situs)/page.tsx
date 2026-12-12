@@ -309,7 +309,7 @@ export default function Page() {
 
         <section className="band tint" id="harga">
           <div className="wrap">
-            <div className="head center rv"><h2>Sekali bayar, dipakai terus</h2><p className="lead">Satu paket untuk episode-episode berikutnya. Tanpa langganan bulanan dari kami, dan update-nya gratis.</p></div>
+            <div className="head center rv"><h2>Semua yang kamu butuhin buat video fakta pertamamu.</h2><p className="lead">Satu paket, sekali bayar. Tanpa langganan dari kami, update-nya gratis.</p></div>
             <div className="tpl rv" id="contoh">
               <div className="tpl-h"><span className="tpl-count">2</span><div><b>Template siap pakai, dan akan bertambah</b><span>Pilih tampilan yang cocok sama channel-mu. Template baru masuk lewat update gratis.</span></div></div>
               <div className="pk">
