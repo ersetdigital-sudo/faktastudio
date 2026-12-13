@@ -157,17 +157,19 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
       {tab === 'addon' && <KelolaAddon list={addonList} bukaBaru={metodeBaru === 'baru'} />}
 
       {tab === 'file' && (
-        <div className="d-two">
-          <section className="m-card">
-            <details>
-              <summary className="btn pri" style={{ cursor: 'pointer', listStyle: 'none' }}>+ Tambah file baru</summary>
-              <div style={{ marginTop: 16 }}><Upload /></div>
-            </details>
-          </section>
-          <section className="m-card">
+        <>
+          <details className="m-card f-top">
+            <summary>
+              <span><b>Tambah file baru</b><small>Skill, panduan, prompt, atau paket lengkap untuk pembeli.</small></span>
+              <span className="btn pri sm f-buka">+ Tambah file</span>
+              <span className="btn out sm f-tutup">Tutup</span>
+            </summary>
+            <div className="f-form"><Upload /></div>
+          </details>
+          <section className="m-card" style={{ marginTop: 16 }}>
             <h2>Tampil di member ({files?.length ?? 0})</h2>
             <p className="m-muted" style={{ marginBottom: 12 }}>Dikelompokkan per kategori. Angka urutan kecil tampil duluan. File terbaru di tiap kategori ditandai &quot;Terbaru&quot;.</p>
-            <ul className="m-list">
+            <ul className="m-list f-grid">
               {files?.map((f) => (
                 <li key={f.id} className="m-item" style={{ display: 'block' }}>
                   <div className="m-row" style={{ justifyContent: 'space-between' }}>
@@ -203,7 +205,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
             </ul>
             <datalist id="kat">{KATEGORI.map((k) => <option key={k} value={k} />)}</datalist>
           </section>
-        </div>
+        </>
       )}
 
       {detailId && (() => {
