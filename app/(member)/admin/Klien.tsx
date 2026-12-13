@@ -73,3 +73,44 @@ export function Upload() {
   );
 }
 
+
+// Ganti isi file yang sudah ada (mis. update versi): unggah file baru, arahkan baris yang sama ke file itu, lalu hapus file lama.
+// Judul, kategori, dan urutan tetap. Versi dan catatan boleh diisi ulang. Langsung dari browser (RLS storage: hanya admin).
+export function GantiFile({ id, pathLama, versi }: { id: number; pathLama: string; versi: string }) {
+  const [info, setInfo] = useState('');
+  const [jalan, setJalan] = useState(false);
+  async function kirim(f: FormData) {
+    const file = f.get('file');
+    if (!(file instanceof File) || file.size === 0) return setInfo('Pilih file dulu.');
+    setJalan(true);
+    const s = createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!);
+    setInfo(`Mengunggah ${file.name}…`);
+    const path = `${Date.now()}-${file.name.replace(/[^\w.-]/g, '_')}`;
+    const up = await s.storage.from('paket').upload(path, file);
+    if (up.error) { setJalan(false); return setInfo(`Gagal unggah: ${up.error.message}`); }
+    const baru: Record<string, unknown> = { path, ukuran: file.size, created_at: new Date().toISOString() };
+    const v = String(f.get('versi') || '').trim();
+    if (v) baru.versi = v;
+    const cat = String(f.get('catatan') || '').trim();
+    if (cat) baru.catatan = cat;
+    const upd = await s.from('unduhan').update(baru).eq('id', id);
+    if (upd.error) {
+      await s.storage.from('paket').remove([path]); // batalkan: jangan tinggalkan file yatim
+      setJalan(false);
+      return setInfo(`Gagal memperbarui data: ${upd.error.message}`);
+    }
+    await s.storage.from('paket').remove([pathLama]); // file lama dibuang setelah yang baru aman tercatat
+    location.reload();
+  }
+  return (
+    <form action={kirim} className="m-form" style={{ marginTop: 10, paddingBottom: 10, borderBottom: '1px dashed var(--line, #ddd)' }}>
+      <label>Ganti file dengan versi baru<input className="m-in" name="file" type="file" required /></label>
+      <div className="m-grid">
+        <label>Versi baru<input className="m-in" name="versi" defaultValue={versi} placeholder="V2.5" /></label>
+        <label>Catatan versi ini<input className="m-in" name="catatan" placeholder="Apa yang baru (kosong = catatan lama)" /></label>
+      </div>
+      <button className="btn pri sm" disabled={jalan}>{jalan ? 'Mengunggah…' : 'Unggah & ganti file'}</button>
+      {info && <span className="m-muted">{info}</span>}
+    </form>
+  );
+}

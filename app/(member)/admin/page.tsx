@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ambilProfil, sesi } from '../sb';
 import { hapusFile, simpanFile, simpanPesanan, tambahPesanan } from '../aksi';
-import { Aktifkan, Upload } from './Klien';
+import { Aktifkan, Upload, GantiFile } from './Klien';
 import { KelolaMetode } from './Metode';
 import { KelolaAddon, type Addon } from './Addon';
 import type { Metode } from '../metode';
@@ -158,7 +158,12 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
 
       {tab === 'file' && (
         <div className="d-two">
-          <section className="m-card"><h2>Unggah file</h2><Upload /></section>
+          <section className="m-card">
+            <details>
+              <summary className="btn pri" style={{ cursor: 'pointer', listStyle: 'none' }}>+ Tambah file baru</summary>
+              <div style={{ marginTop: 16 }}><Upload /></div>
+            </details>
+          </section>
           <section className="m-card">
             <h2>Tampil di member ({files?.length ?? 0})</h2>
             <p className="m-muted" style={{ marginBottom: 12 }}>Dikelompokkan per kategori. Angka urutan kecil tampil duluan. File terbaru di tiap kategori ditandai &quot;Terbaru&quot;.</p>
@@ -171,6 +176,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
                   </div>
                   <details style={{ marginTop: 8 }}>
                     <summary className="m-muted" style={{ cursor: 'pointer', fontWeight: 600, color: 'var(--pri)' }}>Edit / hapus</summary>
+                    <GantiFile id={f.id} pathLama={f.path} versi={f.versi ?? ''} />
                     <form action={simpanFile} className="m-form" style={{ marginTop: 10 }}>
                       <input type="hidden" name="id" value={f.id} />
                       <label>Judul<input className="m-in" name="judul" defaultValue={f.judul} required /></label>
