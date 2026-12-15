@@ -3,7 +3,7 @@ import { PRICE, PRICE_NORMAL, rupiah } from './config';
 
 export const TITLE = 'Fakta Studio: Skill Claude Code untuk Bikin Video Fakta Unik';
 export const DEF = 'Fakta Studio adalah skill Claude Code untuk bikin video fakta unik. Kamu cukup ketik topik, lalu Claude mengerjakan riset bersumber, naskah, animasi, subtitle, cover, dan caption sampai video siap upload ke YouTube Shorts, Instagram Reels, TikTok, dan YouTube, tanpa perlu edit video sendiri.';
-export const DESC = `Skill Claude Code untuk bikin video fakta unik: ketik topik, Claude riset bersumber, bikin naskah, animasi, subtitle, cover, dan caption. 2 template siap pakai (Terang dan Gelap) dan 4 contoh episode siap pakai untuk Shorts, Reels, TikTok, dan YouTube. Sekali bayar ${rupiah(PRICE)}, update gratis.`;
+export const DESC = `Skill Claude Code untuk bikin video fakta unik: ketik topik, Claude riset bersumber, bikin naskah, animasi, subtitle, cover, dan caption. Sekali bayar ${rupiah(PRICE)}.`;
 
 export const faq: { q: string; a: string }[] = [
   { q: 'Apa itu Fakta Studio?', a: DEF },

@@ -6,7 +6,7 @@ import { Arrow } from '../../blok';
 
 // Halaman Tentang kami. Header dan footer dari layout situs, gaya dari globals.css (.tt-*).
 const TITLE = 'Tentang Kami: Fakta Studio dari Sumedang, Jawa Barat';
-const DESC = 'Fakta Studio adalah brand dari Sumedang, Jawa Barat, yang membuat skill Claude Code berbahasa Indonesia untuk bikin video fakta unik yang bersumber, dari riset sampai cover dan caption.';
+const DESC = 'Fakta Studio, brand dari Sumedang, Jawa Barat, membuat skill Claude Code berbahasa Indonesia untuk bikin video fakta unik bersumber, dari riset sampai caption.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
