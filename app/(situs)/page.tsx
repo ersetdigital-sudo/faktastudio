@@ -10,7 +10,7 @@ import { BadgeCheck, Clapperboard, Image as ImageIcon, PenLine, type LucideIcon 
 const og = `${SITE_URL}/media/og-hook.jpg`;
 const vid = (name: string, description: string, file: string, poster: string, duration: string, transcript: string) => ({
   '@context': 'https://schema.org', '@type': 'VideoObject', name, description, transcript, inLanguage: 'id',
-  thumbnailUrl: `${SITE_URL}/media/${poster}`, contentUrl: `${SITE_URL}/media/${file}`, uploadDate: '2026-12-09', duration,
+  thumbnailUrl: `${SITE_URL}/media/${poster}`, contentUrl: `${SITE_URL}/media/${file}`, uploadDate: '2026-12-09T08:00:00+07:00', duration,
   publisher: { '@id': ORG_ID },
 });
 const ld = [
