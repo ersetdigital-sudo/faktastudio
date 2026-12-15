@@ -6,9 +6,10 @@ const cache = (source, value) => ({ source, headers: [{ key: 'Cache-Control', va
 export default {
   images: { unoptimized: true }, // gambar sudah dioptimasi manual, tidak pakai Image Optimization Vercel
   trailingSlash: false,
+  // www dialihkan permanen ke domain tanpa www (satu alamat resmi, cegah duplikat di Google).
   // Landing Fakta Studio ada di beranda; alamat lama /skill/fakta-studio dialihkan permanen.
   // Harga dan FAQ ada di landing, jadi alamat /harga dan /faq diarahkan ke bagiannya.
-  async redirects() { return [{ source: '/skill/fakta-studio', destination: '/', permanent: true }, { source: '/skill', destination: '/', permanent: true }, { source: '/katalog', destination: '/', permanent: true }, { source: '/harga', destination: '/#harga', permanent: true }, { source: '/faq', destination: '/#faq', permanent: true }]; },
+  async redirects() { return [{ source: '/:path*', has: [{ type: 'host', value: 'www.faktastudio.com' }], destination: 'https://faktastudio.com/:path*', permanent: true }, { source: '/skill/fakta-studio', destination: '/', permanent: true }, { source: '/skill', destination: '/', permanent: true }, { source: '/katalog', destination: '/', permanent: true }, { source: '/harga', destination: '/#harga', permanent: true }, { source: '/faq', destination: '/#faq', permanent: true }]; },
   // Browser menyimpan aset, jadi pengunjung yang kembali tidak mengunduh ulang (hemat transfer Vercel).
   async headers() {
     return [
