@@ -1,6 +1,6 @@
 import { BookOpen, FileCode2, Folder, MessageSquareText, Package, ScrollText, Sparkles } from 'lucide-react';
 
-export const IKON_KAT: Record<string, typeof Folder> = { Skill: Sparkles, Panduan: BookOpen, Prompt: MessageSquareText, 'Instruksi project': FileCode2, Lisensi: ScrollText, 'Paket lengkap': Package };
+export const IKON_KAT: Record<string, typeof Folder> = { 'Video Kartun': Sparkles, 'Video Ilustrasi': BookOpen, Skill: Sparkles, Panduan: BookOpen, Prompt: MessageSquareText, 'Instruksi project': FileCode2, Lisensi: ScrollText, 'Paket lengkap': Package };
 export const ikonKat = (k: string) => IKON_KAT[k] ?? Folder;
 export const ukuranTeks = (b?: number | null) => (!b ? '' : b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1).replace('.', ',')} MB`);
 export const format = (path: string) => path.split('.').pop()?.toUpperCase() ?? '';

@@ -10,19 +10,19 @@ import { Laci } from '../../Laci';
 export default async function Panduan({ searchParams }: { searchParams: Promise<{ f?: string }> }) {
   const [ctx, { f: buka }] = await Promise.all([muatAkun(), searchParams]);
   const { data } = ctx.aktif
-    ? await ctx.s.from('unduhan').select(KOLOM).in('kategori', ['Panduan', 'Skill', 'Instruksi project', 'Prompt']).order('urutan').order('created_at', { ascending: false })
+    ? await ctx.s.from('unduhan').select(KOLOM).in('kategori', ['Video Kartun', 'Video Ilustrasi', 'Panduan', 'Skill']).order('urutan').order('created_at', { ascending: false })
     : { data: [] };
-  const urut = ['Panduan', 'Skill', 'Instruksi project', 'Prompt'];
+  const urut = ['Video Kartun', 'Video Ilustrasi', 'Panduan', 'Skill'];
   const files = ((data ?? []) as FileRow[]).sort((a, b) => urut.indexOf(a.kategori) - urut.indexOf(b.kategori));
   return (
     <AkunShell href="/akun/panduan" ctx={ctx} judul="Panduan" sub="Urutan dari unduh sampai video pertama">
       <section className="m-card">
         <h2>Langkah singkat</h2>
         <ol className="d-step">
-          <li><span>Baca <b>Panduan lengkap</b> dari awal. Isinya cara pasang sampai video pertama.</span></li>
-          <li><span>Pasang <b>Skill Faktoon</b> ke Claude Code sesuai panduan.</span></li>
-          <li><span>Salin <b>CLAUDE.md</b> (Instruksi project) ke folder kerjamu. Opsional, tapi bikin Claude lebih konsisten.</span></li>
-          <li><span>Mulai bikin video pakai <b>Prompt siap salin</b>.</span></li>
+          <li><span>Pilih gaya: <b>Kartun</b> (tokoh bergerak) atau <b>Ilustrasi</b> (menjelaskan satu benda).</span></li>
+          <li><span>Baca <b>Panduan</b> gaya itu dari awal.</span></li>
+          <li><span>Pasang <b>Skill</b>-nya ke Claude Code sesuai panduan. File skill jangan diekstrak.</span></li>
+          <li><span>Ketik topikmu di Claude, misalnya: bikin video tentang begadang.</span></li>
         </ol>
       </section>
       {!ctx.aktif && <p className="m-card m-muted">Ringkasan isi tiap file muncul setelah pembayaran dikonfirmasi.</p>}

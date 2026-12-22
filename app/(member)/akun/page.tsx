@@ -27,6 +27,7 @@ export default async function Unduhan({ searchParams }: { searchParams: Promise<
   return (
     <AkunShell href="/akun" ctx={ctx} judul="Unduhan" sub={aktif ? `Halo, ${ctx.nama}! Akses kamu aktif. Klik file untuk lihat detailnya.` : 'Akses belum aktif. Kalau sudah transfer, kabari kami via WhatsApp ya.'}>
       <section className="m-card" id="unduhan">
+        {aktif && <p style={{ marginBottom: 16, fontWeight: 600 }}>Pilih satu gaya, lalu unduh dua filenya: baca panduannya dulu, baru pasang skill-nya. Belum tahu mau yang mana? Mulai dari Kartun.</p>}
         {!aktif ? <p className="m-muted">Muncul setelah pembayaran dikonfirmasi.</p> : perSkill.length ? (
           <div className="m-form" style={{ gap: 26 }}>
             {perSkill.map((sk) => (
