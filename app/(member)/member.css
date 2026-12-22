@@ -377,3 +377,9 @@ section[id]{scroll-margin-top:16px}
 .f-top[open] summary{border-bottom:1px solid var(--ln)}
 .f-top .f-form{padding:20px 22px 24px;max-width:760px}
 .f-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));align-items:start}
+
+/* kolom terkunci sampai tombol Edit ditekan, dan gerakan halus */
+.m-kunci{border:0;padding:0;margin:0;min-width:0;display:grid;gap:12px}
+.m-kunci:disabled .m-in{background:#f6f5fa;color:var(--ink2,#3a2f5e);border-color:transparent;cursor:default;resize:none;opacity:1}
+.m-in{transition:background .2s,border-color .2s,box-shadow .2s}
+.m-bg .btn:disabled{opacity:.6;cursor:progress}

@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ambilProfil, sesi } from '../sb';
-import { hapusFile, simpanFile, simpanPesanan, tambahPesanan } from '../aksi';
-import { Aktifkan, Upload, GantiFile } from './Klien';
+import { simpanPesanan, tambahPesanan } from '../aksi';
+import { Aktifkan, Upload, GantiFile, DataFileForm, HapusFile } from './Klien';
 import { KelolaMetode } from './Metode';
 import { KelolaAddon, type Addon } from './Addon';
 import type { Metode } from '../metode';
@@ -179,25 +179,8 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
                   <details style={{ marginTop: 8 }}>
                     <summary className="m-muted" style={{ cursor: 'pointer', fontWeight: 600, color: 'var(--pri)' }}>Edit / hapus</summary>
                     <GantiFile id={f.id} pathLama={f.path} versi={f.versi ?? ''} />
-                    <form action={simpanFile} className="m-form" style={{ marginTop: 10 }}>
-                      <input type="hidden" name="id" value={f.id} />
-                      <label>Judul<input className="m-in" name="judul" defaultValue={f.judul} required /></label>
-                      <div className="m-grid">
-                        <label>Kategori<input className="m-in" name="kategori" list="kat" defaultValue={f.kategori} /></label>
-                        <label>Versi<input className="m-in" name="versi" defaultValue={f.versi ?? ''} /></label>
-                        <label>Urutan<input className="m-in" name="urutan" type="number" defaultValue={f.urutan} /></label>
-                      </div>
-                      <label>Catatan<input className="m-in" name="catatan" defaultValue={f.catatan ?? ''} /></label>
-                      <label>Deskripsi (tampil di detail pembeli)<textarea className="m-in" name="deskripsi" defaultValue={f.deskripsi ?? ''} /></label>
-                      <label>Isinya (satu poin per baris)<textarea className="m-in" name="isi" defaultValue={f.isi ?? ''} /></label>
-                      <label>Cara pakai (satu langkah per baris)<textarea className="m-in" name="cara" defaultValue={f.cara ?? ''} /></label>
-                      <button className="btn out sm">Simpan</button>
-                    </form>
-                    <form action={hapusFile} className="m-row" style={{ marginTop: 10 }}>
-                      <input type="hidden" name="id" value={f.id} />
-                      <label className="m-muted"><input type="checkbox" required /> Ya, hapus file ini dari member</label>
-                      <button className="btn sm" style={{ background: '#fdecea', color: '#b42318', borderColor: '#f3b8b0' }}>Hapus</button>
-                    </form>
+                    <DataFileForm f={f} />
+                    <HapusFile id={f.id} />
                   </details>
                 </li>
               ))}
