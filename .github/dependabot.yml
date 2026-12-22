@@ -1,0 +1,13 @@
+# GitHub otomatis membuka pull request saat ada versi baru (Next.js, React, Supabase, dll).
+# Vercel membuat pratinjau untuk tiap pull request; cek dulu, baru digabung.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      kecil:
+        update-types: [minor, patch]
