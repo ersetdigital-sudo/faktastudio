@@ -132,7 +132,7 @@ export default function Page() {
             <div className="h-head">
               <span className="h-kick">Tanpa skill edit video</span>
               <h1>Ketik satu topik, jadi <mark>video fakta siap upload.</mark></h1>
-              <p className="lead">Paket skill untuk Claude Code. Claude mencari sumbernya, menulis naskah, lalu membuat animasi, subtitle, dan cover. Kamu pilih gayanya, siapkan suara, dan cek hasilnya.</p>
+              <p className="lead"><span className="lead-panjang">Paket skill untuk Claude Code. Claude mencari sumbernya, menulis naskah, lalu membuat animasi, subtitle, dan cover. Kamu pilih gayanya, siapkan suara, dan cek hasilnya.</span><span className="lead-pendek">Claude yang riset, menulis naskah, dan membuat videonya. Kamu tinggal cek.</span></p>
             </div>
             <div className="h-media">
               <div className="dev ph ph-main">

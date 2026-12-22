@@ -466,3 +466,23 @@ a.tt-k:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}.tt-k>span
 .fk-oo{position:relative;display:inline-flex;align-items:center}
 .fk-oo .fk-dasi{left:50%;margin-left:-.135em;bottom:-.3em}
 @media (max-width:720px){.fk{font-size:26px}}
+
+/* hero HP: judul, video, tombol, semuanya kelihatan di layar pertama */
+.lead-pendek{display:none}
+@media (max-width:720px){
+ .hero-grid{grid-template-areas:"head" "media" "cta" "ticks";padding:16px 0 28px}
+ .hero h1{font-size:clamp(29px,8.4vw,36px);line-height:1.12;text-wrap:balance}
+ .h-kick{margin-bottom:8px}
+ .lead-panjang{display:none}.lead-pendek{display:inline}
+ .h-head .lead{margin:8px auto 0;max-width:32ch;text-wrap:balance}
+ .h-media{margin-top:14px;width:auto}
+ .h-media .dev.ph{width:auto;height:clamp(250px,42svh,400px);aspect-ratio:9/16;margin:0}
+ .h-cta{margin-top:14px;gap:4px}
+ .h-cta .btn{padding-block:13px}
+ .h-link{padding:8px}
+ .h-note{font-size:12px;line-height:1.45;max-width:38ch;margin-inline:auto}
+ .h-ticks{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);grid-template-columns:repeat(2,max-content)}
+}
+@media (max-width:380px){.h-ticks{grid-template-columns:repeat(2,max-content);gap:8px 12px;font-size:12.5px}}
+
+@media (max-width:720px){.h-media .snd{font-size:11px;padding:7px 11px;bottom:8px}}
