@@ -20,7 +20,7 @@ export default async function Panduan({ searchParams }: { searchParams: Promise<
         <h2>Langkah singkat</h2>
         <ol className="d-step">
           <li><span>Baca <b>Panduan lengkap</b> dari awal. Isinya cara pasang sampai video pertama.</span></li>
-          <li><span>Pasang <b>Skill Fakta Studio</b> ke Claude Code sesuai panduan.</span></li>
+          <li><span>Pasang <b>Skill Faktoon</b> ke Claude Code sesuai panduan.</span></li>
           <li><span>Salin <b>CLAUDE.md</b> (Instruksi project) ke folder kerjamu. Opsional, tapi bikin Claude lebih konsisten.</span></li>
           <li><span>Mulai bikin video pakai <b>Prompt siap salin</b>.</span></li>
         </ol>

@@ -102,6 +102,15 @@ export default function Interaktif() {
       cleanups.push(() => { o1.disconnect(); o2.disconnect(); o3.disconnect(); });
     }
 
+    // tombol kembali ke atas: muncul setelah lewat hero
+    const ka = document.querySelector('.ke-atas');
+    const awal = document.querySelector('.hero');
+    if (ka && awal && hasIO) {
+      const o = new IntersectionObserver(([e]) => ka.classList.toggle('on', !e.isIntersecting));
+      o.observe(awal);
+      cleanups.push(() => o.disconnect());
+    }
+
     return () => cleanups.forEach((f) => f());
   }, []);
   return null;

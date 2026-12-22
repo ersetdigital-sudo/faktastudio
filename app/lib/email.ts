@@ -3,7 +3,7 @@ import { SITE_URL, WA_TAMPIL, rupiah } from '../config';
 
 // Email transaksi lewat Resend (domain mail.faktastudio.com). Butuh env RESEND_API_KEY di Vercel
 // (nilainya sama dengan password SMTP Resend di Supabase). Tanpa key: dilewati, pesanan tetap jalan.
-const DARI = process.env.EMAIL_FROM || 'Fakta Studio <pesanan@mail.faktastudio.com>';
+const DARI = process.env.EMAIL_FROM || 'Faktoon <pesanan@mail.faktastudio.com>';
 export const EMAIL_ADMIN = process.env.NOTIF_EMAIL || 'admin@faktastudio.com';
 
 export type StatusEmail = 'ok' | 'tanpa-key' | 'gagal';
@@ -29,9 +29,9 @@ function bungkus(judul: string, isi: string) {
   return `<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(judul)}</title></head>
 <body style="margin:0;padding:0;background:#f7f6fb;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f6fb;"><tr><td align="center" style="padding:24px 12px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border:2px solid #1a1236;border-radius:20px;">
-<tr><td style="padding:22px 28px;border-bottom:2px solid #1a1236;"><a href="${SITE_URL}" style="text-decoration:none;color:#4b32a8;"><img src="${SITE_URL}/media/logo-email.png" width="179" height="42" alt="Fakta Studio" style="display:block;border:0;height:42px;width:179px;font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:800;color:#4b32a8;"></a></td></tr>
+<tr><td style="padding:22px 28px;border-bottom:2px solid #1a1236;"><a href="${SITE_URL}" style="text-decoration:none;color:#4b32a8;"><img src="${SITE_URL}/media/logo-email.png" width="179" height="42" alt="Faktoon" style="display:block;border:0;height:42px;width:179px;font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:800;color:#4b32a8;"></a></td></tr>
 <tr><td style="padding:28px;font-family:Arial,Helvetica,sans-serif;color:#1a1236;"><h1 style="margin:0 0 12px;font-size:22px;line-height:1.3;color:#1a1236;">${esc(judul)}</h1>${isi}</td></tr>
-<tr><td style="padding:16px 28px;background:#eff8d2;border-top:2px solid #1a1236;border-radius:0 0 18px 18px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#3a2f5e;">Email ini dikirim otomatis oleh Fakta Studio. Butuh bantuan? Hubungi WhatsApp ${esc(WA_TAMPIL)}.</td></tr>
+<tr><td style="padding:16px 28px;background:#eff8d2;border-top:2px solid #1a1236;border-radius:0 0 18px 18px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#3a2f5e;">Email ini dikirim otomatis oleh Faktoon. Butuh bantuan? Hubungi WhatsApp ${esc(WA_TAMPIL)}.</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -70,5 +70,5 @@ ${baris('Halaman masuk', `<a href="${SITE_URL}/masuk" style="color:#4b32a8;">${e
 </table>
 <p style="margin:16px 0 0;font-size:14px;line-height:1.6;color:#3a2f5e;">${password ? 'Demi keamanan, ganti password setelah masuk (menu Ganti password). ' : ''}Di member area kamu bisa unduh paket, panduan, dan update berikutnya.</p>
 ${tombol(`${SITE_URL}/masuk`, 'Masuk member')}`;
-  return bungkus('Akses Fakta Studio kamu sudah aktif', isi);
+  return bungkus('Akses Faktoon kamu sudah aktif', isi);
 }

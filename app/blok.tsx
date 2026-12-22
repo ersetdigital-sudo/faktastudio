@@ -1,27 +1,31 @@
 // Potongan tampilan yang dipakai di beberapa halaman (landing di beranda).
 import { BUY_URL, LYNK_URL, WA_URL, PRICE, PRICE_NORMAL, rupiah } from './config';
 import { faq } from './content';
+import { Fredoka } from 'next/font/google';
+
+const huruf = Fredoka({ subsets: ['latin'], weight: '700' });
 
 export const Check = () => <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor" /><path d="M5.6 10.4l2.9 2.8 5.9-6.2" fill="none" stroke="#fff" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 export const Arrow = () => <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+export const Wordmark = () => <span className={`fk ${huruf.className}`} role="img" aria-label="Faktoon">FAKT<span className="fk-oo"><i className="fk-mata" /><i className="fk-mata" /><i className="fk-dasi" /></span>N</span>;
 export const Mark = () => <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><defs><linearGradient id="fsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6a4fd0" /><stop offset="1" stopColor="#38228a" /></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#fsg)" /><path d="M16 13.2v13.6c0 .9 1 1.5 1.8 1l10.6-6.8c.7-.5.7-1.5 0-2l-10.6-6.8c-.8-.5-1.8.1-1.8 1z" fill="#fff" /><circle cx="31" cy="9" r="5" fill="#d6f36a" stroke="#fff" strokeWidth="2" /></svg>;
 
 const pack: string[] = [
-  'Skill Fakta Studio, sekali pasang dipakai terus',
-  '2 template siap pakai (Terang dan Gelap) plus 4 contoh episode lengkap dengan suara dan naskah',
-  'Video pendek dan video panjang YouTube, cover dan thumbnail ikut jadi',
-  'Panduan PDF dan prompt siap salin',
-  'Update gratis, termasuk template baru',
+  'Faktoon Ilustrasi: video tema Terang dan Gelap, plus video panjang YouTube',
+  'Faktoon Kartun: video bercerita dan mode presenter',
+  'Cover dan caption siap tempel untuk tiap video',
+  'Panduan PDF, prompt siap salin, dan contoh episode',
+  'Update gratis untuk pembeli',
 ];
 const lengkap: string[] = [
   'Sudut kamera berganti: close-up, dorong, potong ke dalam, dari atas, hentakan',
-  '5 ruangan x 5 palet warna, jadi latar tiap channel bisa beda',
+  '7 ruangan dan 12 palet warna, jadi tampilan tiap video bisa beda',
   'Langkah opsional: rapikan naskah di ChatGPT',
   'Cek otomatis komputermu sudah siap atau belum',
   'File lisensi font dan kode yang diadaptasi',
 ];
 const need: [string, string, string[]][] = [
-  ['Dibayar terpisah', 'bayar', ['Claude Code + langganan Claude berbayar', 'Akun ElevenLabs (pengisi suara AI) atau suara sendiri']],
+  ['Dibayar terpisah', 'bayar', ['Claude Code + langganan Claude berbayar', 'Suara: ElevenLabs atau rekaman sendiri. Faktoon Kartun juga bisa pakai API Key Google']],
   ['Gratis, dipandu Claude', 'gratis', ['Node.js 20+', 'Google Chrome', 'ffmpeg, pengolah video', 'Python dan faster-whisper, pembuat subtitle']],
   ['Opsional', 'ops', ['Akun Tripo, untuk cover 3D']],
 ];
@@ -33,11 +37,11 @@ export function Penawaran({ rv = '' }: { rv?: string }) {
     <div className={`offer${rv}`}>
       <div className="ocard">
         <div className="otags"><span className="tag-lime">Harga perkenalan</span><span className="tag-save">Hemat {rupiah(PRICE_NORMAL - PRICE)}</span></div>
-        <p className="oname">Fakta Studio V2, paket lengkap</p>
+        <p className="oname">Faktoon, dua skill dalam satu paket</p>
         <div className="obig" aria-label={`Harga perkenalan ${rupiah(PRICE)}, harga normal ${rupiah(PRICE_NORMAL)}`}><b>{rupiah(PRICE)}</b><s>{rupiah(PRICE_NORMAL)}</s></div>
-        <p className="ofine">Sekali bayar, tanpa langganan dari kami · update gratis</p>
+        <p className="ofine"><b>Bayar {rupiah(PRICE)} sekali saja.</b> Harga normal {rupiah(PRICE_NORMAL)}. Belum termasuk langganan Claude dan biaya suara.</p>
         <ul className="inc">{pack.map((x) => <li key={x}><Check />{x}</li>)}</ul>
-        <a className="btn lime xl" href={BUY_URL} rel="noopener">Beli sekarang <Arrow /></a>
+        <a className="btn lime xl" href={BUY_URL} rel="noopener">Beli paket, {rupiah(PRICE)} <Arrow /></a>
         {!LYNK_URL && <p className="ogar">Bayar via transfer atau e-wallet, data masuk member dikirim ke email setelah pembayaran dicek.</p>}
         <a className="olink" href={WA_URL} rel="noopener">Ada yang mau ditanyain dulu? Chat WhatsApp, dijawab langsung</a>
       </div>

@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronRight, House, Info, LogIn, MessageCircle, X, type LucideIcon } from 'lucide-react';
 import { NAV } from '../site';
-import { Mark } from '../blok';
+import { Wordmark } from '../blok';
 
 const IKON: Record<string, LucideIcon> = { '/': House, '/tentang': Info, '/kontak': MessageCircle };
 
@@ -43,7 +43,7 @@ export default function Header() {
     <header className="top s-top">
       <a className="s-skip" href="#isi">Langsung ke isi</a>
       <div className="wrap row">
-        <Link className="logo" href="/" aria-label="Fakta Studio, ke beranda"><Mark /><span className="wm"><b>fakta</b><i>studio</i></span></Link>
+        <Link className="logo" href="/" aria-label="Faktoon, ke beranda"><Wordmark /></Link>
         <nav className="nav" aria-label="Menu utama">
           {NAV.map(([h, l]) => <Link key={h} href={h} aria-current={aktif(h) ? 'page' : undefined}>{l}</Link>)}
         </nav>
@@ -59,7 +59,7 @@ export default function Header() {
         <div className="s-laci-bg" onClick={() => tutup()} />
         <div ref={laci} className="s-drawer" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="s-drawer-h">
-            <Link className="logo" href="/" aria-label="Fakta Studio, ke beranda" onClick={() => tutup(false)}><Mark /><span className="wm"><b>fakta</b><i>studio</i></span></Link>
+            <Link className="logo" href="/" aria-label="Faktoon, ke beranda" onClick={() => tutup(false)}><Wordmark /></Link>
             <button type="button" className="s-drawer-x" aria-label="Tutup menu" onClick={() => tutup()}><X size={20} strokeWidth={2.4} aria-hidden="true" /></button>
           </div>
           <p className="s-drawer-lbl">Menu</p>

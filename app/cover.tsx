@@ -5,14 +5,14 @@ type Cover = { pill: string; judul: [string, string]; sub: string; ilus?: string
 
 export const COVER: Record<string, Cover> = {
   'fakta-studio': {
-    pill: 'Skill', judul: ['Skill', 'Fakta Studio'],
+    pill: 'Skill', judul: ['Skill', 'Faktoon'],
     sub: 'Riset bersumber sampai video 9:16, cover, dan caption dalam satu skill.',
     ilus: '/media/cover-fakta-studio-ilus.webp',
   },
 };
 
 export function CoverSkill({ slug, nama }: { slug: string; nama: string }) {
-  const c = COVER[slug] ?? { pill: 'Skill', judul: ['Skill', nama] as [string, string], sub: 'Skill Claude Code dari Fakta Studio.' };
+  const c = COVER[slug] ?? { pill: 'Skill', judul: ['Skill', nama] as [string, string], sub: 'Skill Claude Code dari Faktoon.' };
   return (
     <div className="cv" role="img" aria-label={`Cover skill ${nama}`}>
       {c.ilus && <img className="cv-ilus" src={c.ilus} alt="" width={721} height={704} loading="lazy" />}

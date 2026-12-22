@@ -343,7 +343,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Q>
               <label>Nomor WA<input className="m-in" name="wa" inputMode="tel" placeholder="0856…" /></label>
               <label>Email<input className="m-in" name="email" type="email" required /></label>
               <div className="m-grid">
-                <label>Produk<input className="m-in" name="produk" defaultValue="Fakta Studio V2" /></label>
+                <label>Produk<input className="m-in" name="produk" defaultValue="Faktoon" /></label>
                 <label>Harga (Rp)<input className="m-in" name="harga" type="number" min={0} defaultValue={PRICE} /></label>
               </div>
               <label>Catatan<input className="m-in" name="catatan" placeholder="misal: transfer BCA a.n. …" /></label>

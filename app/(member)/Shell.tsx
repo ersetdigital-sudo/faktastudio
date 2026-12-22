@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Wordmark } from '../blok';
 import { keluar } from './aksi';
 import { LogOut, Menu as MenuIco, type LucideIcon } from 'lucide-react';
 
@@ -18,7 +19,7 @@ export function Shell({ menu, judul, sub, aksi, email, keluar: bisaKeluar = true
       <input type="checkbox" id="d-nav" className="d-tog" aria-hidden="true" />
       <label htmlFor="d-nav" className="d-scrim" aria-hidden="true" />
       <aside className="d-side">
-        <Link className="d-logo" href="/"><Mark /><span className="wm"><b>fakta</b><i>studio</i></span></Link>
+        <Link className="d-logo" href="/"><Wordmark /></Link>
         <nav className="d-nav" aria-label="Menu">
           {menu.map((m) => (
             <Link key={m.href} href={m.href} prefetch className={m.aktif ? 'on' : undefined} aria-current={m.aktif ? 'page' : undefined}><m.Icon {...IKON} aria-hidden />{m.label}</Link>

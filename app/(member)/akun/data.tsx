@@ -19,7 +19,7 @@ export async function muatAkun() {
   ]);
   const admin = profil?.role === 'admin';
   const pratinjau = admin && !orders?.length;
-  const daftar = pratinjau ? [{ id: 0, produk: 'Fakta Studio V2', harga: PRICE, status: 'lunas', created_at: new Date().toISOString(), paid_at: null }] : orders ?? [];
+  const daftar = pratinjau ? [{ id: 0, produk: 'Faktoon', harga: PRICE, status: 'lunas', created_at: new Date().toISOString(), paid_at: null }] : orders ?? [];
   const aktif = pratinjau || daftar.some((o) => o.status === 'lunas');
   const nama = pratinjau ? 'Pembeli Contoh' : profil?.nama || 'kak';
   return { s, user, admin, profil, daftar, aktif, pratinjau, nama };

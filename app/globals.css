@@ -388,3 +388,81 @@ a.tt-k:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}.tt-k>span
   .js .kmock.in .km-steps li:nth-child(6),.js .kmock.in .km-steps li:nth-child(6) svg{animation-delay:2.1s}
   .btn:active{transform:translateY(1px)!important;box-shadow:none!important}
 }
+
+/* galeri contoh video */
+.galeri{max-width:900px;margin-inline:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:22px 18px;align-items:flex-start}
+.galeri figure{margin:0;width:calc((100% - 36px)/3)}.galeri figure.lebar{width:100%;max-width:760px}.galeri figure.lebar .tplay{aspect-ratio:16/9}
+.galeri figcaption{margin-top:10px;font-weight:700;font-size:14px;line-height:1.4}
+.galeri figcaption b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--pri)}
+.galeri-teks{max-width:760px;margin:32px auto 0;font-size:14.5px;padding:0 22px}.galeri-teks>summary{cursor:pointer;font-weight:700;padding:16px 0}
+.galeri-teks[open]{padding-bottom:16px}.galeri-teks details{margin-top:10px;padding:0 16px}.galeri-teks details>summary{cursor:pointer;font-weight:700;padding:12px 0}
+.galeri-teks details p,.galeri-teks details ul{margin:0 0 12px}.galeri-teks details ul{padding-left:20px}
+@media (max-width:760px){.galeri{gap:18px 12px}.galeri figure{width:calc((100% - 12px)/2)}}
+
+/* dua skill dalam paket */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin-inline:auto}
+.duo h3{font:800 24px/1.2 var(--display);margin:0 0 8px}.duo ul{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px;font-weight:600;font-size:14.5px}
+.duo li{display:flex;gap:9px;align-items:flex-start}.duo svg{flex:none;color:var(--pri);margin-top:2px}.duo-ex{margin:0;color:var(--ink2);font-size:14px}
+@media (max-width:760px){.duo{grid-template-columns:1fr}}
+
+/* video cara kerja */
+.demo{display:grid;grid-template-columns:300px minmax(0,420px);gap:44px;justify-content:center;align-items:center}
+.demo .tplay{border-radius:22px}.demo-langkah{list-style:none;padding:0;margin:0;display:grid;gap:22px}
+.demo-langkah li{display:flex;gap:16px;align-items:flex-start}.demo-langkah li>span{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lime2);border:2px solid var(--ink);font:800 17px/1 var(--display)}
+.demo-langkah b{font:800 19px/1.3 var(--display)}.demo-langkah p{margin:4px 0 0;color:var(--ink2);font-size:15px}
+@media (max-width:760px){.demo{grid-template-columns:1fr;gap:28px}.demo .tplay{max-width:260px;margin-inline:auto}}
+
+/* perbaikan tampilan HP dan tablet */
+@media (max-width:720px){
+ .hero-grid{grid-template-columns:1fr;grid-template-areas:"head" "cta" "media" "ticks";text-align:center}
+ .h-head{text-align:center}
+ .h-media{margin-top:20px;width:min(72%,270px);justify-self:center}
+ .h-media .snd{font-size:13px;padding:10px 14px;bottom:10px}
+ .h-ticks{margin-top:20px;grid-template-columns:repeat(2,max-content);justify-content:center;gap:10px 18px;font-size:14px;text-align:left}
+ .h-link{display:inline-block;padding:10px 8px}
+}
+@media (max-width:380px){
+ .why{grid-template-columns:1fr}
+ .apa-facts{grid-template-columns:1fr}
+ .h-ticks{grid-template-columns:max-content}
+}
+@media (min-width:901px) and (max-width:1100px){.f2{right:-8%}}
+.tt-kontak>*{min-width:0}.tt-k b{overflow-wrap:anywhere}
+@media (max-width:420px){.tt-kontak{grid-template-columns:minmax(0,1fr)}.tt-k{padding:14px;gap:10px}.tt-k b{font-size:15px}}
+
+/* kembali ke atas */
+#hasil{scroll-margin-top:80px}
+.ke-atas{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:61;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--lime2);color:var(--ink);border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);font:800 22px/1 var(--display);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+.ke-atas.on{opacity:1;visibility:visible;transform:none}
+@media (max-width:720px){.ke-atas{bottom:calc(84px + env(safe-area-inset-bottom));right:14px;width:44px;height:44px}}
+
+/* logo Faktoon: huruf OO jadi mata, dengan dasi */
+.fk{position:relative;display:inline-flex;align-items:center;font-size:24px;line-height:1;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;padding-bottom:5px}
+.fk-mata{position:relative;width:.82em;height:.82em;border-radius:50%;background:#fff;border:.17em solid currentColor;margin:0 .01em}
+.fk-mata::after{content:"";position:absolute;width:.17em;height:.17em;border-radius:50%;background:currentColor;left:.16em;top:.13em}
+.fk-dasi{position:absolute;bottom:-.14em;left:calc(50% + .42em);width:.2em;height:.38em;background:#f7931e;clip-path:polygon(20% 0,80% 0,100% 70%,50% 100%,0 70%)}
+.foot .fk{font-size:24px}
+
+/* logo hidup: huruf berwarna, mata melirik dan berkedip, dasi goyang */
+.fk{font-size:28px;color:#4b32a8;text-shadow:0 2px 0 #d6f36a;transition:transform .25s}
+.foot .fk{font-size:28px}
+.fk-mata{width:.9em;height:.9em;border-color:#1a1236;border-width:.13em;box-shadow:0 0 0 .08em #d6f36a;text-shadow:none;margin:0 .05em;top:-.01em}
+.fk-mata::after{width:.3em;height:.3em;background:#1a1236;left:.17em;top:.17em;box-shadow:inset .08em .08em 0 -.015em #fff}
+.fk-dasi{width:.27em;height:.48em;bottom:-.24em;left:calc(50% + .5em);transform-origin:50% 0;z-index:1}
+@media (prefers-reduced-motion:no-preference){
+ .fk-mata{animation:fk-kedip 4.2s infinite}
+ .fk-mata::after{animation:fk-lirik 4.2s ease-in-out infinite}
+ .fk-dasi{animation:fk-goyang 2.6s ease-in-out infinite}
+ a:hover>.fk{transform:rotate(-3deg) scale(1.06)}
+ a:hover>.fk .fk-dasi{animation-duration:.5s}
+}
+@keyframes fk-kedip{0%,44%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+@keyframes fk-lirik{0%,18%{transform:translate(0,0)}26%,40%{transform:translate(-.09em,.02em)}58%,74%{transform:translate(.09em,.02em)}84%,100%{transform:translate(0,0)}}
+@keyframes fk-goyang{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@media (max-width:720px){.fk{font-size:24px}}
+
+/* dasi tepat di tengah kedua mata, font bulat */
+.fk{font-weight:700;letter-spacing:.01em;font-size:30px}.foot .fk{font-size:30px}
+.fk-oo{position:relative;display:inline-flex;align-items:center}
+.fk-oo .fk-dasi{left:50%;margin-left:-.135em;bottom:-.3em}
+@media (max-width:720px){.fk{font-size:26px}}

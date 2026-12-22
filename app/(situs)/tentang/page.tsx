@@ -5,14 +5,14 @@ import { orgLd, Ld, INSTAGRAM as IG, WA_TAMPIL_LOKAL } from '../../site';
 import { Arrow } from '../../blok';
 
 // Halaman Tentang kami. Header dan footer dari layout situs, gaya dari globals.css (.tt-*).
-const TITLE = 'Tentang Kami: Fakta Studio dari Sumedang, Jawa Barat';
-const DESC = 'Fakta Studio, brand dari Sumedang, Jawa Barat, membuat skill Claude Code berbahasa Indonesia untuk bikin video fakta unik bersumber, dari riset sampai caption.';
+const TITLE = 'Tentang Kami: Faktoon dari Sumedang, Jawa Barat';
+const DESC = 'Faktoon, brand dari Sumedang, Jawa Barat, membuat paket skill Claude Code berbahasa Indonesia untuk bikin video fakta bersumber, dari riset sampai caption.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESC,
   alternates: { canonical: '/tentang' },
-  openGraph: { type: 'website', locale: 'id_ID', siteName: 'Fakta Studio', title: TITLE, description: DESC, url: '/tentang', images: [{ url: '/media/og-hook.jpg', width: 1200, height: 630, alt: 'Tentang Fakta Studio' }] },
+  openGraph: { type: 'website', locale: 'id_ID', siteName: 'Faktoon', title: TITLE, description: DESC, url: '/tentang', images: [{ url: '/media/og-hook.jpg', width: 1200, height: 630, alt: 'Tentang Faktoon' }] },
   twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['/media/og-hook.jpg'] },
 };
 
@@ -43,7 +43,7 @@ export default function Tentang() {
             <nav className="tt-crumb" aria-label="Remah roti"><a href="/">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Tentang kami</span></nav>
             <span className="kick">Tentang kami</span>
             <h1>Kami bikin Claude jadi <mark>tim produksi video fakta</mark> kamu</h1>
-            <p className="lead">Fakta Studio adalah brand dari Sumedang, Jawa Barat, yang membuat skill Claude Code berbahasa Indonesia. Skill pertama kami membantu kreator bikin video fakta unik yang bersumber, dari riset sampai siap upload.</p>
+            <p className="lead">Faktoon adalah brand dari Sumedang, Jawa Barat, yang membuat skill Claude Code berbahasa Indonesia. Paket kami berisi dua skill, Faktoon Kartun dan Faktoon Ilustrasi, yang membantu kreator bikin video fakta bersumber dari riset sampai siap upload.</p>
             <ul className="tt-chips">
               <li><MapPin size={17} strokeWidth={2} aria-hidden />Sumedang, Jawa Barat</li>
               <li><Languages size={17} strokeWidth={2} aria-hidden />Bahasa Indonesia</li>
@@ -59,8 +59,8 @@ export default function Tentang() {
               <h2>Satu video fakta itu banyak banget tahapnya</h2>
             </div>
             <div className="tt-prose">
-              <p>Riset, menulis naskah, rekam suara, animasi, subtitle, cover, sampai caption untuk tiap platform. Kalau dikerjakan sendiri, idenya sering keburu basi sebelum videonya jadi.</p>
-              <p>Fakta Studio merangkum tahapan itu jadi <b>skill untuk Claude Code</b>. Kamu cukup ketik topik dan rekam suara, Claude yang mengerjakan sisanya, lalu kamu tinggal mengecek hasilnya sebelum upload.</p>
+              <p>Riset, menulis naskah, mengisi suara, animasi, subtitle, cover, sampai caption untuk tiap platform. Kalau dikerjakan sendiri, idenya sering keburu basi sebelum videonya jadi.</p>
+              <p>Faktoon merangkum tahapan itu jadi <b>dua skill untuk Claude Code</b>: satu untuk video yang menjelaskan, satu (Faktoon Kartun) untuk video kartun yang bercerita. Kamu cukup ketik topik dan siapkan suara, Claude yang mengerjakan sisanya, lalu kamu tinggal mengecek hasilnya sebelum upload.</p>
               <p>Gampangnya, skill itu buku resep plus perkakas. Begitu dipasang, Claude tahu persis cara bikin video fakta dengan gaya yang sama di setiap episode.</p>
             </div>
           </div>
@@ -68,7 +68,7 @@ export default function Tentang() {
 
         <section className="band tint">
           <div className="wrap">
-            <div className="head center"><span className="kick">Yang kami pegang</span><h2>Prinsip kerja Fakta Studio</h2></div>
+            <div className="head center"><span className="kick">Yang kami pegang</span><h2>Prinsip kerja Faktoon</h2></div>
             <div className="tt-nilai">
               {nilai.map(([I, t, d]) => (
                 <article className="wcard" key={t}>
@@ -95,7 +95,7 @@ export default function Tentang() {
           <div className="wrap">
             <div className="final">
               <div><h2>Siap bikin video fakta pertamamu?</h2><p>Lihat contoh hasil, isi paket, dan harganya di halaman utama.</p></div>
-              <div className="ctas"><a className="btn pri lg" href={BUY_URL} rel="noopener">Dapatkan Fakta Studio <Arrow /></a><a className="btn out lg" href="/#contoh">Lihat contoh</a></div>
+              <div className="ctas"><a className="btn pri lg" href={BUY_URL} rel="noopener">Beli paket <Arrow /></a><a className="btn out lg" href="/#contoh">Lihat contoh</a></div>
             </div>
           </div>
         </section>

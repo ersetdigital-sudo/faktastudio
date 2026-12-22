@@ -34,7 +34,7 @@ export async function tambahPesanan(f: FormData) {
   const { s } = await wajibAdmin();
   const { error } = await s.from('orders').insert({
     nama: teks(f, 'nama'), wa: teks(f, 'wa') || null, email: teks(f, 'email').toLowerCase(),
-    produk: teks(f, 'produk') || 'Fakta Studio V2', harga: Number(teks(f, 'harga')) || 0,
+    produk: teks(f, 'produk') || 'Faktoon', harga: Number(teks(f, 'harga')) || 0,
     status: 'menunggu', catatan: teks(f, 'catatan') || null,
   });
   if (error) throw new Error('Gagal simpan pesanan: ' + error.message);
@@ -68,7 +68,7 @@ export async function aktifkan(_: HasilAktif, f: FormData): Promise<HasilAktif> 
 
   const { error } = await s.from('orders').update({ status: 'lunas', paid_at: new Date().toISOString(), user_id: akun.user_id }).eq('id', o.id);
   if (error) return { pesan: 'Gagal update pesanan: ' + error.message };
-  const statusEmail = await kirimEmail(o.email, 'Akses Fakta Studio kamu sudah aktif', emailAktif(o, akun.baru ? password : undefined));
+  const statusEmail = await kirimEmail(o.email, 'Akses Faktoon kamu sudah aktif', emailAktif(o, akun.baru ? password : undefined));
   revalidatePath('/admin');
   return { statusEmail, pesan: akun.baru ? 'Akses aktif, akun baru dibuat.' : 'Akses aktif (akun sudah ada, password tidak berubah).', email: o.email, password: akun.baru ? password : undefined, wa: o.wa ?? undefined };
 }

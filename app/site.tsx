@@ -3,7 +3,7 @@
 import type { Metadata } from 'next';
 import { SITE_URL, WA_NUMBER, WA_URL, PRICE } from './config';
 
-export const BRAND = 'Fakta Studio';
+export const BRAND = 'Faktoon';
 export const KOTA = 'Sumedang';
 export const PROVINSI = 'Jawa Barat';
 export const INSTAGRAM = 'https://www.instagram.com/animasidarikode/';
@@ -19,7 +19,7 @@ export const NAV: [string, string][] = [
 export type Skill = { slug: string; href: string; nama: string; ringkas: string; untuk: string; harga: number; status: 'tersedia' | 'segera'; poster: string; video?: string };
 export const SKILLS: Skill[] = [
   {
-    slug: 'fakta-studio', href: '/', nama: 'Fakta Studio', status: 'tersedia', harga: PRICE,
+    slug: 'fakta-studio', href: '/', nama: 'Faktoon', status: 'tersedia', harga: PRICE,
     ringkas: 'Ketik topik, Claude riset bersumber, bikin naskah, animasi, subtitle, cover, dan caption sampai video fakta unik siap upload.',
     untuk: 'Video fakta 9:16 untuk Shorts, Reels, TikTok, plus video panjang YouTube',
     poster: '/media/cover-hook-oranye.webp', video: '/media/bawang-hemat.mp4',
@@ -27,7 +27,7 @@ export const SKILLS: Skill[] = [
 ];
 export const skillBySlug = (slug: string) => SKILLS.find((s) => s.slug === slug);
 
-// Halaman di sitemap. Landing Fakta Studio ada di beranda (/); skill berikutnya bisa punya halaman sendiri.
+// Halaman di sitemap. Landing Faktoon ada di beranda (/); skill berikutnya bisa punya halaman sendiri.
 export const HALAMAN: { path: string; prioritas: number }[] = [
   { path: '/', prioritas: 1 },
   { path: '/tentang', prioritas: 0.5 }, { path: '/kontak', prioritas: 0.5 },
@@ -49,7 +49,7 @@ export function meta({ title, description, path, image = '/media/og-hook.jpg', a
 export const ORG_ID = `${SITE_URL}/#organisasi`;
 export const orgLd = {
   '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: BRAND, url: `${SITE_URL}/`, logo: LOGO,
-  description: 'Fakta Studio membuat skill Claude Code untuk kreator konten Indonesia, dimulai dari skill untuk bikin video fakta unik yang bersumber.',
+  description: 'Faktoon membuat skill Claude Code untuk kreator konten Indonesia, dimulai dari skill untuk bikin video fakta unik yang bersumber.',
   address: { '@type': 'PostalAddress', addressLocality: KOTA, addressRegion: PROVINSI, addressCountry: 'ID' },
   sameAs: [INSTAGRAM, YOUTUBE],
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', telephone: `+${WA_NUMBER}`, url: WA_URL, availableLanguage: ['id'] }],

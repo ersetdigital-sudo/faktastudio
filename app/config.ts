@@ -11,8 +11,8 @@ export const PRICE_NORMAL = 299000; // harga normal (dicoret). WAJIB harga yang 
 export const rupiah = (n: number) => 'Rp' + n.toLocaleString('id-ID');
 
 // Pesan siap kirim di WhatsApp
-export const WA_TEXT_BELI = `Halo kak, saya mau beli Fakta Studio V2 (skill Claude Code + template video fakta 9:16) di harga perkenalan ${rupiah(PRICE)}. Cara bayarnya gimana ya?`;
-export const WA_TEXT = 'Halo kak, saya tertarik sama Fakta Studio V2 dan mau tanya dulu sebelum beli. Apa saja yang perlu saya siapkan supaya bisa langsung bikin video?';
+export const WA_TEXT_BELI = `Halo kak, saya mau beli Faktoon (dua skill Claude Code untuk video fakta 9:16) di harga perkenalan ${rupiah(PRICE)}. Cara bayarnya gimana ya?`;
+export const WA_TEXT = 'Halo kak, saya tertarik sama Faktoon dan mau tanya dulu sebelum beli. Apa saja yang perlu saya siapkan supaya bisa langsung bikin video?';
 
 // ------------------------------------------------------------
 // Di bawah ini tidak perlu diubah.
@@ -21,7 +21,7 @@ const wa = (t: string) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
 export const WA_URL = wa(WA_TEXT);
 export const BUY_URL = LYNK_URL || '/checkout';
 export const WA_BELI_URL = wa(WA_TEXT_BELI); // cadangan kalau metode bayar belum diisi
-export const PRODUK = 'Fakta Studio V2'; // nama produk di checkout & pesanan
+export const PRODUK = 'Paket Faktoon'; // nama produk di checkout & pesanan
 
 // Strip "Pratinjau" muncul sendiri selama ada isian contoh (link Lynk.id contoh atau nomor WA contoh).
 // Lynk.id kosong itu sah: tombol beli memakai halaman checkout.

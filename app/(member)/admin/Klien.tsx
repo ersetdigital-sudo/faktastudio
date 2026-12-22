@@ -9,7 +9,7 @@ import { KATEGORI } from '../kategori';
 export function Aktifkan({ id, perlu }: { id: number; perlu: boolean }) {
   const [hasil, act, jalan] = useActionState<HasilAktif, FormData>(aktifkan, null);
   if (hasil?.email) {
-    const pesan = `Halo kak, pembayaran Fakta Studio sudah kami terima 🙏\n\nMasuk member di ${SITE_URL}/masuk\nEmail: ${hasil.email}\n` +
+    const pesan = `Halo kak, pembayaran Faktoon sudah kami terima 🙏\n\nMasuk member di ${SITE_URL}/masuk\nEmail: ${hasil.email}\n` +
       (hasil.password ? `Password: ${hasil.password}\n\nPassword bisa diganti setelah masuk.` : `Password: pakai password akun kakak yang lama.`) +
       `\n\nDi sana kakak bisa unduh paket dan panduannya. Selamat berkarya!`;
     const wa = hasil.wa?.replace(/\D/g, '').replace(/^0/, '62');
@@ -65,7 +65,7 @@ export function Upload() {
         <label>Atau kategori baru<input className="m-in" name="kategori_baru" placeholder="opsional" /></label>
         <label>Versi<input className="m-in" name="versi" placeholder="V2.4" /></label>
       </div>
-      <label>Judul (kalau satu file; kosongkan = pakai nama file)<input className="m-in" name="judul" placeholder="misal: Skill Fakta Studio" /></label>
+      <label>Judul (kalau satu file; kosongkan = pakai nama file)<input className="m-in" name="judul" placeholder="misal: Skill Faktoon" /></label>
       <label>Catatan (opsional)<input className="m-in" name="catatan" placeholder="Apa yang baru di versi ini" /></label>
       <button className="btn pri">Unggah</button>
       {info && <span className="m-muted">{info}</span>}

@@ -7,14 +7,14 @@ import Crumb from '../Crumb';
 
 export const metadata: Metadata = meta({
   title: 'Kontak',
-  description: `Hubungi Fakta Studio lewat WhatsApp ${WA_TAMPIL_LOKAL} atau Instagram ${IG_HANDLE}. Tanya soal skill, pembelian, atau akses member. Berbasis di ${KOTA}, ${PROVINSI}.`,
+  description: `Hubungi Faktoon lewat WhatsApp ${WA_TAMPIL_LOKAL} atau Instagram ${IG_HANDLE}. Tanya soal skill, pembelian, atau akses member. Berbasis di ${KOTA}, ${PROVINSI}.`,
   path: '/kontak',
 });
 
 export default function Kontak() {
   return (
     <main id="isi">
-      <Ld data={{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Kontak Fakta Studio', about: { '@id': ORG_ID } }} />
+      <Ld data={{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Kontak Faktoon', about: { '@id': ORG_ID } }} />
       <section className="wrap s-hero">
         <Crumb items={[['Beranda', '/'], ['Kontak', '/kontak']]} />
         <h1>Kontak</h1>
