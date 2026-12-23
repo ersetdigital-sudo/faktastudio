@@ -50,7 +50,6 @@ const pilih: { id: string; nama: string; sub: string; judul: string; desc: strin
 ];
 type Kartu = { file: string; src: string; poster: string; judul: string; gaya: string; durasi: string; wide?: boolean };
 const galeri: Kartu[] = [
-  { file: 'lagu-nyangkut.mp4', src: '/media/lagu-nyangkut-hemat.mp4', poster: '/media/cover-lagu-nyangkut.webp', judul: 'Siapa yang muter lagu di kepala kamu?', gaya: 'Geng', durasi: '58 detik' },
   { file: 'begadang.mp4', src: '/media/begadang-hemat.mp4', poster: '/media/cover-begadang.webp', judul: 'Begadang bikin otak lemot?', gaya: 'Kartun', durasi: '70 detik' },
   { file: 'spons.mp4', src: '/media/spons.mp4', poster: '/media/cover-spons.webp', judul: 'Spons dimikrowave, lebih bersih?', gaya: 'Terang', durasi: '54 detik' },
   ...pilih.filter((p) => p.id !== 'gelap').flatMap((p) => p.eps.map(([judul, file, poster, durasi]) => ({ file, src: m(file), poster: m(poster), judul: judul.replace(' (tema Terang)', ''), gaya: p.nama, durasi, wide: p.wide }))),
@@ -131,30 +130,24 @@ export default function Page() {
         <section className="hero">
           <div className="wrap hero-grid">
             <div className="h-head">
-              <span className="h-kick">Tanpa skill edit video</span>
               <h1>Ketik satu topik, jadi <mark>video fakta siap upload.</mark></h1>
               <p className="lead"><span className="lead-panjang">Paket skill untuk Claude Code. Claude mencari sumbernya, menulis naskah, lalu membuat animasi, subtitle, dan cover. Kamu pilih gayanya, siapkan suara, dan cek hasilnya.</span><span className="lead-pendek">Claude yang riset, menulis naskah, dan membuat videonya. Kamu tinggal cek.</span></p>
             </div>
             <div className="h-media">
-              <div className="dev ph ph-main">
-                <video className="auto" src="/media/begadang-hemat.mp4" poster="/media/cover-begadang.webp" muted loop playsInline preload="metadata" aria-label="Contoh hasil: video kartun 70 detik soal begadang dan otak"></video>
-                <button className="snd" type="button">Nyalakan suara</button>
+              <p className="h-ketik"><span>bikin video kartun soal begadang</span><i aria-hidden="true"><Arrow /></i></p>
+              <div className="h-layar">
+                <img className="h-sisi kiri" src="/media/cover-spons.webp" alt="" width="270" height="480" />
+                <img className="h-sisi kanan" src="/media/cover-hook-oranye.webp" alt="" width="270" height="480" />
+                <div className="h-hp">
+                  <video className="auto" src="/media/begadang-hemat.mp4" poster="/media/cover-begadang.webp" muted loop playsInline preload="metadata" aria-label="Contoh hasil: video kartun 70 detik soal begadang dan otak"></video>
+                  <button className="snd" type="button">Nyalakan suara</button>
+                </div>
               </div>
-              <span className="h-float f1" aria-hidden="true"><Check />Riset bersumber</span>
-              <span className="h-float f2" aria-hidden="true"><Check />Subtitle per kata</span>
-              <span className="h-float f3" aria-hidden="true"><Check />Cover &amp; caption</span>
-              <span className="h-cap">Contoh asli · 70 detik</span>
             </div>
-            <ul className="h-ticks">
-              <li><Check />Riset bersumber</li>
-              <li><Check />Geng kartun sendiri</li>
-              <li><Check />Sekali bayar</li>
-              <li><Check />Update gratis</li>
-            </ul>
             <div className="h-cta">
-              <a className="btn pri lg" href="#hasil">Lihat cara kerjanya <Arrow /></a>
-              <a className="h-link" href="#contoh">Lihat contoh hasil ↓</a>
-              <p className="h-note">Sekali bayar, bukan langganan. Belum termasuk langganan Claude dan biaya suara, dibayar terpisah ke penyedianya.</p>
+              <a className="btn lime lg" href="#harga">Ambil Faktoon {rupiah(PRICE)}</a>
+              <a className="h-link" href="#contoh">Tonton contoh video</a>
+              <p className="h-note">Sekali bayar, update gratis. Belum termasuk langganan Claude dan biaya suara.</p>
             </div>
           </div>
         </section>
