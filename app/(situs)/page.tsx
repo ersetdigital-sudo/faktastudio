@@ -50,6 +50,7 @@ const pilih: { id: string; nama: string; sub: string; judul: string; desc: strin
 ];
 type Kartu = { file: string; src: string; poster: string; judul: string; gaya: string; durasi: string; wide?: boolean };
 const galeri: Kartu[] = [
+  { file: 'lagu-nyangkut.mp4', src: '/media/lagu-nyangkut-hemat.mp4', poster: '/media/cover-lagu-nyangkut.webp', judul: 'Siapa yang muter lagu di kepala kamu?', gaya: 'Geng', durasi: '58 detik' },
   { file: 'begadang.mp4', src: '/media/begadang-hemat.mp4', poster: '/media/cover-begadang.webp', judul: 'Begadang bikin otak lemot?', gaya: 'Kartun', durasi: '70 detik' },
   { file: 'spons.mp4', src: '/media/spons.mp4', poster: '/media/cover-spons.webp', judul: 'Spons dimikrowave, lebih bersih?', gaya: 'Terang', durasi: '54 detik' },
   ...pilih.filter((p) => p.id !== 'gelap').flatMap((p) => p.eps.map(([judul, file, poster, durasi]) => ({ file, src: m(file), poster: m(poster), judul: judul.replace(' (tema Terang)', ''), gaya: p.nama, durasi, wide: p.wide }))),
