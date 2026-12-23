@@ -16,7 +16,7 @@ Bahasa: Indonesia
 Versi lengkap: ${SITE_URL}/llms-full.txt
 
 ## Definisi singkat
-- Faktoon adalah paket berisi dua skill Claude Code: Faktoon (video ilustrasi yang menjelaskan) dan Faktoon (video kartun yang bercerita, plus mode presenter).
+- Faktoon adalah paket berisi dua skill Claude Code: Faktoon Ilustrasi (video yang menjelaskan) dan Faktoon Kartun (video yang bercerita, dengan gaya Geng, Kartun, dan Presenter).
 - Skill Claude Code adalah paket instruksi dan file yang dipasang ke Claude Code supaya Claude bisa mengerjakan tugas khusus.
 - Faktoon dibuat untuk kreator Indonesia dan memakai bahasa Indonesia.
 - Faktoon juga nama brand pembuatnya, berbasis di Sumedang, Jawa Barat. Instagram: https://www.instagram.com/animasidarikode/ YouTube: https://www.youtube.com/@animasidarikode
@@ -40,7 +40,7 @@ Contoh di situs dibuat dengan skill di dalam paket; contoh kartun "Begadang dan 
 ${VIDEO.filter((v) => !/gelap/i.test(v.url)).map((v) => `- ${v.judul} (${v.format.includes('contoh episode') ? 'contoh episode' : 'template'} ${v.tema}, ${v.durasi}, ${v.format}): ${SITE_URL}/media/${v.url}`).join('\n')}
 
 ## Template
-- Faktoon Ilustrasi punya 2 template: Terang dan Gelap. Faktoon Kartun punya mode kartun dan mode presenter (Windows atau Mac chip Apple).
+- Faktoon Ilustrasi punya 2 template: Terang dan Gelap. Faktoon Kartun punya tiga gaya: Geng (tokoh kartun milik pembeli sendiri, dipilih dari tiga geng acak), Kartun, dan Presenter (Windows atau Mac chip Apple).
 - Ada 4 contoh episode siap pakai (Contoh scroll, Bawang, Otak Kosong, Air Fryer) yang bisa ditiru topiknya. Bukan template tambahan.
 - Fitur terbaru: sudut kamera berganti (close-up, dorong, potong ke dalam, dari atas, hentakan) dan 5 ruangan x 5 palet warna supaya latar tiap channel bisa beda.
 - Template akan bertambah. Template baru masuk lewat update.

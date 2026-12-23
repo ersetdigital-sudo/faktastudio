@@ -12,13 +12,15 @@ export const Mark = () => <svg viewBox="0 0 40 40" width="38" height="38" aria-h
 
 const pack: string[] = [
   'Faktoon Ilustrasi: video tema Terang dan Gelap, plus video panjang YouTube',
-  'Faktoon Kartun: video bercerita dan mode presenter',
+  'Faktoon Kartun: gaya Geng (tokoh kartun punyamu sendiri), Kartun, dan Presenter',
   'Cover dan caption siap tempel untuk tiap video',
   'Panduan PDF, prompt siap salin, dan contoh episode',
   'Update gratis untuk pembeli',
 ];
 const lengkap: string[] = [
   'Sudut kamera berganti: close-up, dorong, potong ke dalam, dari atas, hentakan',
+  'Gaya Geng: pilih satu dari tiga geng acak, beri nama, lalu pakai di semua video',
+  'Tiga pilihan cover tiap video, dengan nama, warna, dan logo channel kamu',
   '7 ruangan dan 12 palet warna, jadi tampilan tiap video bisa beda',
   'Langkah opsional: rapikan naskah di ChatGPT',
   'Cek otomatis komputermu sudah siap atau belum',

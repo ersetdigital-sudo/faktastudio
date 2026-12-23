@@ -64,7 +64,7 @@ const masalah: [string, string, string, number][] = [
   ['*Subtitle* dipasang satu-satu', 'Habis bikin suara, masih harus pasang subtitle kata per kata biar pas sama suaranya.', 'Subtitle per kata disusun otomatis mengikuti suaranya.', 2],
   ['Harus jago *edit video*', 'Animasi dan editing butuh software dan skill yang belajarnya lama.', 'Animasi digambar otomatis. Kamu nggak perlu buka software edit.', 2],
   ['*Cover & caption* tiap platform', 'Video jadi pun belum selesai: masih harus bikin cover, thumbnail, dan caption untuk tiap platform.', 'Cover, thumbnail, dan teks postingan ikut jadi, dipisah per platform.', 3],
-  ['Tampilan *beda-beda* tiap episode', 'Karena dikerjain manual, gaya video sering berubah dan susah dijaga tetap sama.', 'Pilih gaya kartun atau ilustrasi, Claude yang menjaga tampilannya rapi. Revisi cukup lewat chat.', 3],
+  ['Tampilan *beda-beda* tiap episode', 'Karena dikerjain manual, gaya video sering berubah dan susah dijaga tetap sama.', 'Tokoh dan gayanya kamu pilih sekali, Claude yang menjaga tampilannya rapi. Revisi cukup lewat chat.', 3],
 ];
 const steps: [string, string, string][] = [
   ['Ketik topik', 'Sebut topik dan gayanya. Claude riset ke sumber asli, lalu kasih naskah.', '"bikin video kartun soal begadang"'],
@@ -104,7 +104,7 @@ const plats: [string, string][] = [['yt', 'YouTube Shorts'], ['ig', 'Instagram R
 const why: [string, string, string, string][] = [
   ['src', 'Fakta ada sumbernya', 'Tiap fakta dicek ke sumber asli.', 'Sumber: jurnal & situs resmi'],
   ['wand', 'Tanpa software edit', 'Animasi dan subtitle jadi otomatis.', 'Cukup ngobrol sama Claude'],
-  ['pal', 'Dua gaya video', 'Bercerita atau menjelaskan, pilih per topik.', 'Kartun atau ilustrasi'],
+  ['pal', 'Empat gaya video', 'Bercerita atau menjelaskan, pilih per topik.', 'Geng, Kartun, Presenter, Ilustrasi'],
   ['chat', 'Revisi lewat chat', 'Bilang aja, bagian itu yang diubah.', '"judulnya ganti kuning ya"'],
   ['share', 'Satu topik, 4 platform', 'Shorts, Reels, TikTok, YouTube.', 'Cover & teks postingan ikut'],
   ['tag', 'Sekali bayar, update gratis', 'Tanpa langganan bulanan dari kami.', 'Update gratis untuk pembeli'],
@@ -147,7 +147,7 @@ export default function Page() {
             </div>
             <ul className="h-ticks">
               <li><Check />Riset bersumber</li>
-              <li><Check />Gaya kartun dan ilustrasi</li>
+              <li><Check />Geng kartun sendiri</li>
               <li><Check />Sekali bayar</li>
               <li><Check />Update gratis</li>
             </ul>
@@ -168,8 +168,8 @@ export default function Page() {
             </div>
             <div className="duo rv">
               {([
-                ['Faktoon Kartun', 'Video yang bercerita', 'Tokoh kartun bergerak dalam adegan sesuai topik. Ada juga mode presenter di dalam ruangan.',
-                  ['Cocok: kebiasaan, kesehatan, cerita sehari-hari', 'Kartun sampai 3 menit, presenter di bawah 1 menit', 'Suara: Google AI, ElevenLabs, atau rekaman (presenter: ElevenLabs)'], 'begadang bikin otak lemot'],
+                ['Faktoon Kartun', 'Video yang bercerita', 'Tokoh kartun bergerak dalam adegan sesuai topik. Baru: gaya Geng, dengan tokoh kartun punyamu sendiri.',
+                  ['Tiga gaya: Geng, Kartun, dan Presenter', 'Cocok: kebiasaan, kesehatan, cerita sehari-hari', 'Geng dan Kartun sampai 3 menit, Presenter di bawah 1 menit', 'Suara: Google AI, ElevenLabs, atau rekaman (presenter: ElevenLabs)'], 'begadang bikin otak lemot'],
                 ['Faktoon Ilustrasi', 'Video yang menjelaskan', 'Satu benda jadi bintang di latar ruangan, datanya muncul di kartu. Ada tema Terang dan Gelap.',
                   ['Cocok: benda rumah tangga, psikologi, sains ringan', 'Di bawah 1 menit, plus video panjang YouTube 16:9', 'Suara: ElevenLabs atau rekaman'], 'kenapa motong bawang bikin nangis'],
               ] as [string, string, string, string[], string][]).map(([n, j, d, poin, contoh]) => (
@@ -260,7 +260,7 @@ export default function Page() {
             <div className="kenal-l rv">
               <span className="kick">Solusinya</span>
               <h2>Paket Faktoon: <mark>tim produksi video fakta</mark> di dalam Claude</h2>
-              <p className="kenal-def">Isinya <b>dua skill untuk Claude Code</b>, Faktoon Kartun dan Faktoon Ilustrasi. Gampangnya, skill itu buku resep plus perkakas: Claude jadi tahu persis cara bikin video fakta, dari riset sampai siap upload.</p>
+              <p className="kenal-def">Isinya <b>dua skill untuk Claude Code</b>, Faktoon Kartun (termasuk gaya Geng) dan Faktoon Ilustrasi. Gampangnya, skill itu buku resep plus perkakas: Claude jadi tahu persis cara bikin video fakta, dari riset sampai siap upload.</p>
               <ul className="kenal-pts">
                 <li><span className="kp-ico" aria-hidden="true"><Ico n="chat" /></span><div><b>Kamu ngobrol, Claude ngerjain</b><span>Ketik topik pakai bahasa sehari-hari. Nggak perlu ngoding, nggak perlu buka software edit.</span></div></li>
                 <li><span className="kp-ico" aria-hidden="true"><Ico n="src" /></span><div><b>Faktanya ada sumbernya</b><span>Tiap fakta dicek ke sumber asli. Yang belum pasti ditandai.</span></div></li>
@@ -278,7 +278,7 @@ export default function Page() {
               <div className="km-body">
                 <p className="km-you"><span>Kamu</span>bikin video short soal kenapa motong bawang bikin nangis</p>
                 <ol className="km-steps">
-                  {[['Riset ke sumber asli', 'jurnal & situs resmi'], ['Naskah siap', 'tinggal jadiin suara'], ['Subtitle per kata', 'pas sama suaramu'], ['Animasi video 9:16', 'kartun atau ilustrasi'], ['Cover & thumbnail', 'ikut tema'], ['Teks postingan', 'per platform']].map(([t, d]) => (
+                  {[['Riset ke sumber asli', 'jurnal & situs resmi'], ['Naskah siap', 'tinggal jadiin suara'], ['Subtitle per kata', 'pas sama suaramu'], ['Animasi video 9:16', 'geng, kartun, atau ilustrasi'], ['Cover & thumbnail', 'ikut tema'], ['Teks postingan', 'per platform']].map(([t, d]) => (
                     <li key={t}><Check /><b>{t}</b><small>{d}</small></li>
                   ))}
                 </ol>

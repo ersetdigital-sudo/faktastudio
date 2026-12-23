@@ -8,7 +8,7 @@ export function GET() {
   const body = `${ringkas()}
 ## Isi paket
 - Dua skill untuk Claude Code: Faktoon Kartun dan Faktoon Ilustrasi.
-- Faktoon: template Terang dan Gelap. Faktoon: mode kartun dan mode presenter.
+- Faktoon Ilustrasi: template Terang dan Gelap. Faktoon Kartun: gaya Geng, Kartun, dan Presenter.
 - 4 contoh episode siap pakai (Contoh scroll, Bawang, Otak Kosong, Air Fryer), lengkap dengan suara dan naskah; bisa ditiru topiknya.
 - Sudut kamera berganti (close-up, dorong, potong ke dalam, dari atas, hentakan).
 - 5 ruangan x 5 palet warna, jadi latar tiap channel bisa beda.
@@ -32,7 +32,7 @@ export function GET() {
 - YouTube: video panjang, thumbnail, file subtitle, judul, dan deskripsi.
 
 ## Bukti yang bisa dicek sendiri
-- Contoh video bisa diputar di halaman utama (bagian Galeri): 1 video kartun Faktoon, 4 video pendek ilustrasi tema Terang, dan 1 video panjang YouTube. Isi contoh Faktoon dijabarkan di bawah.
+- Contoh video bisa diputar di halaman utama (bagian Galeri): 1 video gaya Geng, 1 video kartun Faktoon, 4 video pendek ilustrasi tema Terang, dan 1 video panjang YouTube. Isi contoh Faktoon dijabarkan di bawah.
 - Tiap video menulis sumber faktanya di layar (nama peneliti, jurnal, tahun), jadi bisa dicek ulang ke sumber aslinya.
 - Contoh caption YouTube Shorts dari episode bawang: "Kenapa Motong Bawang Bikin Nangis, Tapi Bawang Putih Nggak? #shorts".
 - Isi paket: skill Faktoon Kartun dan Faktoon Ilustrasi, panduan lengkap PDF, PDF prompt siap salin, instruksi project, contoh video, dan file lisensi.

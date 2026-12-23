@@ -5,7 +5,7 @@ export const SITE_URL = 'https://faktastudio.com'; // domain final (tanpa garis 
 // Link Lynk.id. Kosongkan ('') selama belum dipakai: tombol beli lalu membuka halaman checkout sendiri (/checkout).
 export const LYNK_URL: string = '';
 export const WA_NUMBER: string = '6285603324143'; // nomor WhatsApp format 62..., tanpa + dan spasi
-export const PRICE = 99000; // harga perkenalan
+export const PRICE = 79000; // harga perkenalan
 export const PRICE_NORMAL = 299000; // harga normal (dicoret). WAJIB harga yang memang akan berlaku.
 
 export const rupiah = (n: number) => 'Rp' + n.toLocaleString('id-ID');

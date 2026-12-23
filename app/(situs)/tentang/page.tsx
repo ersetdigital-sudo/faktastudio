@@ -60,7 +60,7 @@ export default function Tentang() {
             </div>
             <div className="tt-prose">
               <p>Riset, menulis naskah, mengisi suara, animasi, subtitle, cover, sampai caption untuk tiap platform. Kalau dikerjakan sendiri, idenya sering keburu basi sebelum videonya jadi.</p>
-              <p>Faktoon merangkum tahapan itu jadi <b>dua skill untuk Claude Code</b>: satu untuk video yang menjelaskan, satu (Faktoon Kartun) untuk video kartun yang bercerita. Kamu cukup ketik topik dan siapkan suara, Claude yang mengerjakan sisanya, lalu kamu tinggal mengecek hasilnya sebelum upload.</p>
+              <p>Faktoon merangkum tahapan itu jadi <b>dua skill untuk Claude Code</b>: satu untuk video yang menjelaskan, satu (Faktoon Kartun) untuk video kartun yang bercerita, termasuk gaya Geng dengan tokoh kartun milikmu sendiri. Kamu cukup ketik topik dan siapkan suara, Claude yang mengerjakan sisanya, lalu kamu tinggal mengecek hasilnya sebelum upload.</p>
               <p>Gampangnya, skill itu buku resep plus perkakas. Begitu dipasang, Claude tahu persis cara bikin video fakta dengan gaya yang sama di setiap episode.</p>
             </div>
           </div>
