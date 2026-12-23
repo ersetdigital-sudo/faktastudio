@@ -25,9 +25,8 @@ const need: [string, string, string[]][] = [
   ['Opsional', 'ops', ['Akun Tripo, untuk cover 3D']],
 ];
 
-// Harga di kiri, isi paket yang sebenarnya di kanan, rincian syarat di bawah.
+// Satu kartu harga di tengah, rincian syarat di bawah.
 export function Penawaran({ rv = '' }: { rv?: string }) {
-  const foto = (src: string, w = 270, h = 480, alt = '') => <img src={`/media/${src}`} alt={alt} width={w} height={h} loading="lazy" decoding="async" />;
   return (
     <>
       <div className={`hg${rv}`}>
@@ -37,18 +36,13 @@ export function Penawaran({ rv = '' }: { rv?: string }) {
           <p className="hg-sub">Harga perkenalan. Kamu hemat {rupiah(PRICE_NORMAL - PRICE)}.</p>
           <a className="btn nyala hg-beli" href={BUY_URL} rel="noopener">Beli sekarang <Arrow /></a>
           <ul className="hg-janji">
-            <li><Check />Sekali bayar, bukan langganan</li>
-            <li><Check />Update berikutnya gratis</li>
-            <li><Check />Bisa tanya langsung lewat WhatsApp</li>
+            <li><Check /><span><b>Faktoon Kartun:</b> gaya Geng, Kartun, dan Presenter</span></li>
+            <li><Check /><span><b>Faktoon Ilustrasi:</b> tema Terang, Gelap, dan video panjang</span></li>
+            <li><Check /><span><b>Dua panduan PDF</b> dari pasang sampai upload</span></li>
+            <li><Check /><span><b>Update berikutnya gratis</b>, tanpa langganan dari kami</span></li>
           </ul>
           <p className="hg-ket"><b>Belum termasuk:</b> langganan Claude berbayar dan biaya suara.{!LYNK_URL && ' Bayar via transfer atau e-wallet, data masuk member dikirim ke email setelah pembayaran dicek.'}</p>
           <a className="hg-wa" href={WA_URL} rel="noopener">Tanya dulu lewat WhatsApp</a>
-        </div>
-        <div className="hg-isi" role="group" aria-label="Isi paket">
-          <article className="hg-geng"><div>{foto('geng-2.webp', 648, 420, 'Tokoh kartun gaya Geng')}</div><h3>Faktoon Kartun</h3><p>Geng, Kartun, dan Presenter</p></article>
-          <article className="hg-ilus"><div>{foto('cover-otak-kosong.webp')}{foto('cover-air-fryer.webp')}</div><h3>Faktoon Ilustrasi</h3><p>Terang, Gelap, dan video panjang</p></article>
-          <article className="hg-pdf"><div>{foto('panduan-1.webp', 360, 509, 'Sampul panduan Faktoon Kartun')}{foto('panduan-2.webp', 360, 509, 'Sampul panduan Faktoon Ilustrasi')}</div><h3>Dua panduan PDF</h3><p>Dari pasang sampai upload</p></article>
-          <article className="hg-cap"><div><p>Kenapa Motong Bawang Bikin Nangis, Tapi Bawang Putih Nggak?</p><span>#shorts</span></div><h3>Cover dan caption</h3><p>Ikut jadi di tiap video</p></article>
         </div>
       </div>
       <div className={`hg-rinci${rv}`}>
