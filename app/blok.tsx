@@ -10,13 +10,6 @@ export const Arrow = () => <svg viewBox="0 0 16 16" width="15" height="15" aria-
 export const Wordmark = () => <span className={`fk ${huruf.className}`} role="img" aria-label="Faktoon">FAKT<span className="fk-oo"><i className="fk-mata" /><i className="fk-mata" /><i className="fk-dasi" /></span>N</span>;
 export const Mark = () => <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><defs><linearGradient id="fsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6a4fd0" /><stop offset="1" stopColor="#38228a" /></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#fsg)" /><path d="M16 13.2v13.6c0 .9 1 1.5 1.8 1l10.6-6.8c.7-.5.7-1.5 0-2l-10.6-6.8c-.8-.5-1.8.1-1.8 1z" fill="#fff" /><circle cx="31" cy="9" r="5" fill="#d6f36a" stroke="#fff" strokeWidth="2" /></svg>;
 
-const pack: [string, string][] = [
-  ['Faktoon Kartun', 'Gaya Geng dengan tokoh kartun punyamu sendiri, Kartun, dan Presenter'],
-  ['Faktoon Ilustrasi', 'Tema Terang dan Gelap, plus video panjang YouTube'],
-  ['Cover dan caption', 'Siap tempel untuk tiap video'],
-  ['Panduan PDF', 'Dari pemasangan sampai video pertama, lengkap dengan contoh prompt'],
-  ['Update gratis', 'Versi baru tinggal diunduh di member area'],
-];
 const lengkap: string[] = [
   'Sudut kamera berganti: close-up, dorong, potong ke dalam, dari atas, hentakan',
   'Gaya Geng: pilih satu dari tiga geng acak, beri nama, lalu pakai di semua video',
@@ -32,33 +25,42 @@ const need: [string, string, string[]][] = [
   ['Opsional', 'ops', ['Akun Tripo, untuk cover 3D']],
 ];
 
-// Kartu harga + daftar yang perlu disiapkan.
+// Harga di kiri, isi paket yang sebenarnya di kanan, rincian syarat di bawah.
 export function Penawaran({ rv = '' }: { rv?: string }) {
+  const foto = (src: string, w = 270, h = 480, alt = '') => <img src={`/media/${src}`} alt={alt} width={w} height={h} loading="lazy" decoding="async" />;
   return (
     <>
       <div className={`hg${rv}`}>
         <div className="hg-bayar">
-          <p className="hg-tag">Harga perkenalan, hemat {rupiah(PRICE_NORMAL - PRICE)}</p>
-          <p className="hg-angka"><s aria-label={`Harga normal ${rupiah(PRICE_NORMAL)}`}>{rupiah(PRICE_NORMAL)}</s><b>{rupiah(PRICE)}</b><span>sekali bayar</span></p>
-          <a className="btn hg-beli" href={BUY_URL} rel="noopener">Beli paket Faktoon <Arrow /></a>
-          {!LYNK_URL && <p className="hg-ket">Bayar via transfer atau e-wallet. Data masuk member dikirim ke email setelah pembayaran dicek.</p>}
+          <p className="hg-nama">Paket Faktoon</p>
+          <p className="hg-angka"><b>{rupiah(PRICE)}</b><s aria-label={`Harga normal ${rupiah(PRICE_NORMAL)}`}>{rupiah(PRICE_NORMAL)}</s></p>
+          <p className="hg-sub">Harga perkenalan. Kamu hemat {rupiah(PRICE_NORMAL - PRICE)}.</p>
+          <a className="btn nyala hg-beli" href={BUY_URL} rel="noopener">Beli sekarang <Arrow /></a>
+          <ul className="hg-janji">
+            <li><Check />Sekali bayar, bukan langganan</li>
+            <li><Check />Update berikutnya gratis</li>
+            <li><Check />Bisa tanya langsung lewat WhatsApp</li>
+          </ul>
+          <p className="hg-ket"><b>Belum termasuk:</b> langganan Claude berbayar dan biaya suara.{!LYNK_URL && ' Bayar via transfer atau e-wallet, data masuk member dikirim ke email setelah pembayaran dicek.'}</p>
           <a className="hg-wa" href={WA_URL} rel="noopener">Tanya dulu lewat WhatsApp</a>
         </div>
-        <div className="hg-dapat">
-          <h3>Yang kamu dapat</h3>
-          <ul>{pack.map(([t, d]) => <li key={t}><Check /><div><b>{t}</b><span>{d}</span></div></li>)}</ul>
-          <details>
-            <summary>Lihat isi lengkap paket</summary>
-            <ul>{lengkap.map((x) => <li key={x}>{x}</li>)}</ul>
-          </details>
+        <div className="hg-isi" role="group" aria-label="Isi paket">
+          <article className="hg-geng"><div>{foto('geng-2.webp', 648, 420, 'Tokoh kartun gaya Geng')}</div><h3>Faktoon Kartun</h3><p>Geng, Kartun, dan Presenter</p></article>
+          <article className="hg-ilus"><div>{foto('cover-otak-kosong.webp')}{foto('cover-air-fryer.webp')}</div><h3>Faktoon Ilustrasi</h3><p>Terang, Gelap, dan video panjang</p></article>
+          <article className="hg-pdf"><div>{foto('panduan-1.webp', 360, 509, 'Sampul panduan Faktoon Kartun')}{foto('panduan-2.webp', 360, 509, 'Sampul panduan Faktoon Ilustrasi')}</div><h3>Dua panduan PDF</h3><p>Dari pasang sampai upload</p></article>
+          <article className="hg-cap"><div><p>Kenapa Motong Bawang Bikin Nangis, Tapi Bawang Putih Nggak?</p><span>#shorts</span></div><h3>Cover dan caption</h3><p>Ikut jadi di tiap video</p></article>
         </div>
       </div>
-      <div className={`siap${rv}`}>
-        <div className="siap-h"><h3>Yang perlu kamu siapkan</h3><p>Belum termasuk di harga paket. Claude bantu cek komputermu sampai siap.</p></div>
-        {need.map(([g, k, items]) => (
-          <div className={k} key={g}><h4>{g}</h4><ul>{items.map((n) => <li key={n}>{n}</li>)}</ul></div>
-        ))}
-        <p className="siap-ket">Paket gratis ElevenLabs tidak boleh untuk konten komersial. Model Tripo tidak ikut paket.</p>
+      <div className={`hg-rinci${rv}`}>
+        <details>
+          <summary>Yang perlu kamu siapkan</summary>
+          <div className="siap">{need.map(([g, k, items]) => <div className={k} key={g}><h4>{g}</h4><ul>{items.map((n) => <li key={n}>{n}</li>)}</ul></div>)}</div>
+          <p>Claude bantu cek komputermu sampai siap. Paket gratis ElevenLabs tidak boleh untuk konten komersial. Model Tripo tidak ikut paket.</p>
+        </details>
+        <details>
+          <summary>Fitur lengkap di dalam paket</summary>
+          <ul>{lengkap.map((x) => <li key={x}>{x}</li>)}</ul>
+        </details>
       </div>
     </>
   );

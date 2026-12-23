@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import { SITE_URL, BUY_URL, WA_URL, PRICE, SHOW_PREVIEW_NOTE, rupiah } from '../config';
 import { TITLE, DESC, DEF, faq } from '../content';
 import Interaktif from '../Interaktif';
+import Tahap from './Tahap';
 import { Check, Arrow, Penawaran, DaftarFaq } from '../blok';
 import { meta, Ld, ORG_ID, orgLd, webLd, DIPERBARUI } from '../site';
 import { VIDEO, isiVideo } from '../video';
-import { BadgeCheck, Clapperboard, Image as ImageIcon, PenLine, type LucideIcon } from 'lucide-react';
+import { Clapperboard, FileAudio, FileText, FileVideo, GraduationCap, Image as ImageIcon, Store, Users, X, type LucideIcon } from 'lucide-react';
 
 const og = `${SITE_URL}/media/og-hook.jpg`;
 const vid = (name: string, description: string, file: string, poster: string, duration: string, transcript: string) => ({
@@ -66,38 +67,11 @@ const skill: [string, string, string, [string, string][], [string, string][]][] 
     [['/media/cover-otak-kosong.webp', 'Cover video Kenapa otak bisa tiba-tiba kosong'], ['/media/cover-hook-oranye.webp', 'Cover video Kenapa motong bawang bikin nangis'], ['/media/cover-air-fryer.webp', 'Cover video Jangan rebus sabun di air fryer']],
     [['Gaya', 'Terang dan Gelap'], ['Topik', 'Benda rumah tangga, psikologi, sains ringan'], ['Panjang', 'Di bawah 1 menit, plus video panjang YouTube 16:9'], ['Suara', 'ElevenLabs atau rekaman']]],
 ];
-// tahap produksi: [tahap, kalau sendiri, pakai Faktoon]
-const tahap: [string, string, string][] = [
-  ['Riset', 'Cari ke sana-sini, masih ragu faktanya benar', 'Dicek ke sumber asli, yang belum pasti ditandai'],
-  ['Naskah', 'Faktanya ada, susah dirangkai jadi cerita', 'Naskah jadi, tinggal diisi suara'],
-  ['Subtitle', 'Dipasang manual kata per kata', 'Muncul otomatis mengikuti suara'],
-  ['Animasi', 'Harus belajar software edit dulu', 'Digambar otomatis, revisi lewat chat'],
-  ['Cover dan caption', 'Dibuat ulang untuk tiap platform', 'Jadi sekalian, dipisah per platform'],
-  ['Gaya visual', 'Berubah-ubah tiap episode', 'Tokoh dan gaya dipilih sekali, tampilannya konsisten'],
-];
-const steps: [string, string, string][] = [
-  ['Ketik topik', 'Sebut topik dan gayanya. Claude riset ke sumber asli, lalu kasih naskah.', '"bikin video kartun soal begadang"'],
-  ['Siapkan suara', 'ElevenLabs atau suaramu sendiri. Di Faktoon Kartun bisa juga suara Google AI. Subtitle, animasi, dan cover disusun otomatis.', '"ini mp3-nya, lanjut"'],
-  ['Cek, lalu upload', 'Lihat dulu hasilnya sebelum dijadikan video final. Ada yang kurang? Bilang aja lewat chat. Hasil akhirnya langsung dipisah per platform.', '"oke, jadiin video final terus siapin buat upload"'],
-];
-const gets: [LucideIcon, string, string][] = [
-  [Clapperboard, 'Video siap upload', 'Video 9:16 di bawah 1 menit, atau video panjang YouTube yang dibagi per bagian.'],
-  [ImageIcon, 'Cover & thumbnail', 'Sampul tiap video pendek dan thumbnail YouTube, warnanya ikut tema.'],
-  [PenLine, 'Teks postingan', 'Judul, caption, hashtag, dan sumber untuk Shorts, Reels, TikTok, dan YouTube.'],
-  [BadgeCheck, 'Fakta ada sumbernya', 'Tiap fakta dicek ke sumber asli. Yang belum pasti ditandai, jadi kamu tahu mana yang perlu dicek ulang.'],
-];
-const who: [string, string, string][] = [
-  ['Kreator edukasi', 'Ide banyak, tapi satu video bisa makan seharian.', 'Claude yang riset dan produksi, kamu fokus ke topik dan suara.'],
-  ['Guru dan dosen', 'Mau materi jadi video pendek tanpa belajar software edit.', 'Cukup ngobrol pakai bahasa sehari-hari, faktanya bersumber.'],
-  ['UMKM dan brand', 'Butuh konten edukasi rutin tanpa bayar editor tiap episode.', 'Bikin seri fakta seputar bidangmu dengan gaya yang konsisten.'],
-  ['Agensi dan admin sosmed', 'Harus kirim banyak konten ke klien dalam format tiga platform.', 'Satu topik langsung jadi paket posting lengkap per platform.'],
-];
-const compare: [string, string, string][] = [
-  ['Riset', 'Cari sendiri, sering lupa catat sumber', 'Dicek ke sumber asli, ditulis di caption'],
-  ['Animasi', 'Belajar software edit atau bayar editor', 'Digambar dari kode, gaya sama tiap episode'],
-  ['Subtitle', 'Ketik dan sinkronkan manual', 'Muncul otomatis kata per kata, termasuk file subtitle untuk YouTube'],
-  ['Revisi', 'Edit ulang, export dari awal', 'Cukup bilang lewat chat, yang diubah bagian itu saja'],
-  ['Posting', 'Siapkan cover dan caption satu per satu', 'Satu folder per video, isi per platform'],
+const who: [LucideIcon, string, string][] = [
+  [Clapperboard, 'Kreator edukasi', 'Ide banyak, waktu produksi sedikit. Kamu fokus ke topik dan suara.'],
+  [GraduationCap, 'Guru dan dosen', 'Materi pelajaran jadi video pendek, tanpa belajar software edit.'],
+  [Store, 'UMKM dan brand', 'Konten edukasi rutin seputar bidangmu, gayanya konsisten.'],
+  [Users, 'Agensi dan admin sosmed', 'Satu topik langsung jadi paket posting untuk tiap platform.'],
 ];
 
 // hasil per platform, contoh asli episode bawang dari paket: [nama, kelas warna, gambar, isi, cuplikan caption, layar lebar?]
@@ -110,25 +84,6 @@ const PlatIco = ({ k }: { k: string }) => (
   </svg>
 );
 const plats: [string, string][] = [['yt', 'YouTube Shorts'], ['ig', 'Instagram Reels'], ['tt', 'TikTok']];
-const why: [string, string, string, string][] = [
-  ['src', 'Fakta ada sumbernya', 'Tiap fakta dicek ke sumber asli.', 'Sumber: jurnal & situs resmi'],
-  ['wand', 'Tanpa software edit', 'Animasi dan subtitle jadi otomatis.', 'Cukup ngobrol sama Claude'],
-  ['pal', 'Empat gaya video', 'Bercerita atau menjelaskan, pilih per topik.', 'Geng, Kartun, Presenter, Ilustrasi'],
-  ['chat', 'Revisi lewat chat', 'Bilang aja, bagian itu yang diubah.', '"judulnya ganti kuning ya"'],
-  ['share', 'Satu topik, 4 platform', 'Shorts, Reels, TikTok, YouTube.', 'Cover & teks postingan ikut'],
-  ['tag', 'Sekali bayar, update gratis', 'Tanpa langganan bulanan dari kami.', 'Update gratis untuk pembeli'],
-];
-const Ico = ({ n }: { n: string }) => {
-  const d: Record<string, React.ReactNode> = {
-    src: <><circle cx="11" cy="11" r="6.5" /><path d="M16 16l5 5M8.5 11l1.8 1.8 3.4-3.6" /></>,
-    wand: <><path d="M4 20L15 9M13 7l4 4" /><path d="M18 3v3M16.5 4.5h3M7 3v2M6 4h2M20 13v2M19 14h2" /></>,
-    pal: <><path d="M12 3a9 9 0 100 18c1.4 0 2-1 1.5-2.2-.6-1.3.3-2.8 1.8-2.8H18a3 3 0 003-3c0-5.5-4-10-9-10z" /><circle cx="7.5" cy="11" r="1.2" /><circle cx="10.5" cy="7" r="1.2" /><circle cx="15.5" cy="8" r="1.2" /></>,
-    chat: <><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></>,
-    share: <><rect x="3" y="3" width="7.5" height="7.5" rx="2" /><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" /><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" /><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" /></>,
-    tag: <><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8.5" r="1.5" /></>,
-  };
-  return <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d[n]}</svg>;
-};
 
 export default function Page() {
   return (
@@ -156,7 +111,7 @@ export default function Page() {
               </div>
             </div>
             <div className="h-cta">
-              <a className="btn lime lg" href="#harga">Ambil Faktoon {rupiah(PRICE)}</a>
+              <a className="btn nyala lg" href="#harga">Ambil Faktoon {rupiah(PRICE)}</a>
               <a className="h-link" href="#contoh">Tonton contoh video</a>
               <p className="h-note">Sekali bayar, update gratis. Belum termasuk langganan Claude dan biaya suara.</p>
             </div>
@@ -228,52 +183,28 @@ export default function Page() {
         <section className="band masalah" id="masalah">
           <div className="wrap">
             <div className="head center rv">
-              <h2>Kenapa satu video fakta bisa makan waktu seharian?</h2>
-              <p className="lead">Karena ada enam tahap yang harus beres sebelum bisa diupload. Faktoon menyerahkan enam tahap itu ke Claude.</p>
+              <h2>Satu video, enam pekerjaan. <span>Biar Claude yang beresin.</span></h2>
+              <p className="lead">Riset, naskah, subtitle, animasi, cover, sampai caption. Itu yang bikin satu video fakta bisa makan waktu seharian.</p>
             </div>
-            <table className="thp rv" role="table">
-              <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Tahap</th><th role="columnheader" scope="col">Kerjain sendiri</th><th role="columnheader" scope="col">Pakai Faktoon</th></tr></thead>
-              <tbody role="rowgroup">
-                {tahap.map(([t, a, b]) => (
-                  <tr role="row" key={t}><th role="rowheader" scope="row">{t}</th><td role="cell" className="thp-l">{a}</td><td role="cell" className="thp-b"><Check /><span>{b}</span></td></tr>
-                ))}
-              </tbody>
-            </table>
-            <div className="thp-akhir rv">
-              <p><b>Tugasmu tinggal tiga:</b> pilih topik, siapkan suara, cek hasilnya.</p>
-              <a className="btn pri lg" href="#hasil">Lihat cara kerjanya <Arrow /></a>
-            </div>
+            <Tahap />
+            <p className="kj-akhir rv"><b>Tugasmu tinggal tiga:</b> pilih topik, siapkan suara, cek hasilnya.</p>
           </div>
         </section>
 
-        <section className="band kenal" id="apa-itu">
-          <div className="wrap kenal-in">
-            <div className="kenal-l rv">
-              <span className="kick">Solusinya</span>
-              <h2>Paket Faktoon: <mark>tim produksi video fakta</mark> di dalam Claude</h2>
-              <p className="kenal-def">Isinya <b>dua skill untuk Claude Code</b>, Faktoon Kartun (termasuk gaya Geng) dan Faktoon Ilustrasi. Gampangnya, skill itu buku resep plus perkakas: Claude jadi tahu persis cara bikin video fakta, dari riset sampai siap upload.</p>
-              <ul className="kenal-pts">
-                <li><span className="kp-ico" aria-hidden="true"><Ico n="chat" /></span><div><b>Kamu ngobrol, Claude ngerjain</b><span>Ketik topik pakai bahasa sehari-hari. Nggak perlu ngoding, nggak perlu buka software edit.</span></div></li>
-                <li><span className="kp-ico" aria-hidden="true"><Ico n="src" /></span><div><b>Faktanya ada sumbernya</b><span>Tiap fakta dicek ke sumber asli. Yang belum pasti ditandai.</span></div></li>
-                <li><span className="kp-ico" aria-hidden="true"><Ico n="share" /></span><div><b>Satu topik, paket lengkap</b><span>Video, cover, thumbnail, dan teks postingan untuk Shorts, Reels, TikTok, dan YouTube.</span></div></li>
-              </ul>
-              <ul className="apa-facts">
-                <li><b>2</b><span>skill: video bercerita dan video menjelaskan</span></li>
-                <li><b>4</b><span>platform: Shorts, Reels, TikTok, YouTube</span></li>
-                <li><b>1x</b><span>bayar, update gratis untuk pembeli</span></li>
-              </ul>
-              <p className="kenal-req"><b>Jujur dari awal:</b> kamu butuh langganan Claude berbayar (untuk Claude Code) dan suara (ElevenLabs atau rekaman sendiri, Faktoon Kartun bisa juga API Key Google). Program gratis lainnya dicek dan dipandu Claude. <a href="#harga">Lihat daftar lengkapnya</a></p>
+        <section className="band sol" id="apa-itu">
+          <div className="wrap sol-in">
+            <div className="sol-t rv">
+              <h2>Faktoon itu tim produksi video di dalam Claude</h2>
+              <p className="lead">Faktoon adalah paket dua skill untuk Claude Code. Setelah dipasang, Claude tahu cara bikin video fakta dari riset sampai siap upload. Kamu cukup ngobrol pakai bahasa sehari-hari.</p>
+              <p className="sol-req"><b>Yang kamu butuhkan:</b> langganan Claude berbayar dan suara (rekaman sendiri atau AI). <a href="#harga">Lihat daftar lengkapnya</a></p>
             </div>
-            <div className="kmock rv" aria-label="Contoh alur kerja di Claude Code">
-              <div className="km-bar"><i /><i /><i /><span>Claude Code · faktoon</span></div>
-              <div className="km-body">
-                <p className="km-you"><span>Kamu</span>bikin video short soal kenapa motong bawang bikin nangis</p>
-                <ol className="km-steps">
-                  {[['Riset ke sumber asli', 'jurnal & situs resmi'], ['Naskah siap', 'tinggal jadiin suara'], ['Subtitle per kata', 'pas sama suaramu'], ['Animasi video 9:16', 'geng, kartun, atau ilustrasi'], ['Cover & thumbnail', 'ikut tema'], ['Teks postingan', 'per platform']].map(([t, d]) => (
-                    <li key={t}><Check /><b>{t}</b><small>{d}</small></li>
-                  ))}
-                </ol>
-                <div className="km-out"><span>Siap upload</span><code>video-final.mp4</code><code>cover-reels.jpg</code><code>caption.txt</code></div>
+            <div className="chat rv" role="img" aria-label="Contoh percakapan: kamu mengetik topik, Claude memberi naskah bersumber, kamu mengirim suara, lalu Claude mengirim video, cover, dan caption.">
+              <p className="ch-aku">bikin video soal kenapa motong bawang bikin nangis</p>
+              <div className="ch-dia"><b>Naskahnya siap, faktanya dari 3 sumber.</b><ul><li>Imai dkk., Nature (2002)</li><li>Wu dkk., Cornell University (2025)</li><li>University of Wisconsin–Madison</li></ul></div>
+              <p className="ch-aku">oke, ini suaranya <span><FileAudio size={16} aria-hidden="true" />suara.mp3</span></p>
+              <div className="ch-dia ch-hasil">
+                <img src="/media/cover-hook-oranye.webp" alt="" width="270" height="480" loading="lazy" decoding="async" />
+                <div><b>Videonya jadi, siap upload.</b><ul><li><FileVideo size={18} aria-hidden="true" />Video 9:16</li><li><ImageIcon size={18} aria-hidden="true" />Cover</li><li><FileText size={18} aria-hidden="true" />Caption</li></ul></div>
               </div>
             </div>
           </div>
@@ -307,44 +238,41 @@ export default function Page() {
 
         <section className="band" id="cocok">
           <div className="wrap">
-            <div className="head center rv"><h2>Cocok buat siapa?</h2><p className="lead">Buat kamu yang mau bikin konten edukasi rutin tanpa edit video sendiri.</p></div>
-            <div className="fit rv">
-              <h3 className="fit-h">Cocok buat <span>Butuh konten rutin, waktu terbatas</span></h3>
-              <div className="fit-grid">
-                {who.map(([t, p, h]) => (
-                  <article className="fit-item" key={t}><span className="pdot" aria-hidden="true">{t.charAt(0)}</span><div><h4>{t}</h4><p className="pain">{p}</p><p>{h}</p></div></article>
-                ))}
-              </div>
-              <h3 className="fit-h">Kurang cocok <span>Biar kamu nggak salah beli</span></h3>
-              <ul className="fit-no">
-                {['Mau edit video rekaman kamera', 'Cari video dari footage AI', 'Cuma punya Claude chat biasa', 'Cari jaminan views atau viral'].map((x) => <li key={x}><span className="xdot" aria-hidden="true">×</span>{x}</li>)}
+            <div className="head center rv"><h2>Faktoon cocok buat siapa?</h2><p className="lead">Buat yang mau rutin bikin konten edukasi, tapi nggak punya waktu mengedit.</p></div>
+            <ul className="ck rv">
+              {who.map(([I, t, d]) => <li key={t}><I size={30} strokeWidth={2} aria-hidden="true" /><div><h3>{t}</h3><p>{d}</p></div></li>)}
+            </ul>
+            <div className="ck-no rv">
+              <h3>Jangan beli dulu kalau kamu</h3>
+              <ul>
+                {['Mau mengedit rekaman kamera', 'Cari video dari footage AI', 'Cuma pakai Claude chat biasa', 'Cari jaminan views atau viral'].map((x) => <li key={x}><X size={18} strokeWidth={3} aria-hidden="true" />{x}</li>)}
               </ul>
             </div>
-            <div className="center rv" style={{ marginTop: 28 }}><a className="btn pri lg" href="#harga">Ini gue banget, lihat harganya <Arrow /></a></div>
           </div>
         </section>
 
-        <section className="band" id="banding">
+        <section className="band tint" id="banding">
           <div className="wrap">
-            <div className="head center rv"><h2>Kenapa pakai paket skill ini</h2><p className="lead">Yang biasanya kamu kerjain sendiri, sekarang dibantu Claude.</p></div>
-            <div className="why">
-              {why.map(([ic, t, d, ex], k) => (
-                <article className={`wcard rv${k === 0 || k === 4 ? ' hot' : ''}`} key={t}>
-                  <div className="wtop"><span className="wico"><Ico n={ic} /></span><span className="wnum">0{k + 1}</span></div>
-                  <h3>{t}</h3><p>{d}</p><span className="wex">{ex}</span>
-                </article>
-              ))}
-            </div>
-            <div className="why-cta rv">
-              <div><b>Siap coba bikin video fakta?</b><span>Lihat isi paket dan harganya, sekali bayar.</span></div>
-              <a className="btn lime lg" href="#harga">Lihat harga <Arrow /></a>
+            <div className="head center rv"><h2>Kenapa pakai Faktoon?</h2><p className="lead">Lima hal yang langsung kerasa dari video pertama.</p></div>
+            <div className="bn">
+              <article className="bn-sumber rv">
+                <div><h3>Faktanya ada sumbernya</h3><p>Dicek ke sumber asli. Yang belum pasti ditandai, jadi kamu tahu mana yang perlu dicek ulang.</p></div>
+                <blockquote>Bawang putih jarang bikin nangis karena nggak punya enzim kedua.<cite>Imai dkk., Nature (2002)</cite></blockquote>
+              </article>
+              <article className="bn-gaya rv">
+                <div><h3>Empat gaya video</h3><p>Geng, Kartun, Presenter, dan Ilustrasi. Pilih sesuai topiknya.</p></div>
+                <div className="bn-foto"><img src="/media/cover-scroll-terang.webp" alt="Contoh gaya Ilustrasi tema Terang" width="270" height="480" loading="lazy" decoding="async" /><img src="/media/cover-begadang.webp" alt="Contoh gaya Kartun" width="270" height="480" loading="lazy" decoding="async" /><img src="/media/cover-scroll-gelap.webp" alt="Contoh gaya Ilustrasi tema Gelap" width="270" height="480" loading="lazy" decoding="async" /></div>
+              </article>
+              <article className="rv"><h3>Revisi lewat chat</h3><p>Yang diubah cuma bagian yang kamu minta.</p><p className="ch-aku">judulnya ganti kuning ya</p></article>
+              <article className="rv"><h3>Satu topik, semua platform</h3><p>Cover dan teks postingan ikut disiapkan.</p><ul className="bn-plat">{plats.map(([k, n]) => <li key={k}><PlatIco k={k} />{n}</li>)}</ul></article>
+              <article className="bn-bayar rv"><h3>Sekali bayar, update gratis</h3><p>Tanpa langganan bulanan dari kami.</p><a className="btn" href="#harga">Lihat harganya <Arrow /></a></article>
             </div>
           </div>
         </section>
 
         <section className="band harga" id="harga">
           <div className="wrap">
-            <div className="head center rv"><h2>Sekali bayar, dipakai terus</h2><p className="lead">Dua skill, panduan, dan semua update berikutnya. Tanpa langganan dari kami.</p></div>
+            <div className="head center rv"><h2>Bayar sekali. <span>Bikin video fakta seterusnya.</span></h2></div>
             <Penawaran rv=" rv" />
           </div>
         </section>
