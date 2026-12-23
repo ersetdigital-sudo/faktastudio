@@ -13,7 +13,7 @@ export const WA_TAMPIL_LOKAL = '0' + WA_NUMBER.slice(2).replace(/^(\d{3})(\d{4})
 export const LOGO = `${SITE_URL}/icon-512.png`;
 
 export const NAV: [string, string][] = [
-  ['/', 'Beranda'], ['/tentang', 'Tentang kami'], ['/kontak', 'Kontak'],
+  ['/', 'Beranda'], ['/cara-bikin-video-fakta-ai', 'Panduan'], ['/tentang', 'Tentang kami'], ['/kontak', 'Kontak'],
 ];
 
 export type Skill = { slug: string; href: string; nama: string; ringkas: string; untuk: string; harga: number; status: 'tersedia' | 'segera'; poster: string; video?: string };
@@ -29,10 +29,10 @@ export const skillBySlug = (slug: string) => SKILLS.find((s) => s.slug === slug)
 
 // Halaman di sitemap. Landing Faktoon ada di beranda (/); skill berikutnya bisa punya halaman sendiri.
 export const HALAMAN: { path: string; prioritas: number }[] = [
-  { path: '/', prioritas: 1 },
+  { path: '/', prioritas: 1 }, { path: '/cara-bikin-video-fakta-ai', prioritas: 0.8 },
   { path: '/tentang', prioritas: 0.5 }, { path: '/kontak', prioritas: 0.5 },
 ];
-export const DIPERBARUI = '2026-12-15';
+export const DIPERBARUI = '2026-12-23';
 
 // Metadata lengkap per halaman. openGraph di halaman MENGGANTI milik layout (tidak digabung),
 // jadi semua isian OG ditulis ulang di sini supaya tiap halaman punya OG utuh.

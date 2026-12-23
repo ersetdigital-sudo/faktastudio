@@ -10,12 +10,12 @@ export const Arrow = () => <svg viewBox="0 0 16 16" width="15" height="15" aria-
 export const Wordmark = () => <span className={`fk ${huruf.className}`} role="img" aria-label="Faktoon">FAKT<span className="fk-oo"><i className="fk-mata" /><i className="fk-mata" /><i className="fk-dasi" /></span>N</span>;
 export const Mark = () => <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><defs><linearGradient id="fsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6a4fd0" /><stop offset="1" stopColor="#38228a" /></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#fsg)" /><path d="M16 13.2v13.6c0 .9 1 1.5 1.8 1l10.6-6.8c.7-.5.7-1.5 0-2l-10.6-6.8c-.8-.5-1.8.1-1.8 1z" fill="#fff" /><circle cx="31" cy="9" r="5" fill="#d6f36a" stroke="#fff" strokeWidth="2" /></svg>;
 
-const pack: string[] = [
-  'Faktoon Ilustrasi: video tema Terang dan Gelap, plus video panjang YouTube',
-  'Faktoon Kartun: gaya Geng (tokoh kartun punyamu sendiri), Kartun, dan Presenter',
-  'Cover dan caption siap tempel untuk tiap video',
-  'Panduan PDF, prompt siap salin, dan contoh episode',
-  'Update gratis untuk pembeli',
+const pack: [string, string][] = [
+  ['Faktoon Kartun', 'Gaya Geng dengan tokoh kartun punyamu sendiri, Kartun, dan Presenter'],
+  ['Faktoon Ilustrasi', 'Tema Terang dan Gelap, plus video panjang YouTube'],
+  ['Cover dan caption', 'Siap tempel untuk tiap video'],
+  ['Panduan PDF', 'Dari pemasangan sampai video pertama, lengkap dengan contoh prompt'],
+  ['Update gratis', 'Versi baru tinggal diunduh di member area'],
 ];
 const lengkap: string[] = [
   'Sudut kamera berganti: close-up, dorong, potong ke dalam, dari atas, hentakan',
@@ -36,30 +36,30 @@ const need: [string, string, string[]][] = [
 export function Penawaran({ rv = '' }: { rv?: string }) {
   return (
     <>
-    <div className={`offer${rv}`}>
-      <div className="ocard">
-        <div className="otags"><span className="tag-lime">Harga perkenalan</span><span className="tag-save">Hemat {rupiah(PRICE_NORMAL - PRICE)}</span></div>
-        <p className="oname">Faktoon, dua skill dalam satu paket</p>
-        <div className="obig" aria-label={`Harga perkenalan ${rupiah(PRICE)}, harga normal ${rupiah(PRICE_NORMAL)}`}><b>{rupiah(PRICE)}</b><s>{rupiah(PRICE_NORMAL)}</s></div>
-        <p className="ofine"><b>Bayar {rupiah(PRICE)} sekali saja.</b> Harga normal {rupiah(PRICE_NORMAL)}. Belum termasuk langganan Claude dan biaya suara.</p>
-        <ul className="inc">{pack.map((x) => <li key={x}><Check />{x}</li>)}</ul>
-        <a className="btn lime xl" href={BUY_URL} rel="noopener">Beli paket, {rupiah(PRICE)} <Arrow /></a>
-        {!LYNK_URL && <p className="ogar">Bayar via transfer atau e-wallet, data masuk member dikirim ke email setelah pembayaran dicek.</p>}
-        <a className="olink" href={WA_URL} rel="noopener">Ada yang mau ditanyain dulu? Chat WhatsApp, dijawab langsung</a>
+      <div className={`hg${rv}`}>
+        <div className="hg-bayar">
+          <p className="hg-tag">Harga perkenalan, hemat {rupiah(PRICE_NORMAL - PRICE)}</p>
+          <p className="hg-angka"><s aria-label={`Harga normal ${rupiah(PRICE_NORMAL)}`}>{rupiah(PRICE_NORMAL)}</s><b>{rupiah(PRICE)}</b><span>sekali bayar</span></p>
+          <a className="btn hg-beli" href={BUY_URL} rel="noopener">Beli paket Faktoon <Arrow /></a>
+          {!LYNK_URL && <p className="hg-ket">Bayar via transfer atau e-wallet. Data masuk member dikirim ke email setelah pembayaran dicek.</p>}
+          <a className="hg-wa" href={WA_URL} rel="noopener">Tanya dulu lewat WhatsApp</a>
+        </div>
+        <div className="hg-dapat">
+          <h3>Yang kamu dapat</h3>
+          <ul>{pack.map(([t, d]) => <li key={t}><Check /><div><b>{t}</b><span>{d}</span></div></li>)}</ul>
+          <details>
+            <summary>Lihat isi lengkap paket</summary>
+            <ul>{lengkap.map((x) => <li key={x}>{x}</li>)}</ul>
+          </details>
+        </div>
       </div>
-      <div className="need">
-        <h3>Yang perlu kamu siapkan</h3>
-        <p>Dibayar atau dipasang terpisah. Claude bantu cek komputermu sampai muncul &quot;Siap bikin video&quot;.</p>
+      <div className={`siap${rv}`}>
+        <div className="siap-h"><h3>Yang perlu kamu siapkan</h3><p>Belum termasuk di harga paket. Claude bantu cek komputermu sampai siap.</p></div>
         {need.map(([g, k, items]) => (
-          <div className={`ngrp ${k}`} key={g}><h4>{g}</h4><ul>{items.map((n) => <li key={n}>{n}</li>)}</ul></div>
+          <div className={k} key={g}><h4>{g}</h4><ul>{items.map((n) => <li key={n}>{n}</li>)}</ul></div>
         ))}
-        <p className="small">Paket gratis ElevenLabs tidak boleh untuk konten komersial. Model Tripo tidak ikut paket.</p>
+        <p className="siap-ket">Paket gratis ElevenLabs tidak boleh untuk konten komersial. Model Tripo tidak ikut paket.</p>
       </div>
-    </div>
-    <details className="lic" style={{ marginTop: 16 }}>
-      <summary>Lihat isi lengkap paket</summary>
-      <ul>{lengkap.map((x) => <li key={x}>{x}</li>)}</ul>
-    </details>
     </>
   );
 }

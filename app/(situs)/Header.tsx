@@ -2,11 +2,11 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronRight, House, Info, LogIn, MessageCircle, X, type LucideIcon } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronRight, House, Info, LogIn, MessageCircle, X, type LucideIcon } from 'lucide-react';
 import { NAV } from '../site';
 import { Wordmark } from '../blok';
 
-const IKON: Record<string, LucideIcon> = { '/': House, '/tentang': Info, '/kontak': MessageCircle };
+const IKON: Record<string, LucideIcon> = { '/': House, '/cara-bikin-video-fakta-ai': BookOpen, '/tentang': Info, '/kontak': MessageCircle };
 
 // Header bersama semua halaman publik. Di HP menu jadi drawer geser dari kanan.
 export default function Header() {

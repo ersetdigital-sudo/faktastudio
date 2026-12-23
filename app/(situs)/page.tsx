@@ -3,7 +3,7 @@ import { SITE_URL, BUY_URL, WA_URL, PRICE, SHOW_PREVIEW_NOTE, rupiah } from '../
 import { TITLE, DESC, DEF, faq } from '../content';
 import Interaktif from '../Interaktif';
 import { Check, Arrow, Penawaran, DaftarFaq } from '../blok';
-import { meta, Ld, ORG_ID, orgLd, webLd } from '../site';
+import { meta, Ld, ORG_ID, orgLd, webLd, DIPERBARUI } from '../site';
 import { VIDEO, isiVideo } from '../video';
 import { BadgeCheck, Clapperboard, Image as ImageIcon, PenLine, type LucideIcon } from 'lucide-react';
 
@@ -15,10 +15,11 @@ const vid = (name: string, description: string, file: string, poster: string, du
 });
 const ld = [
   orgLd, webLd,
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${SITE_URL}/#halaman`, url: `${SITE_URL}/`, name: TITLE, description: DESC, inLanguage: 'id', dateModified: DIPERBARUI, isPartOf: { '@id': `${SITE_URL}/#situs` }, about: { '@id': ORG_ID } },
   {
     '@context': 'https://schema.org', '@type': ['Product', 'SoftwareApplication'], name: 'Faktoon, skill Claude Code untuk video fakta unik', brand: { '@type': 'Brand', name: 'Faktoon' }, manufacturer: { '@id': ORG_ID }, url: `${SITE_URL}/`,
     description: DEF, image: [og, `${SITE_URL}/media/cover-hook-oranye.jpg`, `${SITE_URL}/media/thumb16-larangan-oranye.jpg`],
-    applicationCategory: 'MultimediaApplication', operatingSystem: 'Windows, macOS, Linux (lewat Claude Code)', inLanguage: 'id',
+    applicationCategory: 'MultimediaApplication', operatingSystem: 'Windows, macOS (lewat Claude Code)', inLanguage: 'id',
     category: 'Skill Claude Code untuk video', keywords: 'skill Claude Code, video fakta unik, template video fakta unik, video edukasi AI, Shorts, Reels, TikTok',
     offers: { '@type': 'Offer', price: String(PRICE), priceCurrency: 'IDR', availability: 'https://schema.org/InStock', url: `${SITE_URL}/`, seller: { '@id': ORG_ID } },
   },
@@ -56,14 +57,23 @@ const galeri: Kartu[] = [
 ];
 const Play = () => <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>;
 
-// masalah pembeli -> langkah Faktoon yang membereskannya: [judul (*kata* disorot), keluhan, solusi, langkah]
-const masalah: [string, string, string, number][] = [
-  ['Riset lama, takut *salah*', 'Cari fakta ke sana-sini, terus masih ragu: ini beneran atau cuma katanya?', 'Claude riset ke sumber asli. Yang belum pasti ditandai, jadi kamu tahu mana yang perlu dicek ulang.', 1],
-  ['Bingung nyusun *naskah*', 'Faktanya sudah ada, tapi merangkainya jadi cerita singkat yang enak didengar itu susah.', 'Claude kasih naskah yang siap dijadikan suara.', 1],
-  ['*Subtitle* dipasang satu-satu', 'Habis bikin suara, masih harus pasang subtitle kata per kata biar pas sama suaranya.', 'Subtitle per kata disusun otomatis mengikuti suaranya.', 2],
-  ['Harus jago *edit video*', 'Animasi dan editing butuh software dan skill yang belajarnya lama.', 'Animasi digambar otomatis. Kamu nggak perlu buka software edit.', 2],
-  ['*Cover & caption* tiap platform', 'Video jadi pun belum selesai: masih harus bikin cover, thumbnail, dan caption untuk tiap platform.', 'Cover, thumbnail, dan teks postingan ikut jadi, dipisah per platform.', 3],
-  ['Tampilan *beda-beda* tiap episode', 'Karena dikerjain manual, gaya video sering berubah dan susah dijaga tetap sama.', 'Tokoh dan gayanya kamu pilih sekali, Claude yang menjaga tampilannya rapi. Revisi cukup lewat chat.', 3],
+// dua skill di paket: [nama, inti, kelas gambar, gambar, spesifikasi]
+const skill: [string, string, string, [string, string][], [string, string][]][] = [
+  ['Faktoon Kartun', 'Tokoh kartun bergerak dalam cerita. Gaya Geng memakai tokoh milikmu sendiri: pilih satu dari tiga geng, lalu beri nama.', 'geng',
+    [['/media/geng-2.webp', 'Tiga tokoh gaya Geng: pria berkacamata, perempuan berhijab, dan pria bertopi rajut']],
+    [['Gaya', 'Geng, Kartun, Presenter'], ['Topik', 'Kebiasaan, kesehatan, cerita sehari-hari'], ['Panjang', 'Sampai 3 menit (Presenter di bawah 1 menit)'], ['Suara', 'Google AI, ElevenLabs, atau rekaman (Presenter: ElevenLabs)']]],
+  ['Faktoon Ilustrasi', 'Satu benda jadi bintangnya, datanya muncul di kartu. Pas buat menjelaskan kenapa sesuatu bisa terjadi.', 'ilus',
+    [['/media/cover-otak-kosong.webp', 'Cover video Kenapa otak bisa tiba-tiba kosong'], ['/media/cover-hook-oranye.webp', 'Cover video Kenapa motong bawang bikin nangis'], ['/media/cover-air-fryer.webp', 'Cover video Jangan rebus sabun di air fryer']],
+    [['Gaya', 'Terang dan Gelap'], ['Topik', 'Benda rumah tangga, psikologi, sains ringan'], ['Panjang', 'Di bawah 1 menit, plus video panjang YouTube 16:9'], ['Suara', 'ElevenLabs atau rekaman']]],
+];
+// tahap produksi: [tahap, kalau sendiri, pakai Faktoon]
+const tahap: [string, string, string][] = [
+  ['Riset', 'Cari ke sana-sini, masih ragu faktanya benar', 'Dicek ke sumber asli, yang belum pasti ditandai'],
+  ['Naskah', 'Faktanya ada, susah dirangkai jadi cerita', 'Naskah jadi, tinggal diisi suara'],
+  ['Subtitle', 'Dipasang manual kata per kata', 'Muncul otomatis mengikuti suara'],
+  ['Animasi', 'Harus belajar software edit dulu', 'Digambar otomatis, revisi lewat chat'],
+  ['Cover dan caption', 'Dibuat ulang untuk tiap platform', 'Jadi sekalian, dipisah per platform'],
+  ['Gaya visual', 'Berubah-ubah tiap episode', 'Tokoh dan gaya dipilih sekali, tampilannya konsisten'],
 ];
 const steps: [string, string, string][] = [
   ['Ketik topik', 'Sebut topik dan gayanya. Claude riset ke sumber asli, lalu kasih naskah.', '"bikin video kartun soal begadang"'],
@@ -124,6 +134,7 @@ export default function Page() {
   return (
     <>
       <Ld data={ld} />
+      <link rel="preload" as="image" href="/media/cover-begadang.webp" fetchPriority="high" />
       {SHOW_PREVIEW_NOTE && <div className="preview">Pratinjau: tombol beli dan WhatsApp masih memakai link sementara.</div>}
 
       <main id="isi">
@@ -155,23 +166,18 @@ export default function Page() {
         <section className="band" id="dua-skill">
           <div className="wrap">
             <div className="head center rv">
-              <span className="kick">Isi paketnya</span>
-              <h2>Satu paket, dua skill. Bedanya apa?</h2>
-              <p className="lead">Dua-duanya dari satu topik sampai video jadi. Yang beda cara videonya bercerita, jadi kamu pilih sesuai topiknya.</p>
+              <h2>Isi paketnya: dua skill, dua cara bercerita</h2>
+              <p className="lead">Faktoon Kartun buat video yang bercerita, Faktoon Ilustrasi buat video yang menjelaskan. Sekali beli dapat dua-duanya.</p>
             </div>
-            <div className="duo rv">
-              {([
-                ['Faktoon Kartun', 'Video yang bercerita', 'Tokoh kartun bergerak dalam adegan sesuai topik. Baru: gaya Geng, dengan tokoh kartun punyamu sendiri.',
-                  ['Tiga gaya: Geng, Kartun, dan Presenter', 'Cocok: kebiasaan, kesehatan, cerita sehari-hari', 'Geng dan Kartun sampai 3 menit, Presenter di bawah 1 menit', 'Suara: Google AI, ElevenLabs, atau rekaman (presenter: ElevenLabs)'], 'begadang bikin otak lemot'],
-                ['Faktoon Ilustrasi', 'Video yang menjelaskan', 'Satu benda jadi bintang di latar ruangan, datanya muncul di kartu. Ada tema Terang dan Gelap.',
-                  ['Cocok: benda rumah tangga, psikologi, sains ringan', 'Di bawah 1 menit, plus video panjang YouTube 16:9', 'Suara: ElevenLabs atau rekaman'], 'kenapa motong bawang bikin nangis'],
-              ] as [string, string, string, string[], string][]).map(([n, j, d, poin, contoh]) => (
-                <article className="card" key={n}>
-                  <span className="kick">{n}</span>
-                  <h3>{j}</h3>
-                  <p>{d}</p>
-                  <ul>{poin.map((x) => <li key={x}><Check />{x}</li>)}</ul>
-                  <p className="duo-ex">Contoh topik: &quot;{contoh}&quot;</p>
+            <div className="pk">
+              {skill.map(([n, d, k, g, sp]) => (
+                <article className={`pk-kartu ${k} rv`} key={n}>
+                  <div className="pk-gbr">{g.map(([src, alt]) => <img key={src} src={src} alt={alt} width={k === 'geng' ? 648 : 270} height={k === 'geng' ? 420 : 480} loading="lazy" decoding="async" />)}</div>
+                  <div className="pk-isi">
+                    <h3>{n}</h3>
+                    <p>{d}</p>
+                    <dl>{sp.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+                  </div>
                 </article>
               ))}
             </div>
@@ -221,29 +227,21 @@ export default function Page() {
 
         <section className="band masalah" id="masalah">
           <div className="wrap">
-            <div className="mas-in">
-              <div className="mas-head rv">
-                <span className="kick">Masalahnya</span>
-                <h2>Satu video fakta itu banyak banget tahapnya</h2>
-                <p className="lead">Kalau dikerjain sendiri, idenya keburu basi sebelum videonya jadi. Mungkin kamu juga ngerasain ini:</p>
-              </div>
-              <ol className="mas-list">
-                {masalah.map(([t, k, sol, l], i) => (
-                  <li className="rv" key={t}>
-                    <span className="mas-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                    <div>
-                      <h3>{t.split('*').map((x, j) => (j % 2 ? <mark key={j}>{x}</mark> : x))}</h3>
-                      <p className="mas-q">{k}</p>
-                      <p className="mas-sol"><Arrow /><span><b>Di paket ini:</b> {sol} <em>Langkah {l}</em></span></p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+            <div className="head center rv">
+              <h2>Kenapa satu video fakta bisa makan waktu seharian?</h2>
+              <p className="lead">Karena ada enam tahap yang harus beres sebelum bisa diupload. Faktoon menyerahkan enam tahap itu ke Claude.</p>
             </div>
-            <div className="bridge rv">
-              <div><b>Paket Faktoon merapikan semua itu dalam satu alur.</b><span>Kamu pilih topik dan siapkan suara, sisanya dikerjakan Claude. Kamu tinggal ngecek.</span></div>
-              <ol className="bridge-steps">{steps.map(([t], i) => <li key={t}><span>{i + 1}</span>{t}</li>)}</ol>
-              <a className="btn lime lg" href="#apa-itu">Kenalan sama solusinya <Arrow /></a>
+            <table className="thp rv" role="table">
+              <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Tahap</th><th role="columnheader" scope="col">Kerjain sendiri</th><th role="columnheader" scope="col">Pakai Faktoon</th></tr></thead>
+              <tbody role="rowgroup">
+                {tahap.map(([t, a, b]) => (
+                  <tr role="row" key={t}><th role="rowheader" scope="row">{t}</th><td role="cell" className="thp-l">{a}</td><td role="cell" className="thp-b"><Check /><span>{b}</span></td></tr>
+                ))}
+              </tbody>
+            </table>
+            <div className="thp-akhir rv">
+              <p><b>Tugasmu tinggal tiga:</b> pilih topik, siapkan suara, cek hasilnya.</p>
+              <a className="btn pri lg" href="#hasil">Lihat cara kerjanya <Arrow /></a>
             </div>
           </div>
         </section>
@@ -286,7 +284,7 @@ export default function Page() {
             <div className="head center rv">
               <span className="kick">Lihat cara kerjanya</span>
               <h2>Dari satu topik sampai siap upload, 30 detik paham</h2>
-              <p className="lead">Tekan play, suaranya ikut menjelaskan.</p>
+              <p className="lead">Tekan play, suaranya ikut menjelaskan. Mau versi tulisannya? Baca <a href="/cara-bikin-video-fakta-ai">cara bikin video fakta pakai AI</a>.</p>
             </div>
             <div className="demo rv">
               <div className="tplay">
@@ -344,9 +342,9 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="band tint" id="harga">
+        <section className="band harga" id="harga">
           <div className="wrap">
-            <div className="head center rv"><h2>Semua yang kamu butuhin buat video fakta pertamamu.</h2><p className="lead">Satu paket, sekali bayar. Tanpa langganan dari kami, update-nya gratis.</p></div>
+            <div className="head center rv"><h2>Sekali bayar, dipakai terus</h2><p className="lead">Dua skill, panduan, dan semua update berikutnya. Tanpa langganan dari kami.</p></div>
             <Penawaran rv=" rv" />
           </div>
         </section>

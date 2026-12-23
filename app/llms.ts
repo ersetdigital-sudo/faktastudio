@@ -10,6 +10,7 @@ export const ringkas = () => `# Faktoon
 Situs resmi: ${SITE_URL}/
 Harga: ${SITE_URL}/#harga
 FAQ: ${SITE_URL}/#faq
+Panduan cara bikin video fakta pakai AI: ${SITE_URL}/cara-bikin-video-fakta-ai
 Tentang: ${SITE_URL}/tentang
 Kontak: ${SITE_URL}/kontak
 Bahasa: Indonesia
@@ -27,7 +28,8 @@ Versi lengkap: ${SITE_URL}/llms-full.txt
 - Kamu menyiapkan suara: ElevenLabs atau rekaman sendiri. Faktoon Kartun juga bisa memakai suara Google AI (API Key Google).
 - Claude membuat animasi, subtitle per kata, cover, thumbnail, dan caption.
 - Hasilnya video siap upload ke YouTube Shorts, Instagram Reels, TikTok, dan YouTube.
-- Format: video pendek vertikal 9:16 di bawah 60 detik, dan video panjang YouTube 16:9 sekitar 4 sampai 8 menit.
+- Format: video pendek vertikal 9:16 dan video panjang YouTube 16:9 (sekitar 4 sampai 8 menit, lewat Faktoon Ilustrasi).
+- Panjang video pendek: Faktoon Kartun gaya Geng dan Kartun sampai 3 menit, Presenter dan Faktoon Ilustrasi di bawah 1 menit.
 
 ## Untuk siapa
 - Kreator konten edukasi dan fakta unik.
