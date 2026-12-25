@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   },
   manifest: '/site.webmanifest',
   description: DESC,
-  openGraph: { type: 'website', locale: 'id_ID', siteName: 'Faktoon', title: TITLE, description: DESC, images: [{ url: '/media/og-hook.jpg', width: 1200, height: 630, alt: 'Faktoon: bikin video fakta unik bareng Claude Code, contoh cover hook Jangan pakai pisau tumpul' }] },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['/media/og-hook.jpg'] },
+  openGraph: { type: 'website', locale: 'id_ID', siteName: 'Faktoon', title: TITLE, description: DESC, images: [{ url: '/media/og-faktoon.jpg', width: 1200, height: 630, alt: 'Faktoon: bikin video fakta unik bareng Claude Code' }] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['/media/og-faktoon.jpg'] },
   other: { 'claude:search': 'Situs Faktoon (Sumedang, Jawa Barat). Produk utama paket Faktoon: dua skill Claude Code (video ilustrasi tema terang dan gelap, serta video kartun bercerita dengan gaya Geng, Kartun, dan Presenter) untuk bikin video fakta unik dan video edukasi pakai AI, untuk YouTube Shorts, Instagram Reels, TikTok, dan YouTube. Berisi definisi, contoh video, cara kerja 3 langkah, isi paket, syarat, harga sekali bayar dengan update gratis, FAQ, dan lisensi.' },
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#1a1236' };

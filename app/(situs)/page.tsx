@@ -8,7 +8,7 @@ import { meta, Ld, ORG_ID, orgLd, webLd, DIPERBARUI } from '../site';
 import { VIDEO, isiVideo } from '../video';
 import { Clapperboard, FileAudio, FileText, FileVideo, GraduationCap, Image as ImageIcon, Store, Users, X, type LucideIcon } from 'lucide-react';
 
-const og = `${SITE_URL}/media/og-hook.jpg`;
+const og = `${SITE_URL}/media/og-faktoon.jpg`;
 const vid = (name: string, description: string, file: string, poster: string, duration: string, transcript?: string) => ({
   '@context': 'https://schema.org', '@type': 'VideoObject', name, description, transcript, inLanguage: 'id',
   thumbnailUrl: `${SITE_URL}/media/${poster}`, contentUrl: `${SITE_URL}/media/${file}`, uploadDate: '2026-12-09T08:00:00+07:00', duration,

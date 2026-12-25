@@ -36,7 +36,7 @@ export const DIPERBARUI = '2026-12-25';
 
 // Metadata lengkap per halaman. openGraph di halaman MENGGANTI milik layout (tidak digabung),
 // jadi semua isian OG ditulis ulang di sini supaya tiap halaman punya OG utuh.
-export function meta({ title, description, path, image = '/media/og-hook.jpg', absolut = false }: { title: string; description: string; path: string; image?: string; absolut?: boolean }): Metadata {
+export function meta({ title, description, path, image = '/media/og-faktoon.jpg', absolut = false }: { title: string; description: string; path: string; image?: string; absolut?: boolean }): Metadata {
   return {
     title: absolut ? { absolute: title } : title,
     description,

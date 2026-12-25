@@ -32,7 +32,7 @@ const tanya: [string, string][] = [
 ];
 const ld = {
   '@context': 'https://schema.org', '@type': 'Article', headline: TITLE, description: DESC, inLanguage: 'id', url: `${SITE_URL}${PATH}`, mainEntityOfPage: `${SITE_URL}${PATH}`,
-  image: `${SITE_URL}/media/og-hook.jpg`, datePublished: '2026-12-23', dateModified: DIPERBARUI, author: { '@id': ORG_ID, '@type': 'Organization', name: 'Faktoon', url: `${SITE_URL}/tentang` }, publisher: { '@id': ORG_ID, '@type': 'Organization', name: 'Faktoon' },
+  image: `${SITE_URL}/media/og-faktoon.jpg`, datePublished: '2026-12-23', dateModified: DIPERBARUI, author: { '@id': ORG_ID, '@type': 'Organization', name: 'Faktoon', url: `${SITE_URL}/tentang` }, publisher: { '@id': ORG_ID, '@type': 'Organization', name: 'Faktoon' },
 };
 
 export default function Panduan() {
