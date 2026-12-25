@@ -9,7 +9,7 @@ import { VIDEO, isiVideo } from '../video';
 import { Clapperboard, FileAudio, FileText, FileVideo, GraduationCap, Image as ImageIcon, Store, Users, X, type LucideIcon } from 'lucide-react';
 
 const og = `${SITE_URL}/media/og-hook.jpg`;
-const vid = (name: string, description: string, file: string, poster: string, duration: string, transcript: string) => ({
+const vid = (name: string, description: string, file: string, poster: string, duration: string, transcript?: string) => ({
   '@context': 'https://schema.org', '@type': 'VideoObject', name, description, transcript, inLanguage: 'id',
   thumbnailUrl: `${SITE_URL}/media/${poster}`, contentUrl: `${SITE_URL}/media/${file}`, uploadDate: '2026-12-09T08:00:00+07:00', duration,
   publisher: { '@id': ORG_ID },
@@ -24,6 +24,7 @@ const ld = [
     category: 'Skill Claude Code untuk video', keywords: 'skill Claude Code, video fakta unik, template video fakta unik, video edukasi AI, Shorts, Reels, TikTok',
     offers: { '@type': 'Offer', price: String(PRICE), priceCurrency: 'IDR', availability: 'https://schema.org/InStock', url: `${SITE_URL}/`, seller: { '@id': ORG_ID } },
   },
+  { ...vid('Rice cooker jadi mobil · contoh gaya Geng Faktoon', 'Video animasi 9:16 bersuara, dibuat dengan Faktoon di Claude Code: rice cooker yang terus naik level sampai jadi mobil uap.', 'rice-cooker-mobil.mp4', 'cover-rice-cooker.jpg', 'PT2M'), uploadDate: '2026-12-25T08:00:00+07:00' },
   { ...vid('Begadang dan otak · contoh gaya kartun Faktoon', 'Video kartun 9:16 bersuara, dibuat dengan Faktoon di Claude Code.', 'begadang-hemat.mp4', 'cover-begadang.jpg', 'PT1M10S',
     'Bangun jam 6, jam 11 malam masih scroll? Di sebagian tes, melek 17 jam hasilnya setara habis minum alkohol. Otak bisa microsleep tanpa kamu sadari. Tidur minimal 7 jam, dan kalau ngantuk di jalan, minggir dulu.'), uploadDate: '2026-12-22T08:00:00+07:00' },
   ...VIDEO.filter((v) => !/gelap/i.test(v.url)).map((v) => vid(`${v.judul} · contoh Faktoon template ${v.tema}`, `${v.format}, dibuat dengan Faktoon dan Claude Code. ${v.adegan.map((a) => a.replace(/^\d+:\d+ /, '')).join(' ')}`, v.url, v.poster, v.iso, v.transkrip)),
@@ -52,6 +53,7 @@ const pilih: { id: string; nama: string; sub: string; judul: string; desc: strin
 ];
 type Kartu = { file: string; src: string; poster: string; judul: string; gaya: string; durasi: string; wide?: boolean };
 const galeri: Kartu[] = [
+  { file: 'rice-cooker-mobil.mp4', src: '/media/rice-cooker-mobil.mp4', poster: '/media/cover-rice-cooker.webp', judul: 'Rice cooker jadi mobil?', gaya: 'Geng', durasi: '2 menit' },
   { file: 'begadang.mp4', src: '/media/begadang-hemat.mp4', poster: '/media/cover-begadang.webp', judul: 'Begadang bikin otak lemot?', gaya: 'Kartun', durasi: '70 detik' },
   { file: 'spons.mp4', src: '/media/spons.mp4', poster: '/media/cover-spons.webp', judul: 'Spons dimikrowave, lebih bersih?', gaya: 'Terang', durasi: '54 detik' },
   ...pilih.filter((p) => p.id !== 'gelap').flatMap((p) => p.eps.map(([judul, file, poster, durasi]) => ({ file, src: m(file), poster: m(poster), judul: judul.replace(' (tema Terang)', ''), gaya: p.nama, durasi, wide: p.wide }))),

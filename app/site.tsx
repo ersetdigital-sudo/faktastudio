@@ -32,7 +32,7 @@ export const HALAMAN: { path: string; prioritas: number }[] = [
   { path: '/', prioritas: 1 }, { path: '/cara-bikin-video-fakta-ai', prioritas: 0.8 },
   { path: '/tentang', prioritas: 0.5 }, { path: '/kontak', prioritas: 0.5 },
 ];
-export const DIPERBARUI = '2026-12-23';
+export const DIPERBARUI = '2026-12-25';
 
 // Metadata lengkap per halaman. openGraph di halaman MENGGANTI milik layout (tidak digabung),
 // jadi semua isian OG ditulis ulang di sini supaya tiap halaman punya OG utuh.
