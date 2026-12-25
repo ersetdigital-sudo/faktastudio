@@ -383,3 +383,7 @@ section[id]{scroll-margin-top:16px}
 .m-kunci:disabled .m-in{background:#f6f5fa;color:var(--ink2,#3a2f5e);border-color:transparent;cursor:default;resize:none;opacity:1}
 .m-in{transition:background .2s,border-color .2s,box-shadow .2s}
 .m-bg .btn:disabled{opacity:.6;cursor:progress}
+
+/* video tutorial */
+.d-video{width:100%;aspect-ratio:16/9;display:block;border-radius:14px;background:#142645}
+.d-tonton{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}

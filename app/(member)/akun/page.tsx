@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ChevronRight, Download } from 'lucide-react';
+import { ChevronRight, Download, Play } from 'lucide-react';
 import { muatAkun, AkunShell } from './data';
 import { KATEGORI } from '../kategori';
 import { format, ikonKat, ukuranTeks, skillDari, type FileRow } from './info';
@@ -26,6 +26,12 @@ export default async function Unduhan({ searchParams }: { searchParams: Promise<
 
   return (
     <AkunShell href="/akun" ctx={ctx} judul="Unduhan" sub={aktif ? `Halo, ${ctx.nama}! Akses kamu aktif. Klik file untuk lihat detailnya.` : 'Akses belum aktif. Kalau sudah transfer, kabari kami via WhatsApp ya.'}>
+      {aktif && (
+        <section className="m-card d-tonton">
+          <div><b>Baru pertama kali? Tonton tutorialnya dulu</b><p className="m-muted">2 menit, dari pasang skill sampai siap posting.</p></div>
+          <Link className="btn pri sm" href="/akun/panduan#tutorial"><Play size={16} strokeWidth={2} aria-hidden />Tonton</Link>
+        </section>
+      )}
       <section className="m-card" id="unduhan">
         {aktif && <p style={{ marginBottom: 16, fontWeight: 600 }}>Pilih satu gaya, lalu unduh dua filenya: baca panduannya dulu, baru pasang skill-nya. Belum tahu mau yang mana? Mulai dari Kartun.</p>}
         {!aktif ? <p className="m-muted">Muncul setelah pembayaran dikonfirmasi.</p> : perSkill.length ? (

@@ -16,6 +16,13 @@ export default async function Panduan({ searchParams }: { searchParams: Promise<
   const files = ((data ?? []) as FileRow[]).sort((a, b) => urut.indexOf(a.kategori) - urut.indexOf(b.kategori));
   return (
     <AkunShell href="/akun/panduan" ctx={ctx} judul="Panduan" sub="Urutan dari unduh sampai video pertama">
+      {ctx.aktif && (
+        <section className="m-card" id="tutorial">
+          <h2>Video tutorial</h2>
+          <p className="m-muted" style={{ marginBottom: 14 }}>2 menit, dari pasang skill sampai video siap posting. Buat gaya Kartun dan Geng (V2.2).</p>
+          <video className="d-video" src="/media/tutorial-faktoon.mp4" poster="/media/tutorial-faktoon.webp" controls playsInline preload="none" aria-label="Video tutorial Faktoon: siapkan alat, pasang skill, setup, bikin video, pilih cover, dan posting" />
+        </section>
+      )}
       <section className="m-card">
         <h2>Langkah singkat</h2>
         <ol className="d-step">
