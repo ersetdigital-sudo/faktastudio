@@ -9,7 +9,7 @@ import { PRICE, PRICE_NORMAL, PRODUK, WA_BELI_URL, WA_URL, rupiah } from '../../
 import { CreditCard, LockKeyhole, MessageCircle, ShieldCheck, UserRoundCheck } from 'lucide-react';
 import { IKON_JENIS, LABEL_JENIS, type Metode } from '../../(member)/metode';
 
-export const metadata: Metadata = { title: 'Checkout', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: 'Checkout', referrer: 'origin', robots: { index: false, follow: false } };
 
 const GALAT: Record<string, string> = {
   nama: 'Nama minimal 2 huruf ya.',

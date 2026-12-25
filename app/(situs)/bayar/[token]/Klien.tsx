@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createBrowserClient } from '@supabase/ssr';
 import { laporBayar } from '../../../(member)/aksi-bayar';
+import { catatBeli } from '../../Pixel';
 import { Check, Copy } from 'lucide-react';
 
 export function Salin({ teks, label = 'Salin' }: { teks: string; label?: string }) {
@@ -15,7 +16,7 @@ export function Salin({ teks, label = 'Salin' }: { teks: string; label?: string 
 }
 
 // Bukti diunggah langsung dari browser ke bucket privat 'bukti' (folder = token pesanan, dicek RLS storage).
-export function Lapor({ token, ulang = false }: { token: string; ulang?: boolean }) {
+export function Lapor({ token, ulang = false, kode, nilai }: { token: string; ulang?: boolean; kode: string; nilai: number }) {
   const [info, setInfo] = useState('');
   const [jalan, setJalan] = useState(false);
   const router = useRouter();
@@ -34,6 +35,7 @@ export function Lapor({ token, ulang = false }: { token: string; ulang?: boolean
     const r = await laporBayar(token, path);
     setJalan(false);
     if (!r.ok) return setInfo('Gagal menyimpan. Coba lagi atau chat WhatsApp.');
+    if (!ulang) catatBeli(kode, nilai);
     setInfo('');
     router.refresh();
   }

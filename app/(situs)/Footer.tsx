@@ -25,7 +25,7 @@ export default function Footer() {
           <a className="btn pri fwa-btn" href={WA_URL} rel="noopener">Chat WhatsApp <Arrow /></a>
         </div>
       </div>
-      <div className="wrap fbot"><span>© 2026 Faktoon</span><span>Bukan produk resmi Anthropic, Remotion, ElevenLabs, atau Tripo. YouTube, Instagram, dan TikTok adalah merek milik pemiliknya.</span></div>
+      <div className="wrap fbot"><span>© 2026 Faktoon</span><span>Bukan produk resmi Anthropic, Remotion, ElevenLabs, atau Tripo. YouTube, Instagram, dan TikTok adalah merek milik pemiliknya. Situs ini memakai Meta Pixel untuk mengukur hasil iklan.</span></div>
     </footer>
   );
 }

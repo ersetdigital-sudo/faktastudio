@@ -8,7 +8,7 @@ import { Lapor, Salin, Timer } from './Klien';
 import { BATAS_BAYAR_JAM, WA_NUMBER, rupiah } from '../../../config';
 import { CircleCheckBig, Clock3, LockKeyhole, MessageCircle, UserRoundCheck, XCircle } from 'lucide-react';
 
-export const metadata: Metadata = { title: 'Pembayaran', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: 'Pembayaran', referrer: 'origin', robots: { index: false, follow: false } };
 
 type P = { id: number; nama: string; email: string; wa: string | null; produk: string; harga: number; status: string; ada_bukti: boolean; dilaporkan_at: string | null; created_at: string; batas_bayar?: string | null; addons?: { nama: string; harga: number }[] | null;
   metode: { jenis: string; nama: string; nomor: string | null; atas_nama: string | null; petunjuk: string | null; gambar_url: string | null } | null };
@@ -92,14 +92,14 @@ export default async function Bayar({ params }: { params: Promise<{ token: strin
               <>
                 <h2>Terima kasih, pembayaran sedang dicek</h2>
                 <p className="m-muted">Setelah dicek, data masuk member dikirim ke email {o.email}. Cek juga folder spam. Belum masuk dalam beberapa jam? Hubungi kami via WhatsApp.</p>
-                {!o.ada_bukti && <Lapor token={token} ulang />}
+                {!o.ada_bukti && <Lapor token={token} ulang kode={kode} nilai={o.harga} />}
                 <a className="btn out sm" style={{ marginTop: 12 }} href={waKonfirmasi} rel="noopener">Tanya via WhatsApp</a>
               </>
             ) : (
               <>
                 <h2>Sudah bayar?</h2>
                 <p className="m-muted" style={{ marginBottom: 12 }}>Unggah bukti transfer (opsional, tapi bikin pengecekan lebih cepat), lalu klik tombol di bawah.</p>
-                <Lapor token={token} />
+                <Lapor token={token} kode={kode} nilai={o.harga} />
                 <p className="m-muted" style={{ marginTop: 12 }}>Ada kendala? <a href={waKonfirmasi} rel="noopener">Chat WhatsApp</a></p>
               </>
             )}
