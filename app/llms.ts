@@ -38,7 +38,7 @@ Versi lengkap: ${SITE_URL}/llms-full.txt
 - Agensi dan admin media sosial.
 
 ## Contoh video asli
-Contoh di situs dibuat dengan skill di dalam paket; contoh kartun "Begadang dan otak" dan contoh gaya Geng "Rice cooker jadi mobil" (${SITE_URL}/media/rice-cooker-mobil.mp4) dibuat dengan Faktoon. Isi adegan, sumber, dan transkrip lengkapnya ada di ${SITE_URL}/llms-full.txt dan di bagian Galeri halaman utama.
+Contoh di situs dibuat dengan skill di dalam paket; contoh kartun "Begadang dan otak" dan contoh gaya Geng "Rice cooker jadi mobil" (${SITE_URL}/media/rice-cooker-mobil.mp4) serta lanjutannya "Rice cooker jadi pesawat" (${SITE_URL}/media/rice-cooker-pesawat.mp4) dibuat dengan Faktoon. Isi adegan, sumber, dan transkrip lengkapnya ada di ${SITE_URL}/llms-full.txt dan di bagian Galeri halaman utama.
 ${VIDEO.filter((v) => !/gelap/i.test(v.url)).map((v) => `- ${v.judul} (${v.format.includes('contoh episode') ? 'contoh episode' : 'template'} ${v.tema}, ${v.durasi}, ${v.format}): ${SITE_URL}/media/${v.url}`).join('\n')}
 
 ## Template
