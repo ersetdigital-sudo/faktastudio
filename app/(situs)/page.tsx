@@ -24,6 +24,7 @@ const ld = [
     category: 'Skill Claude Code untuk video', keywords: 'skill Claude Code, video fakta unik, template video fakta unik, video edukasi AI, Shorts, Reels, TikTok',
     offers: { '@type': 'Offer', price: String(PRICE), priceCurrency: 'IDR', availability: 'https://schema.org/InStock', url: `${SITE_URL}/`, seller: { '@id': ORG_ID } },
   },
+  { ...vid('Jangan kupas durian pake itu · contoh gaya Geng Faktoon', 'Video animasi komedi 9:16 bersuara, dibuat dengan Faktoon di Claude Code: Budi dua kali gagal kupas durian, sampai tahu kulitnya punya garis sambungan yang tinggal diiris.', 'durian-budi.mp4', 'cover-durian-budi.jpg', 'PT1M10S'), uploadDate: '2026-12-29T08:00:00+07:00' },
   { ...vid('Rice cooker jadi pesawat · contoh gaya Geng Faktoon', 'Video animasi 9:16 bersuara, dibuat dengan Faktoon di Claude Code: mobil rice cooker kejebak macet, lalu dipasangi baling-baling dan sayap sampai bisa terbang.', 'rice-cooker-pesawat.mp4', 'cover-rice-pesawat.jpg', 'PT1M41S'), uploadDate: '2026-12-26T08:00:00+07:00' },
   { ...vid('Rice cooker jadi mobil · contoh gaya Geng Faktoon', 'Video animasi 9:16 bersuara, dibuat dengan Faktoon di Claude Code: rice cooker yang terus naik level sampai jadi mobil uap.', 'rice-cooker-mobil.mp4', 'cover-rice-cooker.jpg', 'PT2M'), uploadDate: '2026-12-25T08:00:00+07:00' },
   { ...vid('Begadang dan otak · contoh gaya kartun Faktoon', 'Video kartun 9:16 bersuara, dibuat dengan Faktoon di Claude Code.', 'begadang-hemat.mp4', 'cover-begadang.jpg', 'PT1M10S',
@@ -54,6 +55,7 @@ const pilih: { id: string; nama: string; sub: string; judul: string; desc: strin
 ];
 type Kartu = { file: string; src: string; poster: string; judul: string; gaya: string; durasi: string; wide?: boolean };
 const galeri: Kartu[] = [
+  { file: 'durian-budi.mp4', src: '/media/durian-budi.mp4', poster: '/media/cover-durian-budi.webp', judul: 'Jangan kupas durian pake itu!', gaya: 'Geng', durasi: '70 detik' },
   { file: 'rice-cooker-pesawat.mp4', src: '/media/rice-cooker-pesawat.mp4', poster: '/media/cover-rice-pesawat.webp', judul: 'Rice cooker jadi pesawat?', gaya: 'Geng', durasi: '1 menit 41 detik' },
   { file: 'rice-cooker-mobil.mp4', src: '/media/rice-cooker-mobil.mp4', poster: '/media/cover-rice-cooker.webp', judul: 'Rice cooker jadi mobil?', gaya: 'Geng', durasi: '2 menit' },
   { file: 'begadang.mp4', src: '/media/begadang-hemat.mp4', poster: '/media/cover-begadang.webp', judul: 'Begadang bikin otak lemot?', gaya: 'Kartun', durasi: '70 detik' },
@@ -218,14 +220,14 @@ export default function Page() {
           <div className="wrap">
             <div className="head center rv">
               <span className="kick">Lihat cara kerjanya</span>
-              <h2>Dari satu topik sampai siap upload, 30 detik paham</h2>
+              <h2>Dari satu topik sampai siap upload, semenit paham</h2>
               <p className="lead">Tekan play, suaranya ikut menjelaskan. Mau versi tulisannya? Baca <a href="/cara-bikin-video-fakta-ai">cara bikin video fakta pakai AI</a>.</p>
             </div>
             <div className="demo rv">
               <div className="tplay">
-                <video src="/media/cara-kerja.mp4?v=3" poster="/media/cara-kerja.webp?v=3" playsInline preload="none" aria-label="Video penjelasan cara kerja Faktoon"></video>
+                <video src="/media/cara-kerja.mp4?v=4" poster="/media/cara-kerja.webp?v=4" playsInline preload="none" aria-label="Video penjelasan cara kerja Faktoon"></video>
                 <button className="vplay" type="button" aria-label="Putar video cara kerja"><Play /></button>
-                <span className="vdur">32 detik</span>
+                <span className="vdur">56 detik</span>
               </div>
               <ol className="demo-langkah">
                 {[['Ketik topik', 'Sebut topik dan gaya videonya di Claude Code.'], ['Baca naskah, isi suara', 'Claude riset dan menulis naskah. Kamu cek, lalu buat suaranya.'], ['Cek hasil', 'Animasi, subtitle, cover, dan caption disusun. Ada yang kurang, tinggal bilang.'], ['Upload', 'Hasilnya siap untuk Shorts, Reels, dan TikTok.']].map(([t, d], i) => (
