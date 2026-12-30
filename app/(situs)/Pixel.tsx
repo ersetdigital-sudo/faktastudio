@@ -27,6 +27,12 @@ export default function Pixel() {
     q('track', 'PageView');
     if (path === '/checkout') q('track', 'InitiateCheckout', { value: PRICE, currency: 'IDR' });
   }, [path]);
+  useEffect(() => {
+    // Semua tombol WhatsApp di situs. Hanya halaman asalnya yang dikirim, bukan isi pesannya.
+    const klik = (e: MouseEvent) => { if ((e.target as Element).closest('a[href^="https://wa.me/"]')) catatLangkah('Contact', halaman()); };
+    document.addEventListener('click', klik);
+    return () => document.removeEventListener('click', klik);
+  }, []);
   return null;
 }
 
@@ -43,9 +49,11 @@ function kirim(ev: string, dl: string, isi: Record<string, string>) {
 export const catatBeli = (kode: string, nilai: number) =>
   kirim('Purchase', '/bayar', { eid: kode, 'cd[value]': String(nilai), 'cd[currency]': 'IDR' });
 
-// Langkah di checkout, supaya kelihatan pembeli berhenti di mana. Sekali per kunjungan. `ket` hanya nama kolom atau kode galat, bukan isinya.
-export function catatLangkah(ev: 'MulaiIsiCheckout' | 'FormBelumLengkap' | 'PencetBayar' | 'CheckoutGagal' | 'LihatCaraBayar', ket = '') {
+const halaman = () => (location.pathname.startsWith('/bayar') ? '/bayar' : location.pathname); // token tidak ikut
+
+// Langkah di checkout, supaya kelihatan pembeli berhenti di mana. Sekali per kunjungan. `ket` hanya nama kolom, kode galat, atau halaman, bukan isinya.
+export function catatLangkah(ev: 'MulaiIsiCheckout' | 'FormBelumLengkap' | 'PencetBayar' | 'CheckoutGagal' | 'LihatCaraBayar' | 'Contact', ket = '') {
   const k = `langkah:${ev}:${ket}`;
   try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch { /* penyimpanan diblokir: tetap kirim */ }
-  kirim(ev, ev === 'LihatCaraBayar' ? '/bayar' : '/checkout', ket ? { 'cd[ket]': ket } : {});
+  kirim(ev, halaman(), ket ? { 'cd[ket]': ket } : {});
 }
