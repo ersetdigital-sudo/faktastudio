@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createBrowserClient } from '@supabase/ssr';
 import { laporBayar } from '../../../(member)/aksi-bayar';
-import { catatBeli } from '../../Pixel';
+import { catatBeli, catatLangkah } from '../../Pixel';
 import { Check, Copy } from 'lucide-react';
 
 export function Salin({ teks, label = 'Salin' }: { teks: string; label?: string }) {
@@ -20,6 +20,7 @@ export function Lapor({ token, ulang = false, kode, nilai }: { token: string; ul
   const [info, setInfo] = useState('');
   const [jalan, setJalan] = useState(false);
   const router = useRouter();
+  useEffect(() => { if (!ulang) catatLangkah('LihatCaraBayar'); }, [ulang]);
   async function kirim(f: FormData) {
     const file = f.get('bukti');
     setJalan(true);

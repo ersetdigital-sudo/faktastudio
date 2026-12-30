@@ -60,7 +60,7 @@ export default async function Checkout({ searchParams }: { searchParams: Promise
                 })}
               </fieldset>
               {addons.length > 0 && <PilihAddon list={addons} />}
-              <Kirim dasar={PRICE} />
+              <Kirim dasar={PRICE} galat={q.galat && (q.galat in GALAT ? q.galat : 'gagal')} />
               <p className="m-muted c-safe"><ShieldCheck size={16} strokeWidth={2} aria-hidden />Nomor rekening dan instruksi muncul setelah klik tombol di atas.</p>
             </form>
           ) : (

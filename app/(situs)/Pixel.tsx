@@ -30,11 +30,22 @@ export default function Pixel() {
   return null;
 }
 
-// Dikirim saat pembeli menekan "Saya sudah bayar". Lewat gambar kecil dengan alamat pengganti, supaya token pesanan tidak ikut.
-export function catatBeli(kode: string, nilai: number) {
+// Lewat gambar kecil dengan alamat pengganti, supaya token pesanan dan isi formulir tidak ikut.
+function kirim(ev: string, dl: string, isi: Record<string, string>) {
   if (!nyala()) return;
   const k = (n: string) => document.cookie.match(new RegExp(`(?:^|; )${n}=([^;]+)`))?.[1];
-  const p = new URLSearchParams({ id: PIXEL_ID, ev: 'Purchase', dl: `${location.origin}/bayar`, eid: kode, ts: String(Date.now()), 'cd[value]': String(nilai), 'cd[currency]': 'IDR' });
+  const p = new URLSearchParams({ id: PIXEL_ID, ev, dl: location.origin + dl, ts: String(Date.now()), ...isi });
   for (const [a, b] of [['fbp', k('_fbp')], ['fbc', k('_fbc')]] as const) if (b) p.set(a, b);
   const i = new Image(); i.referrerPolicy = 'origin'; i.src = `https://www.facebook.com/tr/?${p}`;
+}
+
+// Dikirim saat pembeli menekan "Saya sudah bayar".
+export const catatBeli = (kode: string, nilai: number) =>
+  kirim('Purchase', '/bayar', { eid: kode, 'cd[value]': String(nilai), 'cd[currency]': 'IDR' });
+
+// Langkah di checkout, supaya kelihatan pembeli berhenti di mana. Sekali per kunjungan. `ket` hanya nama kolom atau kode galat, bukan isinya.
+export function catatLangkah(ev: 'MulaiIsiCheckout' | 'FormBelumLengkap' | 'PencetBayar' | 'CheckoutGagal' | 'LihatCaraBayar', ket = '') {
+  const k = `langkah:${ev}:${ket}`;
+  try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch { /* penyimpanan diblokir: tetap kirim */ }
+  kirim(ev, ev === 'LihatCaraBayar' ? '/bayar' : '/checkout', ket ? { 'cd[ket]': ket } : {});
 }
