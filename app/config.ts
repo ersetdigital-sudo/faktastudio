@@ -4,7 +4,7 @@
 export const SITE_URL = 'https://faktastudio.com'; // domain final (tanpa garis miring di akhir)
 // Link Lynk.id. Kosongkan ('') selama belum dipakai: tombol beli lalu membuka halaman checkout sendiri (/checkout).
 export const LYNK_URL: string = '';
-export const WA_NUMBER: string = '6285603324143'; // nomor WhatsApp format 62..., tanpa + dan spasi
+export const WA_NUMBER: string = '6285732220484'; // nomor WhatsApp format 62..., tanpa + dan spasi
 export const PIXEL_ID: string = '1635138569873370'; // Meta Pixel "Faktoon" (Events Manager). Kosongkan ('') untuk mematikan.
 export const PRICE = 79000; // harga perkenalan
 export const PRICE_NORMAL = 299000; // harga normal (dicoret). WAJIB harga yang memang akan berlaku.
@@ -34,7 +34,7 @@ if (process.env.TAYANG && MASIH_SEMENTARA) {
   throw new Error('config.ts masih berisi link Lynk.id contoh atau nomor WA contoh/tidak valid. Ganti dulu sebelum tayang.');
 }
 
-// Nomor WA versi enak dibaca untuk footer, misal 6285603324143 -> +62 856-0332-4143
+// Nomor WA versi enak dibaca untuk footer, misal 6285732220484 -> +62 857-3222-0484
 export const WA_TAMPIL = '+62 ' + WA_NUMBER.slice(2).replace(/^(\d{3})(\d{4})(\d+)$/, '$1-$2-$3');
 
 // Batas waktu bayar pesanan checkout (jam, 1-72). Lewat batas: pesanan kedaluwarsa, admin tetap bisa aktifkan manual.

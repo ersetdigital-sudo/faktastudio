@@ -9,7 +9,7 @@ export const PROVINSI = 'Jawa Barat';
 export const INSTAGRAM = 'https://www.instagram.com/animasidarikode/';
 export const IG_HANDLE = '@animasidarikode';
 export const YOUTUBE = 'https://www.youtube.com/@animasidarikode';
-export const WA_TAMPIL_LOKAL = '0' + WA_NUMBER.slice(2).replace(/^(\d{3})(\d{4})(\d+)$/, '$1-$2-$3'); // 0856-0332-4143
+export const WA_TAMPIL_LOKAL = '0' + WA_NUMBER.slice(2).replace(/^(\d{3})(\d{4})(\d+)$/, '$1-$2-$3'); // 0857-3222-0484
 export const LOGO = `${SITE_URL}/icon-512.png`;
 
 export const NAV: [string, string][] = [
