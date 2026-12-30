@@ -3,10 +3,13 @@ import { sb } from '../../(member)/sb';
 import { buatPesanan } from '../../(member)/aksi-bayar';
 import Crumb from '../Crumb';
 import '../../(member)/member.css';
+import './checkout.css';
+import { Contoh } from './Contoh';
 import { Kirim } from './Kirim';
+import { Siap } from './Siap';
 import { PilihAddon, RincianAddon, TotalLive, type AddonPublik } from './Addons';
 import { PRICE, PRICE_NORMAL, PRODUK, WA_BELI_URL, WA_URL, rupiah } from '../../config';
-import { CreditCard, LockKeyhole, MessageCircle, ShieldCheck, UserRoundCheck } from 'lucide-react';
+import { Check, Clapperboard, CreditCard, FileText, LockKeyhole, MessageCircle, Palette, RefreshCw, ShieldCheck, UserRoundCheck, type LucideIcon } from 'lucide-react';
 import { IKON_JENIS, LABEL_JENIS, type Metode } from '../../(member)/metode';
 
 export const metadata: Metadata = { title: 'Checkout', referrer: 'origin', robots: { index: false, follow: false } };
@@ -20,6 +23,14 @@ const GALAT: Record<string, string> = {
   gagal: 'Pesanan gagal dibuat. Coba lagi sebentar lagi.',
 };
 
+const DAPAT: [LucideIcon, string, string][] = [
+  [Clapperboard, 'Faktoon Kartun', 'Gaya Geng, Kartun, dan Presenter.'],
+  [Palette, 'Faktoon Ilustrasi', 'Tema Terang, Gelap, dan video panjang.'],
+  [FileText, 'Dua panduan PDF', 'Dari pasang sampai upload.'],
+  [RefreshCw, 'Update gratis', 'Tanpa langganan dari kami.'],
+];
+const CENTANG = <Check size={18} strokeWidth={3} aria-hidden />;
+
 export default async function Checkout({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const q = await searchParams;
   const s = await sb();
@@ -30,21 +41,32 @@ export default async function Checkout({ searchParams }: { searchParams: Promise
 
   return (
     <main id="isi" className="c-page">
-      <section className="wrap s-hero c-hero">
+      <section className="wrap s-hero c-hero k-hero">
         <Crumb items={[['Beranda', '/'], ['Checkout', '/checkout']]} />
         <h1>Checkout</h1>
-        <p className="lead">Isi data, pilih cara bayar, lalu ikuti instruksinya. Akses member dikirim setelah pembayaran dicek.</p>
       </section>
       <section className="wrap s-sec">
-      <div className="c-grid">
-        <section className="m-card">
-          <h2>Data pembeli</h2>
-          {q.galat && <p className="m-err" style={{ marginBottom: 14 }}>{GALAT[q.galat] ?? GALAT.gagal}</p>}
+      <div className="k-grid">
+        <div className="k-kiri">
+          <Contoh />
+          <section className="m-card">
+            <h2>Yang kamu dapat</h2>
+            <ul className="k-dapat">
+              {DAPAT.map(([Ico, t, d]) => <li key={t}><Ico size={22} strokeWidth={1.75} aria-hidden /><span><b>{t}</b>{d}</span></li>)}
+            </ul>
+          </section>
+          <Siap wa={WA_URL} />
+        </div>
+        <section className="m-card k-form">
+          <h2>{PRODUK}</h2>
+          <p className="k-harga"><b>{rupiah(PRICE)}</b><s aria-label={`Harga normal ${rupiah(PRICE_NORMAL)}`}>{rupiah(PRICE_NORMAL)}</s></p>
+          <p className="m-muted">Harga perkenalan. Sekali bayar, update gratis.</p>
+          {q.galat && <p className="m-err" style={{ marginTop: 14 }}>{GALAT[q.galat] ?? GALAT.gagal}</p>}
           {metode.length ? (
             <form action={buatPesanan} className="m-form">
-              <label>Nama lengkap<input className="m-in" name="nama" autoComplete="name" defaultValue={q.nama} required minLength={2} maxLength={80} /></label>
-              <label>Email<input className="m-in" name="email" type="email" autoComplete="email" defaultValue={q.email} required maxLength={120} /><small className="m-muted">Data masuk member dikirim ke email ini. Pastikan benar.</small></label>
-              <label>Nomor WhatsApp<input className="m-in" name="wa" type="tel" inputMode="tel" autoComplete="tel" placeholder="081234567890" defaultValue={q.wa} required pattern="[0-9+ \-]{9,18}" /><small className="m-muted">Untuk bantuan kalau ada kendala.</small></label>
+              <label>Nama lengkap<span className="k-isi"><input className="m-in" name="nama" autoComplete="name" placeholder="Nama kamu" defaultValue={q.nama} required minLength={2} maxLength={80} />{CENTANG}</span></label>
+              <label>Email<span className="k-isi"><input className="m-in" name="email" type="email" autoComplete="email" placeholder="nama@email.com" defaultValue={q.email} required maxLength={120} />{CENTANG}</span><small className="m-muted">Data masuk member dikirim ke sini.</small></label>
+              <label>Nomor WhatsApp<span className="k-isi"><input className="m-in" name="wa" type="tel" inputMode="tel" autoComplete="tel" placeholder="081234567890" defaultValue={q.wa} required pattern="[0-9+ \-]{9,18}" />{CENTANG}</span></label>
               <input className="c-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
               <fieldset className="c-met">
                 <legend>Metode pembayaran</legend>
@@ -59,37 +81,27 @@ export default async function Checkout({ searchParams }: { searchParams: Promise
                   );
                 })}
               </fieldset>
-              {addons.length > 0 && <PilihAddon list={addons} />}
+              {addons.length > 0 && <><PilihAddon list={addons} />
+              <div className="d-dl">
+                <p><span>{PRODUK}</span><b>{rupiah(PRICE)}</b></p>
+                <RincianAddon />
+                <p className="c-total"><span>Total</span><b><TotalLive dasar={PRICE} /></b></p>
+              </div></>}
               <Kirim dasar={PRICE} galat={q.galat && (q.galat in GALAT ? q.galat : 'gagal')} />
-              <p className="m-muted c-safe"><ShieldCheck size={16} strokeWidth={2} aria-hidden />Nomor rekening dan instruksi muncul setelah klik tombol di atas.</p>
             </form>
           ) : (
-            <div className="m-ok">
+            <div className="m-ok" style={{ marginTop: 16 }}>
               <p>Metode pembayaran sedang disiapkan. Untuk sementara, pesan lewat WhatsApp dulu ya.</p>
               <a className="btn pri sm" style={{ marginTop: 10 }} href={WA_BELI_URL} rel="noopener">Pesan via WhatsApp</a>
             </div>
           )}
-        </section>
-        <aside className="m-card c-sum">
-          <h2>Ringkasan</h2>
-          <div className="d-dl">
-            <p><span>Produk</span><b>{PRODUK}</b></p>
-            <p><span>Harga normal</span><s>{rupiah(PRICE_NORMAL)}</s></p>
-            <p><span>Harga perkenalan</span><b>{rupiah(PRICE)}</b></p>
-            <RincianAddon />
-            <p className="c-total"><span>Total</span><b><TotalLive dasar={PRICE} /></b></p>
-          </div>
-          <ul className="d-isi sm" style={{ marginTop: 14 }}>
-            <li>Sekali bayar, bukan langganan</li>
-            <li>Unduh paket dan panduan di member area</li>
-            <li>Update gratis</li>
-          </ul>
+          <a className="k-wa" href={WA_URL} rel="noopener"><MessageCircle size={19} strokeWidth={2} aria-hidden />Tanya lewat WhatsApp</a>
           <div className="c-trust">
+            <p><ShieldCheck size={18} strokeWidth={1.75} aria-hidden /><span><b>Belum langsung bayar</b>Setelah tombol ditekan, nomor tujuan dan cara bayarnya baru muncul.</span></p>
+            <p><UserRoundCheck size={18} strokeWidth={1.75} aria-hidden /><span><b>Pembayaran dicek manual</b>Setelah dicek, data masuk member dikirim ke email kamu (cek folder spam).</span></p>
             <p><LockKeyhole size={18} strokeWidth={1.75} aria-hidden /><span><b>Data aman</b>Hanya dipakai untuk pesanan dan akun member.</span></p>
-            <p><UserRoundCheck size={18} strokeWidth={1.75} aria-hidden /><span><b>Dicek manual</b>Setelah pembayaran dicek, data masuk member dikirim ke email kamu (cek folder spam).</span></p>
-            <p><MessageCircle size={18} strokeWidth={1.75} aria-hidden /><span><b>Butuh bantuan?</b><a href={WA_URL} rel="noopener">Tanya via WhatsApp</a></span></p>
           </div>
-        </aside>
+        </section>
       </div>
       </section>
     </main>

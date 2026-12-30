@@ -13,7 +13,11 @@ export function Kirim({ dasar, galat }: { dasar: number; galat?: string }) {
     const f = ref.current?.closest('form');
     if (!f) return;
     const isi = () => catatLangkah('MulaiIsiCheckout');
-    const kurang = (e: Event) => catatLangkah('FormBelumLengkap', (e.target as HTMLInputElement).name);
+    const kurang = (e: Event) => {
+      const el = e.target as HTMLInputElement;
+      catatLangkah('FormBelumLengkap', el.name);
+      if (el === f.querySelector('input:invalid')) el.scrollIntoView({ block: 'center', behavior: 'instant' }); // jangan tertutup header
+    };
     const pencet = () => catatLangkah('PencetBayar');
     f.addEventListener('input', isi);
     f.addEventListener('invalid', kurang, true); // 'invalid' tidak menggelembung
